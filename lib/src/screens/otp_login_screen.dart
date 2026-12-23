@@ -1,0 +1,236 @@
+import 'package:flutter/material.dart';
+import '../api/vidhi_api_client.dart';
+import '../i18n/vidhi_strings.dart';
+import '../theme/vidhi_theme.dart';
+import '../widgets/atoms.dart';
+
+class OtpLoginScreen extends StatefulWidget {
+  final VidhiApiClient api;
+  final String appTitleKey;
+  final bool largeTargets;
+  final String? headerImageAsset;
+  final VoidCallback onAuthenticated;
+
+  const OtpLoginScreen({
+    super.key,
+    required this.api,
+    required this.appTitleKey,
+    this.largeTargets = false,
+    this.headerImageAsset,
+    required this.onAuthenticated,
+  });
+
+  @override
+  State<OtpLoginScreen> createState() => _OtpLoginScreenState();
+}
+
+class _OtpLoginScreenState extends State<OtpLoginScreen> {
+  final _phoneCtrl = TextEditingController(text: '+919000000009');
+  final _otpCtrl = TextEditingController();
+  String _lang = 'hi';
+  bool _otpSent = false;
+  bool _consent = true;
+  bool _busy = false;
+  String? _devOtp;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.api.getLanguage().then((l) {
+      if (mounted) setState(() => _lang = l);
+    });
+  }
+
+  Future<void> _sendOtp() async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await widget.api.setLanguage(_lang);
+      final res = await widget.api.post('/auth/otp/request', {
+        'phone': _phoneCtrl.text.trim(),
+      }) as Map<String, dynamic>;
+      final devOtp = res['devOtp'] as String?;
+      setState(() {
+        _otpSent = true;
+        _devOtp = devOtp;
+        if (devOtp != null) _otpCtrl.text = devOtp;
+      });
+    } catch (e) {
+      setState(() => _error = e.toString());
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _verifyOtp() async {
+    if (!_consent) {
+      setState(() => _error = 'Please accept the Privacy Policy & Terms');
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final res = await widget.api.post('/auth/otp/verify', {
+        'phone': _phoneCtrl.text.trim(),
+        'otp': _otpCtrl.text.trim(),
+        'preferredLanguage': _lang,
+        'consentAccepted': true,
+      }) as Map<String, dynamic>;
+      await widget.api.setToken(res['accessToken'] as String);
+      widget.onAuthenticated();
+    } catch (e) {
+      setState(() => _error = e.toString());
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: VidhiColors.whiteOff,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(24, 16, 20, 32),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [VidhiColors.primary, VidhiColors.primaryDark],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
+              ),
+              child: SafeArea(
+                bottom: false,
+                child: Column(
+                  children: [
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: VidhiDropdown<String>(
+                        value: _lang,
+                        onDark: true,
+                        compact: true,
+                        leadingIcon: Icons.translate_rounded,
+                        options: const [
+                          VidhiDropdownOption(value: 'en', label: 'English'),
+                          VidhiDropdownOption(value: 'hi', label: 'हिन्दी'),
+                          VidhiDropdownOption(value: 'kn', label: 'ಕನ್ನಡ'),
+                        ],
+                        onChanged: (val) async {
+                          setState(() => _lang = val);
+                          await widget.api.setLanguage(val);
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.18),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.person_rounded, size: 42, color: Colors.white),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      VidhiStrings.t(_lang, widget.appTitleKey),
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Verified Panditjis · Transparent Pricing',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: Colors.white.withValues(alpha: 0.9),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: VidhiCard(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (_error != null) ...[
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: VidhiColors.errorBg,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            _error!,
+                            style: const TextStyle(color: VidhiColors.error, fontSize: 13),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                      TextField(
+                        controller: _phoneCtrl,
+                        keyboardType: TextInputType.phone,
+                        decoration: InputDecoration(
+                          labelText: VidhiStrings.t(_lang, 'phone_label'),
+                          prefixIcon: const Icon(Icons.phone_android_rounded),
+                        ),
+                      ),
+                      if (_otpSent) ...[
+                        const SizedBox(height: 12),
+                        if (_devOtp != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: VidhiBadge(label: 'Dev OTP: $_devOtp'),
+                          ),
+                        TextField(
+                          controller: _otpCtrl,
+                          keyboardType: TextInputType.number,
+                          decoration: InputDecoration(
+                            labelText: VidhiStrings.t(_lang, 'otp_label'),
+                            prefixIcon: const Icon(Icons.lock_outline_rounded),
+                          ),
+                        ),
+                        CheckboxListTile(
+                          value: _consent,
+                          contentPadding: EdgeInsets.zero,
+                          onChanged: (v) => setState(() => _consent = v ?? false),
+                          title: Text(
+                            VidhiStrings.t(_lang, 'consent'),
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 18),
+                      VidhiButton(
+                        label: VidhiStrings.t(_lang, _otpSent ? 'verify_otp' : 'send_otp'),
+                        large: widget.largeTargets,
+                        loading: _busy,
+                        onPressed: _otpSent ? _verifyOtp : _sendOtp,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
