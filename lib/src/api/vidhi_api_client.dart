@@ -1,0 +1,181 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
+class ApiException implements Exception {
+  final int? statusCode;
+  final String message;
+  final bool isNetworkError;
+
+  const ApiException(this.message, {this.statusCode, this.isNetworkError = false});
+
+  @override
+  String toString() => message;
+}
+
+class VidhiApiClient {
+  static const _tokenKey = 'vidhi_jwt_token';
+  static const _langKey = 'vidhi_preferred_lang';
+  static const _cityKey = 'vidhi_city_id';
+  static const _termsKey = 'vidhi_terms_accepted_v1';
+  static const _notifKey = 'vidhi_notifications_enabled';
+  static const _reminderKey = 'vidhi_reminders_enabled';
+
+  final String baseUrl;
+  final http.Client _client;
+  String? _cachedToken;
+
+  VidhiApiClient({String? baseUrl, http.Client? client})
+      : baseUrl = baseUrl ?? _defaultBaseUrl(),
+        _client = client ?? http.Client();
+
+  static String _defaultBaseUrl() {
+    const defined = String.fromEnvironment('API_BASE_URL');
+    if (defined.isNotEmpty) return defined;
+    if (!kIsWeb && Platform.isAndroid) {
+      return 'http://10.0.2.2:4000/v1';
+    }
+    return 'http://localhost:4000/v1';
+  }
+
+  Future<String?> getToken() async {
+    if (_cachedToken != null) return _cachedToken;
+    final prefs = await SharedPreferences.getInstance();
+    _cachedToken = prefs.getString(_tokenKey);
+    return _cachedToken;
+  }
+
+  Future<void> setToken(String token) async {
+    _cachedToken = token;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_tokenKey, token);
+  }
+
+  Future<void> clearToken() async {
+    _cachedToken = null;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_tokenKey);
+  }
+
+  Future<String> getLanguage() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_langKey) ?? 'hi';
+  }
+
+  Future<void> setLanguage(String lang) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_langKey, lang);
+  }
+
+  Future<String?> getCityId() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_cityKey);
+  }
+
+  Future<void> setCityId(String cityId) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_cityKey, cityId);
+  }
+
+  Future<bool> hasAcceptedTerms() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_termsKey) ?? false;
+  }
+
+  Future<void> setAcceptedTerms(bool accepted) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_termsKey, accepted);
+  }
+
+  Future<bool> getNotificationsEnabled() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_notifKey) ?? true;
+  }
+
+  Future<void> setNotificationsEnabled(bool enabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_notifKey, enabled);
+  }
+
+  Future<bool> getRemindersEnabled() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_reminderKey) ?? true;
+  }
+
+  Future<void> setRemindersEnabled(bool enabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_reminderKey, enabled);
+  }
+
+  Future<dynamic> get(String path) => _request('GET', path);
+
+  Future<dynamic> post(String path, [Map<String, dynamic>? body]) =>
+      _request('POST', path, body: body);
+
+  Future<dynamic> patch(String path, [Map<String, dynamic>? body]) =>
+      _request('PATCH', path, body: body);
+
+  Future<dynamic> put(String path, [Map<String, dynamic>? body]) =>
+      _request('PUT', path, body: body);
+
+  Future<dynamic> delete(String path) => _request('DELETE', path);
+
+  Future<dynamic> _request(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+  }) async {
+    final token = await getToken();
+    final uri = Uri.parse('$baseUrl$path');
+    final headers = <String, String>{
+      'Content-Type': 'application/json',
+      if (token != null) 'Authorization': 'Bearer $token',
+    };
+
+    try {
+      late http.Response res;
+      final encoded = body != null ? jsonEncode(body) : null;
+      switch (method) {
+        case 'GET':
+          res = await _client.get(uri, headers: headers);
+        case 'POST':
+          res = await _client.post(uri, headers: headers, body: encoded);
+        case 'PATCH':
+          res = await _client.patch(uri, headers: headers, body: encoded);
+        case 'PUT':
+          res = await _client.put(uri, headers: headers, body: encoded);
+        case 'DELETE':
+          res = await _client.delete(uri, headers: headers);
+        default:
+          throw ApiException('Unsupported HTTP method: $method');
+      }
+
+      if (res.statusCode >= 200 && res.statusCode < 300) {
+        if (res.body.isEmpty) return null;
+        return jsonDecode(res.body);
+      }
+
+      String msg = 'Request failed (${res.statusCode})';
+      try {
+        final decoded = jsonDecode(res.body);
+        if (decoded is Map<String, dynamic> && decoded['message'] != null) {
+          final m = decoded['message'];
+          msg = m is List ? m.join(', ') : m.toString();
+        }
+      } catch (_) {}
+      throw ApiException(msg, statusCode: res.statusCode);
+    } on SocketException {
+      throw const ApiException(
+        'No internet connection. Please check your network and retry.',
+        isNetworkError: true,
+      );
+    } on http.ClientException {
+      throw const ApiException(
+        'Unable to reach Vidhi server. Please try again.',
+        isNetworkError: true,
+      );
+    }
+  }
+}

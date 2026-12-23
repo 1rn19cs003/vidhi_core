@@ -1,0 +1,195 @@
+class CityModel {
+  final String id;
+  final String code;
+  final String name;
+  final String state;
+  final String defaultLanguage;
+  final List<String> supportedLanguages;
+
+  const CityModel({
+    required this.id,
+    required this.code,
+    required this.name,
+    required this.state,
+    required this.defaultLanguage,
+    required this.supportedLanguages,
+  });
+
+  factory CityModel.fromJson(Map<String, dynamic> json) {
+    return CityModel(
+      id: json['id'] as String,
+      code: json['code'] as String,
+      name: json['name'] as String,
+      state: json['state'] as String,
+      defaultLanguage: (json['defaultLanguage'] as String?) ?? 'hi',
+      supportedLanguages: List<String>.from(
+        (json['supportedLanguages'] as List?) ?? const ['hi', 'en'],
+      ),
+    );
+  }
+}
+
+class SamagriItem {
+  final String item;
+  final String quantity;
+
+  const SamagriItem({required this.item, required this.quantity});
+
+  factory SamagriItem.fromJson(Map<String, dynamic> json) {
+    return SamagriItem(
+      item: (json['item'] as String?) ?? '',
+      quantity: (json['quantity'] as String?) ?? '',
+    );
+  }
+}
+
+class PujaModel {
+  final String id;
+  final String slug;
+  final String name;
+  final String description;
+  final String? whatIsNeeded;
+  final int defaultDurationMinutes;
+  final String samagriMode;
+  final double basePriceInr;
+  final List<SamagriItem> samagriChecklist;
+
+  const PujaModel({
+    required this.id,
+    required this.slug,
+    required this.name,
+    required this.description,
+    this.whatIsNeeded,
+    required this.defaultDurationMinutes,
+    required this.samagriMode,
+    required this.basePriceInr,
+    required this.samagriChecklist,
+  });
+
+  factory PujaModel.fromJson(Map<String, dynamic> json) {
+    final checklistRaw = (json['samagriChecklist'] as List?) ?? const [];
+    return PujaModel(
+      id: json['id'] as String,
+      slug: json['slug'] as String,
+      name: (json['name'] as String?) ?? json['slug'] as String,
+      description: (json['description'] as String?) ?? '',
+      whatIsNeeded: json['whatIsNeeded'] as String?,
+      defaultDurationMinutes: (json['defaultDurationMinutes'] as num?)?.toInt() ?? 90,
+      samagriMode: (json['samagriMode'] as String?) ?? 'CUSTOMER_ARRANGES',
+      basePriceInr: (json['basePriceInr'] as num?)?.toDouble() ?? 0,
+      samagriChecklist: checklistRaw
+          .map((e) => SamagriItem.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList(),
+    );
+  }
+}
+
+class AvailablePanditModel {
+  final String panditId;
+  final String name;
+  final List<String> languages;
+  final int experienceYears;
+  final double avgRating;
+  final double estimatedDistanceKm;
+  final int estimatedTravelMinutes;
+  final double travelFeeInr;
+
+  const AvailablePanditModel({
+    required this.panditId,
+    required this.name,
+    required this.languages,
+    required this.experienceYears,
+    required this.avgRating,
+    required this.estimatedDistanceKm,
+    required this.estimatedTravelMinutes,
+    required this.travelFeeInr,
+  });
+
+  factory AvailablePanditModel.fromJson(Map<String, dynamic> json) {
+    return AvailablePanditModel(
+      panditId: json['panditId'] as String,
+      name: (json['name'] as String?) ?? 'Panditji',
+      languages: List<String>.from((json['languages'] as List?) ?? const ['hi']),
+      experienceYears: (json['experienceYears'] as num?)?.toInt() ?? 0,
+      avgRating: (json['avgRating'] as num?)?.toDouble() ?? 0,
+      estimatedDistanceKm: (json['estimatedDistanceKm'] as num?)?.toDouble() ?? 0,
+      estimatedTravelMinutes: (json['estimatedTravelMinutes'] as num?)?.toInt() ?? 20,
+      travelFeeInr: (json['travelFeeInr'] as num?)?.toDouble() ?? 0,
+    );
+  }
+}
+
+class AddressModel {
+  final String id;
+  final String cityId;
+  final String label;
+  final String addressLine;
+  final String pincode;
+  final String? contactName;
+  final String? contactPhone;
+
+  const AddressModel({
+    required this.id,
+    required this.cityId,
+    required this.label,
+    required this.addressLine,
+    required this.pincode,
+    this.contactName,
+    this.contactPhone,
+  });
+
+  factory AddressModel.fromJson(Map<String, dynamic> json) {
+    return AddressModel(
+      id: json['id'] as String,
+      cityId: json['cityId'] as String,
+      label: (json['label'] as String?) ?? 'Home',
+      addressLine: json['addressLine'] as String,
+      pincode: json['pincode'] as String,
+      contactName: json['contactName'] as String?,
+      contactPhone: json['contactPhone'] as String?,
+    );
+  }
+}
+
+class BookingModel {
+  final String id;
+  final String bookingCode;
+  final String status;
+  final String pujaStartTime;
+  final double totalPriceInr;
+  final double advanceAmountInr;
+  final double balanceAmountInr;
+  final String? orderId;
+  final String? startOtp;
+  final String? completionOtp;
+
+  const BookingModel({
+    required this.id,
+    required this.bookingCode,
+    required this.status,
+    required this.pujaStartTime,
+    required this.totalPriceInr,
+    required this.advanceAmountInr,
+    required this.balanceAmountInr,
+    this.orderId,
+    this.startOtp,
+    this.completionOtp,
+  });
+
+  factory BookingModel.fromJson(Map<String, dynamic> json) {
+    final order = json['order'] as Map<String, dynamic>?;
+    final otps = json['customerOtps'] as Map<String, dynamic>?;
+    return BookingModel(
+      id: json['id'] as String,
+      bookingCode: json['bookingCode'] as String,
+      status: json['status'] as String,
+      pujaStartTime: json['pujaStartTime'] as String,
+      totalPriceInr: double.tryParse(json['totalPriceInr'].toString()) ?? 0,
+      advanceAmountInr: double.tryParse(json['advanceAmountInr'].toString()) ?? 0,
+      balanceAmountInr: double.tryParse(json['balanceAmountInr'].toString()) ?? 0,
+      orderId: order?['id'] as String?,
+      startOtp: otps?['startOtp'] as String?,
+      completionOtp: otps?['completionOtp'] as String?,
+    );
+  }
+}
