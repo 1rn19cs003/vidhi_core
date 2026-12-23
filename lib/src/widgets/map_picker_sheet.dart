@@ -7,13 +7,47 @@ import 'package:latlong2/latlong.dart';
 import '../theme/vidhi_theme.dart';
 import 'atoms.dart';
 
-class VidhiMapPickerResult {
+/// A preset quick-jump area chip displayed in [VidhiMapPickerSheet].
+class VidhiQuickArea {
+  /// Display label for the chip (e.g. `Indiranagar`).
+  final String name;
+
+  /// Latitude of the area center.
   final double latitude;
+
+  /// Longitude of the area center.
   final double longitude;
-  final String addressLine;
-  final String? city;
+
+  /// Optional 6-digit postal/PIN code for the area.
   final String? postalCode;
 
+  /// Creates a [VidhiQuickArea].
+  const VidhiQuickArea({
+    required this.name,
+    required this.latitude,
+    required this.longitude,
+    this.postalCode,
+  });
+}
+
+/// Result returned when the user confirms a location in [VidhiMapPickerSheet].
+class VidhiMapPickerResult {
+  /// Selected latitude.
+  final double latitude;
+
+  /// Selected longitude.
+  final double longitude;
+
+  /// Reverse-geocoded or selected street/area description.
+  final String addressLine;
+
+  /// Locality / city name if available.
+  final String? city;
+
+  /// Postal / PIN code if available.
+  final String? postalCode;
+
+  /// Creates a [VidhiMapPickerResult].
   const VidhiMapPickerResult({
     required this.latitude,
     required this.longitude,
@@ -23,10 +57,19 @@ class VidhiMapPickerResult {
   });
 }
 
+/// Opens a configurable modal bottom sheet to pick a location on an interactive map.
+///
+/// Set [enableCurrentLocation], [enableSearch], or pass an empty [quickAreas] list
+/// to disable optional controls when your app does not need them.
 Future<VidhiMapPickerResult?> showVidhiMapPickerSheet(
   BuildContext context, {
   double? initialLat,
   double? initialLng,
+  bool enableCurrentLocation = true,
+  bool enableSearch = true,
+  List<VidhiQuickArea>? quickAreas,
+  String title = 'Select Location',
+  String confirmLabel = 'Confirm Location',
 }) {
   return showModalBottomSheet<VidhiMapPickerResult>(
     context: context,
@@ -35,16 +78,44 @@ Future<VidhiMapPickerResult?> showVidhiMapPickerSheet(
     backgroundColor: Colors.transparent,
     builder: (_) => VidhiMapPickerSheet(
       initialPosition: LatLng(initialLat ?? 12.9716, initialLng ?? 77.5946),
+      enableCurrentLocation: enableCurrentLocation,
+      enableSearch: enableSearch,
+      quickAreas: quickAreas,
+      title: title,
+      confirmLabel: confirmLabel,
     ),
   );
 }
 
+/// Interactive OpenStreetMap/Esri map picker widget with reverse geocoding.
 class VidhiMapPickerSheet extends StatefulWidget {
+  /// Initial map center coordinate.
   final LatLng initialPosition;
 
+  /// Whether to show the floating Current Location button.
+  final bool enableCurrentLocation;
+
+  /// Whether to show the top search bar.
+  final bool enableSearch;
+
+  /// Optional quick-jump area chips; defaults to Bengaluru hubs when `null`.
+  final List<VidhiQuickArea>? quickAreas;
+
+  /// Sheet header title.
+  final String title;
+
+  /// Primary confirmation button label.
+  final String confirmLabel;
+
+  /// Creates a [VidhiMapPickerSheet].
   const VidhiMapPickerSheet({
     super.key,
     this.initialPosition = const LatLng(12.9716, 77.5946),
+    this.enableCurrentLocation = true,
+    this.enableSearch = true,
+    this.quickAreas,
+    this.title = 'Select Location',
+    this.confirmLabel = 'Confirm Location',
   });
 
   @override
@@ -52,16 +123,17 @@ class VidhiMapPickerSheet extends StatefulWidget {
 }
 
 class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
-  static const _quickAreas = [
-    ('Indiranagar', 12.9784, 77.6408, '560038'),
-    ('Koramangala', 12.9352, 77.6245, '560034'),
-    ('Jayanagar', 12.9308, 77.5838, '560041'),
-    ('Whitefield', 12.9698, 77.7500, '560066'),
-    ('Malleshwaram', 13.0031, 77.5643, '560003'),
+  static const _defaultQuickAreas = [
+    VidhiQuickArea(name: 'Indiranagar', latitude: 12.9784, longitude: 77.6408, postalCode: '560038'),
+    VidhiQuickArea(name: 'Koramangala', latitude: 12.9352, longitude: 77.6245, postalCode: '560034'),
+    VidhiQuickArea(name: 'Jayanagar', latitude: 12.9308, longitude: 77.5838, postalCode: '560041'),
+    VidhiQuickArea(name: 'Whitefield', latitude: 12.9698, longitude: 77.7500, postalCode: '560066'),
+    VidhiQuickArea(name: 'Malleshwaram', latitude: 13.0031, longitude: 77.5643, postalCode: '560003'),
   ];
 
   final _mapCtrl = MapController();
   final _searchCtrl = TextEditingController();
+  final _geocoder = Geocoding();
   late LatLng _center;
   Timer? _debounce;
   int _geoSeq = 0;
@@ -71,6 +143,8 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
   String _addressLine = 'Bengaluru, Karnataka';
   String? _city = 'Bengaluru';
   String? _postalCode = '560001';
+
+  List<VidhiQuickArea> get _areas => widget.quickAreas ?? _defaultQuickAreas;
 
   @override
   void initState() {
@@ -91,7 +165,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
     final seq = ++_geoSeq;
     if (mounted) setState(() => _geocoding = true);
     try {
-      final marks = await placemarkFromCoordinates(pos.latitude, pos.longitude);
+      final marks = await _geocoder.placemarkFromCoordinates(pos.latitude, pos.longitude);
       if (seq != _geoSeq || !mounted) return;
       if (marks.isNotEmpty) {
         final p = marks.first;
@@ -121,15 +195,15 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
     }
   }
 
-  void _jumpToQuickArea(String name, double lat, double lng, String pin) {
-    final target = LatLng(lat, lng);
-    _geoSeq++; // cancel any stale in-flight geocode
+  void _jumpToQuickArea(VidhiQuickArea area) {
+    final target = LatLng(area.latitude, area.longitude);
+    _geoSeq++;
     _mapCtrl.move(target, 15.5);
     setState(() {
       _center = target;
-      _addressLine = '$name, Bengaluru, Karnataka';
+      _addressLine = '${area.name}, Bengaluru, Karnataka';
       _city = 'Bengaluru';
-      _postalCode = pin;
+      _postalCode = area.postalCode;
       _geocoding = false;
     });
   }
@@ -193,7 +267,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
     if (q.isEmpty) return;
     setState(() => _searching = true);
     try {
-      final locs = await locationFromAddress(q);
+      final locs = await _geocoder.locationFromAddress(q);
       if (locs.isNotEmpty && mounted) {
         final target = LatLng(locs.first.latitude, locs.first.longitude);
         _mapCtrl.move(target, 15.5);
@@ -237,10 +311,10 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Select Location',
-                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                        widget.title,
+                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                       ),
                     ),
                     IconButton(
@@ -249,44 +323,50 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                     ),
                   ],
                 ),
-                TextField(
-                  controller: _searchCtrl,
-                  textInputAction: TextInputAction.search,
-                  onSubmitted: (_) => _searchPlace(),
-                  decoration: InputDecoration(
-                    hintText: 'Search area, landmark, or PIN',
-                    prefixIcon: const Icon(Icons.search_rounded),
-                    suffixIcon: _searching
-                        ? const Padding(
-                            padding: EdgeInsets.all(12),
-                            child: SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                if (widget.enableSearch)
+                  TextField(
+                    controller: _searchCtrl,
+                    textInputAction: TextInputAction.search,
+                    onSubmitted: (_) => _searchPlace(),
+                    decoration: InputDecoration(
+                      hintText: 'Search area, landmark, or PIN',
+                      prefixIcon: const Icon(Icons.search_rounded),
+                      suffixIcon: _searching
+                          ? const Padding(
+                              padding: EdgeInsets.all(12),
+                              child: SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              ),
+                            )
+                          : IconButton(
+                              icon: const Icon(Icons.arrow_forward_rounded, color: VidhiColors.primary),
+                              onPressed: _searchPlace,
                             ),
-                          )
-                        : IconButton(
-                            icon: const Icon(Icons.arrow_forward_rounded, color: VidhiColors.primary),
-                            onPressed: _searchPlace,
+                    ),
+                  ),
+                if (_areas.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    height: 34,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: _areas.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (_, i) {
+                        final area = _areas[i];
+                        return ActionChip(
+                          label: Text(
+                            area.name,
+                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                           ),
+                          onPressed: () => _jumpToQuickArea(area),
+                        );
+                      },
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                SizedBox(
-                  height: 34,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: _quickAreas.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 8),
-                    itemBuilder: (_, i) {
-                      final area = _quickAreas[i];
-                      return ActionChip(
-                        label: Text(area.$1, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-                        onPressed: () => _jumpToQuickArea(area.$1, area.$2, area.$3, area.$4),
-                      );
-                    },
-                  ),
-                ),
+                ],
               ],
             ),
           ),
@@ -327,22 +407,23 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                     color: VidhiColors.primary,
                   ),
                 ),
-                Positioned(
-                  right: 14,
-                  bottom: 14,
-                  child: FloatingActionButton.small(
-                    tooltip: 'Current Location',
-                    backgroundColor: VidhiColors.white,
-                    onPressed: _locating ? null : _locateMe,
-                    child: _locating
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.my_location_rounded, color: VidhiColors.primary),
+                if (widget.enableCurrentLocation)
+                  Positioned(
+                    right: 14,
+                    bottom: 14,
+                    child: FloatingActionButton.small(
+                      tooltip: 'Current Location',
+                      backgroundColor: VidhiColors.white,
+                      onPressed: _locating ? null : _locateMe,
+                      child: _locating
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.my_location_rounded, color: VidhiColors.primary),
+                    ),
                   ),
-                ),
               ],
             ),
           ),
@@ -378,7 +459,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                 ],
                 const SizedBox(height: 12),
                 VidhiButton(
-                  label: 'Confirm Location',
+                  label: widget.confirmLabel,
                   onPressed: () => Navigator.pop(
                     context,
                     VidhiMapPickerResult(

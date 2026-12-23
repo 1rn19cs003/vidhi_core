@@ -3,10 +3,15 @@ import '../models/models.dart';
 import '../theme/vidhi_theme.dart';
 import 'atoms.dart';
 
+/// Hero card displaying puja artwork, price badge, duration, and highlights.
 class VidhiPujaHeroHeader extends StatelessWidget {
+  /// Puja model to display.
   final PujaModel puja;
+
+  /// Bundled asset path for the puja hero image.
   final String imageAsset;
 
+  /// Creates a [VidhiPujaHeroHeader].
   const VidhiPujaHeroHeader({
     super.key,
     required this.puja,
@@ -93,10 +98,15 @@ class VidhiPujaHeroHeader extends StatelessWidget {
   }
 }
 
+/// Interactive 7-day date strip and time-of-day Muhurat slot selector.
 class VidhiMuhuratSlotSelector extends StatelessWidget {
+  /// Currently selected date and time.
   final DateTime selectedDateTime;
+
+  /// Called when the user picks a new date or time slot.
   final ValueChanged<DateTime> onChanged;
 
+  /// Creates a [VidhiMuhuratSlotSelector].
   const VidhiMuhuratSlotSelector({
     super.key,
     required this.selectedDateTime,
@@ -212,14 +222,23 @@ class VidhiMuhuratSlotSelector extends StatelessWidget {
   }
 }
 
+/// Expandable card showing samagri checklist items for a puja.
 class VidhiSamagriChecklistCard extends StatefulWidget {
+  /// Puja slug used to select default checklist items when [customItems] is null.
   final String pujaSlug;
+
+  /// Default samagri arrangement mode (`PANDIT_BRINGS` or `CUSTOMER_ARRANGES`).
   final String defaultMode;
 
+  /// Optional custom checklist items overriding built-in defaults.
+  final List<String>? customItems;
+
+  /// Creates a [VidhiSamagriChecklistCard].
   const VidhiSamagriChecklistCard({
     super.key,
     required this.pujaSlug,
     required this.defaultMode,
+    this.customItems,
   });
 
   @override
@@ -230,6 +249,7 @@ class _VidhiSamagriChecklistCardState extends State<VidhiSamagriChecklistCard> {
   bool _expanded = false;
 
   List<String> _items() {
+    if (widget.customItems != null) return widget.customItems!;
     if (widget.pujaSlug.contains('satyanarayan')) {
       return const [
         'Kalash, Coconut & Mango Leaves',
@@ -306,16 +326,35 @@ class _VidhiSamagriChecklistCardState extends State<VidhiSamagriChecklistCard> {
   }
 }
 
+/// Optional Sankalp details form card for Gotra, family names, and special notes.
 class VidhiSankalpCard extends StatelessWidget {
+  /// Controller for the Gotra field.
   final TextEditingController gotraCtrl;
+
+  /// Controller for devotee / family names.
   final TextEditingController familyCtrl;
+
+  /// Controller for special instructions or landmark notes.
   final TextEditingController noteCtrl;
 
+  /// Whether to show the Gotra input field.
+  final bool showGotra;
+
+  /// Whether to show the family names input field.
+  final bool showFamilyNames;
+
+  /// Whether to show the special note input field.
+  final bool showNotes;
+
+  /// Creates a [VidhiSankalpCard].
   const VidhiSankalpCard({
     super.key,
     required this.gotraCtrl,
     required this.familyCtrl,
     required this.noteCtrl,
+    this.showGotra = true,
+    this.showFamilyNames = true,
+    this.showNotes = true,
   });
 
   @override
@@ -334,20 +373,25 @@ class VidhiSankalpCard extends StatelessWidget {
             style: TextStyle(fontSize: 12, color: VidhiColors.textSecondary),
           ),
           const SizedBox(height: 12),
-          TextField(
-            controller: gotraCtrl,
-            decoration: const InputDecoration(labelText: 'Gotra (e.g. Kashyap, Bharadwaj)'),
-          ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: familyCtrl,
-            decoration: const InputDecoration(labelText: 'Devotee / Family Names for Sankalp'),
-          ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: noteCtrl,
-            decoration: const InputDecoration(labelText: 'Special Request or Landmark Note'),
-          ),
+          if (showGotra) ...[
+            TextField(
+              controller: gotraCtrl,
+              decoration: const InputDecoration(labelText: 'Gotra (e.g. Kashyap, Bharadwaj)'),
+            ),
+            const SizedBox(height: 10),
+          ],
+          if (showFamilyNames) ...[
+            TextField(
+              controller: familyCtrl,
+              decoration: const InputDecoration(labelText: 'Devotee / Family Names for Sankalp'),
+            ),
+            const SizedBox(height: 10),
+          ],
+          if (showNotes)
+            TextField(
+              controller: noteCtrl,
+              decoration: const InputDecoration(labelText: 'Special Request or Landmark Note'),
+            ),
         ],
       ),
     );

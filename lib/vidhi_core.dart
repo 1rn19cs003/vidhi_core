@@ -1,3 +1,7 @@
+/// Shared core UI atoms, theme, API client, auth screens, and configurable
+/// map location picker for Vidhi Flutter applications.
+library;
+
 export 'src/api/vidhi_api_client.dart';
 export 'src/i18n/vidhi_strings.dart';
 export 'src/models/models.dart';

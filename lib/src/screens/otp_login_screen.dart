@@ -4,19 +4,42 @@ import '../i18n/vidhi_strings.dart';
 import '../theme/vidhi_theme.dart';
 import '../widgets/atoms.dart';
 
+/// Phone OTP authentication screen with optional language selector and consent checkbox.
 class OtpLoginScreen extends StatefulWidget {
+  /// API client used for OTP request and verification.
   final VidhiApiClient api;
+
+  /// Localization key for the header title.
   final String appTitleKey;
+
+  /// Whether to render larger touch targets.
   final bool largeTargets;
+
+  /// Optional header image asset path.
   final String? headerImageAsset;
+
+  /// Whether to display the top-right language dropdown.
+  final bool showLanguageSelector;
+
+  /// Whether to display the inline privacy/terms consent checkbox.
+  final bool showConsentCheckbox;
+
+  /// Optional custom language options; defaults to English, Hindi, and Kannada.
+  final List<VidhiDropdownOption<String>>? languageOptions;
+
+  /// Callback invoked after OTP verification succeeds.
   final VoidCallback onAuthenticated;
 
+  /// Creates an [OtpLoginScreen].
   const OtpLoginScreen({
     super.key,
     required this.api,
     required this.appTitleKey,
     this.largeTargets = false,
     this.headerImageAsset,
+    this.showLanguageSelector = true,
+    this.showConsentCheckbox = true,
+    this.languageOptions,
     required this.onAuthenticated,
   });
 
@@ -112,24 +135,26 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                 bottom: false,
                 child: Column(
                   children: [
-                    Align(
-                      alignment: Alignment.topRight,
-                      child: VidhiDropdown<String>(
-                        value: _lang,
-                        onDark: true,
-                        compact: true,
-                        leadingIcon: Icons.translate_rounded,
-                        options: const [
-                          VidhiDropdownOption(value: 'en', label: 'English'),
-                          VidhiDropdownOption(value: 'hi', label: 'हिन्दी'),
-                          VidhiDropdownOption(value: 'kn', label: 'ಕನ್ನಡ'),
-                        ],
-                        onChanged: (val) async {
-                          setState(() => _lang = val);
-                          await widget.api.setLanguage(val);
-                        },
+                    if (widget.showLanguageSelector)
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: VidhiDropdown<String>(
+                          value: _lang,
+                          onDark: true,
+                          compact: true,
+                          leadingIcon: Icons.translate_rounded,
+                          options: widget.languageOptions ??
+                              const [
+                                VidhiDropdownOption(value: 'en', label: 'English'),
+                                VidhiDropdownOption(value: 'hi', label: 'हिन्दी'),
+                                VidhiDropdownOption(value: 'kn', label: 'ಕನ್ನಡ'),
+                              ],
+                          onChanged: (val) async {
+                            setState(() => _lang = val);
+                            await widget.api.setLanguage(val);
+                          },
+                        ),
                       ),
-                    ),
                     const SizedBox(height: 8),
                     Container(
                       padding: const EdgeInsets.all(14),
@@ -206,15 +231,16 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                             prefixIcon: const Icon(Icons.lock_outline_rounded),
                           ),
                         ),
-                        CheckboxListTile(
-                          value: _consent,
-                          contentPadding: EdgeInsets.zero,
-                          onChanged: (v) => setState(() => _consent = v ?? false),
-                          title: Text(
-                            VidhiStrings.t(_lang, 'consent'),
-                            style: const TextStyle(fontSize: 12),
+                        if (widget.showConsentCheckbox)
+                          CheckboxListTile(
+                            value: _consent,
+                            contentPadding: EdgeInsets.zero,
+                            onChanged: (v) => setState(() => _consent = v ?? false),
+                            title: Text(
+                              VidhiStrings.t(_lang, 'consent'),
+                              style: const TextStyle(fontSize: 12),
+                            ),
                           ),
-                        ),
                       ],
                       const SizedBox(height: 18),
                       VidhiButton(

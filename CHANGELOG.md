@@ -1,3 +1,10 @@
+## 1.0.2
+
+* Upgraded `flutter_map` (`^8.0.0`), `geocoding` (`^5.0.0`), and `latlong2` (`^0.10.1`) to latest stable versions.
+* Added optional feature-toggle flags across `VidhiMapPickerSheet`, `OtpLoginScreen`, `VidhiSamagriChecklistCard`, and `VidhiSankalpCard` so consumers can enable or disable optional fields.
+* Added comprehensive `dartdoc` comments and a runnable `example/` app.
+* Updated author attribution for Abhishek Jaiswal (`1rn19cs003`).
+
 ## 1.0.1
 
 * Switched `VidhiMapPickerSheet` to free Esri World Street Map tiles (no API key required).

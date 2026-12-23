@@ -1,11 +1,24 @@
+/// Represents a serviceable city supported by the Vidhi platform.
 class CityModel {
+  /// Unique city ID.
   final String id;
+
+  /// Short city code (e.g. `BLR`).
   final String code;
+
+  /// Display city name (e.g. `Bengaluru`).
   final String name;
+
+  /// State name (e.g. `Karnataka`).
   final String state;
+
+  /// Default language code for the city.
   final String defaultLanguage;
+
+  /// List of supported language codes.
   final List<String> supportedLanguages;
 
+  /// Creates a [CityModel].
   const CityModel({
     required this.id,
     required this.code,
@@ -15,6 +28,7 @@ class CityModel {
     required this.supportedLanguages,
   });
 
+  /// Parses a [CityModel] from a JSON map.
   factory CityModel.fromJson(Map<String, dynamic> json) {
     return CityModel(
       id: json['id'] as String,
@@ -29,12 +43,18 @@ class CityModel {
   }
 }
 
+/// Represents a single samagri item and its quantity.
 class SamagriItem {
+  /// Item name.
   final String item;
+
+  /// Required quantity description.
   final String quantity;
 
+  /// Creates a [SamagriItem].
   const SamagriItem({required this.item, required this.quantity});
 
+  /// Parses a [SamagriItem] from a JSON map.
   factory SamagriItem.fromJson(Map<String, dynamic> json) {
     return SamagriItem(
       item: (json['item'] as String?) ?? '',
@@ -43,6 +63,7 @@ class SamagriItem {
   }
 }
 
+/// Represents a puja ritual in the catalog.
 class PujaModel {
   final String id;
   final String slug;
