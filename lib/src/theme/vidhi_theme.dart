@@ -34,6 +34,7 @@ class VidhiTheme {
   static ThemeData customerTheme() {
     return ThemeData(
       useMaterial3: true,
+      brightness: Brightness.light,
       colorScheme: const ColorScheme.light(
         primary: VidhiColors.primary,
         primaryContainer: VidhiColors.primaryLight,
@@ -46,6 +47,13 @@ class VidhiTheme {
         onSurface: VidhiColors.textPrimary,
       ),
       scaffoldBackgroundColor: VidhiColors.bgLight,
+      textTheme: const TextTheme(
+        bodyLarge: TextStyle(color: VidhiColors.textPrimary),
+        bodyMedium: TextStyle(color: VidhiColors.textPrimary),
+        bodySmall: TextStyle(color: VidhiColors.textSecondary),
+        titleMedium: TextStyle(fontWeight: FontWeight.w700, color: VidhiColors.textPrimary),
+        labelLarge: TextStyle(fontWeight: FontWeight.w700, color: VidhiColors.textPrimary),
+      ),
       iconTheme: const IconThemeData(size: 20, color: VidhiColors.textPrimary),
       appBarTheme: const AppBarTheme(
         backgroundColor: VidhiColors.white,
@@ -79,6 +87,10 @@ class VidhiTheme {
       inputDecorationTheme: const InputDecorationTheme(
         filled: true,
         fillColor: VidhiColors.surfaceAlt,
+        labelStyle: TextStyle(color: VidhiColors.textSecondary),
+        floatingLabelStyle: TextStyle(color: VidhiColors.primary, fontWeight: FontWeight.w600),
+        hintStyle: TextStyle(color: VidhiColors.gray500),
+        prefixIconColor: VidhiColors.textSecondary,
         border: OutlineInputBorder(
           borderSide: BorderSide(color: VidhiColors.border),
           borderRadius: BorderRadius.all(Radius.circular(16)),
@@ -93,11 +105,13 @@ class VidhiTheme {
 
   /// Pandit app uses the same cohesive palette with larger typography & touch targets
   static ThemeData panditTheme() {
-    return customerTheme().copyWith(
+    final base = customerTheme();
+    return base.copyWith(
       scaffoldBackgroundColor: VidhiColors.whiteOff,
-      textTheme: const TextTheme(
-        bodyMedium: TextStyle(fontSize: 16, color: VidhiColors.textPrimary),
-        titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: VidhiColors.textPrimary),
+      textTheme: base.textTheme.copyWith(
+        bodyLarge: const TextStyle(fontSize: 16, color: VidhiColors.textPrimary),
+        bodyMedium: const TextStyle(fontSize: 16, color: VidhiColors.textPrimary),
+        titleMedium: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: VidhiColors.textPrimary),
       ),
     );
   }

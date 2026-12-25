@@ -1,3 +1,7 @@
+## 1.0.3
+
+* Fixed `VidhiTheme.panditTheme()` and `VidhiTheme.customerTheme()` explicit light-mode text and `InputDecorationTheme` colors to prevent white/low-contrast text on dark-mode devices.
+
 ## 1.0.2
 
 * Upgraded `flutter_map` (`^8.0.0`), `geocoding` (`^5.0.0`), and `latlong2` (`^0.10.1`) to latest stable versions.
