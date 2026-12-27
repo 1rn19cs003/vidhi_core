@@ -48,7 +48,7 @@ class OtpLoginScreen extends StatefulWidget {
 }
 
 class _OtpLoginScreenState extends State<OtpLoginScreen> {
-  final _phoneCtrl = TextEditingController(text: '+919000000009');
+  final _phoneCtrl = TextEditingController();
   final _otpCtrl = TextEditingController();
   String _lang = 'hi';
   bool _otpSent = false;
