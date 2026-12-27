@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -25,11 +26,16 @@ class VidhiApiClient {
 
   final String baseUrl;
   final http.Client _client;
+  final FlutterSecureStorage _secureStorage;
   String? _cachedToken;
 
-  VidhiApiClient({String? baseUrl, http.Client? client})
-      : baseUrl = baseUrl ?? _defaultBaseUrl(),
-        _client = client ?? http.Client();
+  VidhiApiClient({
+    String? baseUrl,
+    http.Client? client,
+    FlutterSecureStorage? secureStorage,
+  })  : baseUrl = baseUrl ?? _defaultBaseUrl(),
+        _client = client ?? http.Client(),
+        _secureStorage = secureStorage ?? const FlutterSecureStorage();
 
   static String _defaultBaseUrl() {
     const defined = String.fromEnvironment('API_BASE_URL');
@@ -42,19 +48,39 @@ class VidhiApiClient {
 
   Future<String?> getToken() async {
     if (_cachedToken != null) return _cachedToken;
-    final prefs = await SharedPreferences.getInstance();
-    _cachedToken = prefs.getString(_tokenKey);
+    String? token;
+    try {
+      token = await _secureStorage.read(key: _tokenKey);
+    } catch (_) {
+      // Fall back to legacy SharedPreferences only for migration if keystore read fails
+    }
+    if (token == null) {
+      final prefs = await SharedPreferences.getInstance();
+      final legacy = prefs.getString(_tokenKey);
+      if (legacy != null) {
+        token = legacy;
+        try {
+          await _secureStorage.write(key: _tokenKey, value: legacy);
+          await prefs.remove(_tokenKey);
+        } catch (_) {}
+      }
+    }
+    _cachedToken = token;
     return _cachedToken;
   }
 
   Future<void> setToken(String token) async {
     _cachedToken = token;
+    await _secureStorage.write(key: _tokenKey, value: token);
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_tokenKey, token);
+    await prefs.remove(_tokenKey);
   }
 
   Future<void> clearToken() async {
     _cachedToken = null;
+    try {
+      await _secureStorage.delete(key: _tokenKey);
+    } catch (_) {}
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_tokenKey);
   }
