@@ -1,6 +1,9 @@
 ## 1.0.3
 
-* Fixed `VidhiTheme.panditTheme()` and `VidhiTheme.customerTheme()` explicit light-mode text and `InputDecorationTheme` colors to prevent white/low-contrast text on dark-mode devices.
+* **Security (`DEF-006`)**: Stored JWT access/refresh tokens in OS-backed encrypted storage (`flutter_secure_storage` — Android Keystore / iOS Keychain) with automatic migration from legacy `SharedPreferences`.
+* **Privacy**: Unchecked consent by default on `TermsConsentScreen` with localized DPDP Act 2023 notice (`en`, `hi`, `kn`).
+* **Security (`DEF-016`)**: Removed hardcoded default phone number from `OtpLoginScreen`.
+* **Theme**: Fixed `VidhiTheme.panditTheme()` and `VidhiTheme.customerTheme()` explicit light-mode text and `InputDecorationTheme` colors to prevent white/low-contrast text on dark-mode devices.
 
 ## 1.0.2
 
