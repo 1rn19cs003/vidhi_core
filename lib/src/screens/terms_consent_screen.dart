@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../api/vidhi_api_client.dart';
+import '../i18n/vidhi_strings.dart';
 import '../theme/vidhi_theme.dart';
 import '../widgets/atoms.dart';
 
@@ -22,10 +23,28 @@ class TermsConsentScreen extends StatefulWidget {
 class _TermsConsentScreenState extends State<TermsConsentScreen> {
   bool _agreed = false;
   bool _saving = false;
+  String _lang = 'hi';
+
+  @override
+  void initState() {
+    super.initState();
+    widget.api.getLanguage().then((lang) {
+      if (mounted) setState(() => _lang = lang);
+    });
+  }
 
   Future<void> _accept() async {
     if (!_agreed) return;
     setState(() => _saving = true);
+    try {
+      await widget.api.post('/auth/me/consent', {
+        'accepted': true,
+        'languageCode': _lang,
+        'policyVersion': 'v1.0',
+      });
+    } catch (_) {
+      // Allow local progress if offline; backend sync will happen on next consent/auth call.
+    }
     await widget.api.setAcceptedTerms(true);
     if (mounted) {
       setState(() => _saving = false);
@@ -38,7 +57,7 @@ class _TermsConsentScreenState extends State<TermsConsentScreen> {
     return Scaffold(
       backgroundColor: VidhiColors.whiteOff,
       appBar: AppBar(
-        title: const Text('Terms & Privacy'),
+        title: Text(VidhiStrings.t(_lang, 'terms_title')),
         automaticallyImplyLeading: false,
       ),
       body: SafeArea(
@@ -68,10 +87,10 @@ class _TermsConsentScreenState extends State<TermsConsentScreen> {
                               ),
                             ),
                             const SizedBox(width: 12),
-                            const Expanded(
+                            Expanded(
                               child: Text(
-                                'Vidhi Terms & Conditions',
-                                style: TextStyle(
+                                VidhiStrings.t(_lang, 'terms_heading'),
+                                style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w800,
                                 ),
@@ -80,33 +99,29 @@ class _TermsConsentScreenState extends State<TermsConsentScreen> {
                           ],
                         ),
                         const SizedBox(height: 16),
-                        const Text(
-                          'Before you book or perform pujas on Vidhi, please review and agree to our platform terms:',
-                          style: TextStyle(
+                        Text(
+                          VidhiStrings.t(_lang, 'terms_intro'),
+                          style: const TextStyle(
                             fontSize: 14,
                             color: VidhiColors.textSecondary,
                           ),
                         ),
                         const SizedBox(height: 14),
-                        const _TermItem(
-                          title: '1. Transparent Puja Pricing & Bookings',
-                          body:
-                              'All puja dakshina and samagri charges are displayed upfront before booking. Cancellations and reschedules follow the active city policy.',
+                        _TermItem(
+                          title: VidhiStrings.t(_lang, 'term_1_title'),
+                          body: VidhiStrings.t(_lang, 'term_1_body'),
                         ),
-                        const _TermItem(
-                          title: '2. Verified Panditjis & Safety',
-                          body:
-                              'Vidhi verifies Panditji credentials and uses OTP start/completion verification for every scheduled ritual.',
+                        _TermItem(
+                          title: VidhiStrings.t(_lang, 'term_2_title'),
+                          body: VidhiStrings.t(_lang, 'term_2_body'),
                         ),
-                        const _TermItem(
-                          title: '3. Location & Contact Privacy',
-                          body:
-                              'Your saved addresses, phone number, and location coordinates are used solely for pandit assignment, arrival navigation, and booking updates.',
+                        _TermItem(
+                          title: VidhiStrings.t(_lang, 'term_3_title'),
+                          body: VidhiStrings.t(_lang, 'term_3_body'),
                         ),
-                        const _TermItem(
-                          title: '4. Respectful Conduct',
-                          body:
-                              'Both customers and Panditjis agree to maintain respectful, safe, and punctual conduct during all scheduled rituals.',
+                        _TermItem(
+                          title: VidhiStrings.t(_lang, 'term_4_title'),
+                          body: VidhiStrings.t(_lang, 'term_4_body'),
                         ),
                       ],
                     ),
@@ -119,14 +134,14 @@ class _TermsConsentScreenState extends State<TermsConsentScreen> {
                 activeColor: VidhiColors.primary,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 4),
                 onChanged: (v) => setState(() => _agreed = v ?? false),
-                title: const Text(
-                  'I have read and agree to the Vidhi Terms & Conditions and Privacy Policy.',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                title: Text(
+                  VidhiStrings.t(_lang, 'terms_agree'),
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                 ),
               ),
               const SizedBox(height: 8),
               VidhiButton(
-                label: 'Agree & Continue',
+                label: VidhiStrings.t(_lang, 'terms_cta'),
                 loading: _saving,
                 onPressed: _agreed ? _accept : null,
               ),
@@ -134,9 +149,9 @@ class _TermsConsentScreenState extends State<TermsConsentScreen> {
                 const SizedBox(height: 6),
                 TextButton(
                   onPressed: widget.onDeclined,
-                  child: const Text(
-                    'Decline & Sign Out',
-                    style: TextStyle(color: VidhiColors.textSecondary),
+                  child: Text(
+                    VidhiStrings.t(_lang, 'terms_decline'),
+                    style: const TextStyle(color: VidhiColors.textSecondary),
                   ),
                 ),
               ],

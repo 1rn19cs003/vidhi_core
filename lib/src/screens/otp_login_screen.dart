@@ -52,7 +52,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
   final _otpCtrl = TextEditingController();
   String _lang = 'hi';
   bool _otpSent = false;
-  bool _consent = true;
+  bool _consent = false;
   bool _busy = false;
   String? _devOtp;
   String? _error;
@@ -90,7 +90,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
 
   Future<void> _verifyOtp() async {
     if (!_consent) {
-      setState(() => _error = 'Please accept the Privacy Policy & Terms');
+      setState(() => _error = VidhiStrings.t(_lang, 'consent_required'));
       return;
     }
     setState(() {
@@ -102,7 +102,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
         'phone': _phoneCtrl.text.trim(),
         'otp': _otpCtrl.text.trim(),
         'preferredLanguage': _lang,
-        'consentAccepted': true,
+        'consentAccepted': _consent,
       }) as Map<String, dynamic>;
       await widget.api.setToken(res['accessToken'] as String);
       widget.onAuthenticated();

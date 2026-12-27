@@ -89,6 +89,14 @@ class VidhiApiClient {
     await prefs.setBool(_termsKey, accepted);
   }
 
+  /// Scrubs phone numbers, emails, and 12-digit IDs/PAN strings before logging.
+  static String redactPiiForLog(String input) {
+    return input
+        .replaceAll(RegExp(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'), '[EMAIL_REDACTED]')
+        .replaceAll(RegExp(r'\+?\d{10,13}'), '[PHONE_REDACTED]')
+        .replaceAll(RegExp(r'\b[A-Z]{5}\d{4}[A-Z]\b'), '[PAN_REDACTED]');
+  }
+
   Future<bool> getNotificationsEnabled() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_notifKey) ?? true;
