@@ -1,3 +1,8 @@
+## 1.0.5
+
+* **Auth UX**: Added automatic country-code prefixing (`defaultCountryCode: '+91'`) and `OtpLoginScreen.normalizePhone(...)` so users can type 10-digit numbers without manually entering `+91` (still supports pasting `+91...` or leading `0`).
+* **Consent enforcement**: Privacy Policy & Terms checkbox is now visible before **Send OTP** as well as during **Verify & Continue**, and disables both actions until checked.
+
 ## 1.0.4
 
 * **Analytics (`DEF-029`)**: Added non-blocking `VidhiApiClient.trackFunnelEvent(...)` helper for PII-free funnel tracking (`puja_viewed`, `slot_picked`, `payment_started`, `paid`, `completed`).

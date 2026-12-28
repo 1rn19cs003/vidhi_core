@@ -26,4 +26,13 @@ void main() {
     expect(model.basePriceInr, 3100);
     expect(model.samagriChecklist.length, 1);
   });
+
+  test('OtpLoginScreen.normalizePhone applies default country code cleanly', () {
+    expect(OtpLoginScreen.normalizePhone('9876543210'), '+919876543210');
+    expect(OtpLoginScreen.normalizePhone('09876543210'), '+919876543210');
+    expect(OtpLoginScreen.normalizePhone('919876543210'), '+919876543210');
+    expect(OtpLoginScreen.normalizePhone('+919876543210'), '+919876543210');
+    expect(OtpLoginScreen.normalizePhone('98765 43210'), '+919876543210');
+    expect(OtpLoginScreen.normalizePhone('4155551234', countryCode: '+1'), '+14155551234');
+  });
 }

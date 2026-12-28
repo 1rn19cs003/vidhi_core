@@ -24,11 +24,32 @@ class OtpLoginScreen extends StatefulWidget {
   /// Whether to display the inline privacy/terms consent checkbox.
   final bool showConsentCheckbox;
 
+  /// Default country dial code automatically applied when users omit it.
+  final String defaultCountryCode;
+
   /// Optional custom language options; defaults to English, Hindi, and Kannada.
   final List<VidhiDropdownOption<String>>? languageOptions;
 
   /// Callback invoked after OTP verification succeeds.
   final VoidCallback onAuthenticated;
+
+  /// Normalizes user phone input by applying [countryCode] when omitted.
+  static String normalizePhone(String raw, {String countryCode = '+91'}) {
+    final cleaned = raw.trim().replaceAll(RegExp(r'[\s\-()]'), '');
+    if (cleaned.isEmpty) return '';
+    if (cleaned.startsWith('+')) {
+      return '+${cleaned.substring(1).replaceAll(RegExp(r'\D'), '')}';
+    }
+    final digits = cleaned.replaceAll(RegExp(r'\D'), '');
+    final ccDigits = countryCode.replaceAll(RegExp(r'\D'), '');
+    if (digits.length == ccDigits.length + 10 && digits.startsWith(ccDigits)) {
+      return '+$digits';
+    }
+    if (digits.length == 11 && digits.startsWith('0')) {
+      return '+$ccDigits${digits.substring(1)}';
+    }
+    return '+$ccDigits$digits';
+  }
 
   /// Creates an [OtpLoginScreen].
   const OtpLoginScreen({
@@ -39,6 +60,7 @@ class OtpLoginScreen extends StatefulWidget {
     this.headerImageAsset,
     this.showLanguageSelector = true,
     this.showConsentCheckbox = true,
+    this.defaultCountryCode = '+91',
     this.languageOptions,
     required this.onAuthenticated,
   });
@@ -65,7 +87,23 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
     });
   }
 
+  String get _normalizedPhone => OtpLoginScreen.normalizePhone(
+        _phoneCtrl.text,
+        countryCode: widget.defaultCountryCode,
+      );
+
+  bool get _canProceed => !widget.showConsentCheckbox || _consent;
+
   Future<void> _sendOtp() async {
+    if (!_canProceed) {
+      setState(() => _error = VidhiStrings.t(_lang, 'consent_required'));
+      return;
+    }
+    final phone = _normalizedPhone;
+    if (phone.replaceAll(RegExp(r'\D'), '').length < 11) {
+      setState(() => _error = 'Please enter a valid mobile number.');
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
@@ -73,7 +111,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
     try {
       await widget.api.setLanguage(_lang);
       final res = await widget.api.post('/auth/otp/request', {
-        'phone': _phoneCtrl.text.trim(),
+        'phone': phone,
       }) as Map<String, dynamic>;
       final devOtp = res['devOtp'] as String?;
       setState(() {
@@ -89,7 +127,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
   }
 
   Future<void> _verifyOtp() async {
-    if (!_consent) {
+    if (!_canProceed) {
       setState(() => _error = VidhiStrings.t(_lang, 'consent_required'));
       return;
     }
@@ -99,7 +137,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
     });
     try {
       final res = await widget.api.post('/auth/otp/verify', {
-        'phone': _phoneCtrl.text.trim(),
+        'phone': _normalizedPhone,
         'otp': _otpCtrl.text.trim(),
         'preferredLanguage': _lang,
         'consentAccepted': _consent,
@@ -213,6 +251,12 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                         keyboardType: TextInputType.phone,
                         decoration: InputDecoration(
                           labelText: VidhiStrings.t(_lang, 'phone_label'),
+                          hintText: '9876543210',
+                          prefixText: '${widget.defaultCountryCode}  ',
+                          prefixStyle: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: VidhiColors.textPrimary,
+                          ),
                           prefixIcon: const Icon(Icons.phone_android_rounded),
                         ),
                       ),
@@ -231,23 +275,31 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                             prefixIcon: const Icon(Icons.lock_outline_rounded),
                           ),
                         ),
-                        if (widget.showConsentCheckbox)
-                          CheckboxListTile(
-                            value: _consent,
-                            contentPadding: EdgeInsets.zero,
-                            onChanged: (v) => setState(() => _consent = v ?? false),
-                            title: Text(
-                              VidhiStrings.t(_lang, 'consent'),
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                          ),
                       ],
-                      const SizedBox(height: 18),
+                      if (widget.showConsentCheckbox) ...[
+                        const SizedBox(height: 10),
+                        CheckboxListTile(
+                          value: _consent,
+                          contentPadding: EdgeInsets.zero,
+                          controlAffinity: ListTileControlAffinity.leading,
+                          onChanged: (v) => setState(() {
+                            _consent = v ?? false;
+                            if (_consent && _error == VidhiStrings.t(_lang, 'consent_required')) {
+                              _error = null;
+                            }
+                          }),
+                          title: Text(
+                            VidhiStrings.t(_lang, 'consent'),
+                            style: const TextStyle(fontSize: 12, color: VidhiColors.textPrimary),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 14),
                       VidhiButton(
                         label: VidhiStrings.t(_lang, _otpSent ? 'verify_otp' : 'send_otp'),
                         large: widget.largeTargets,
                         loading: _busy,
-                        onPressed: _otpSent ? _verifyOtp : _sendOtp,
+                        onPressed: _canProceed ? (_otpSent ? _verifyOtp : _sendOtp) : null,
                       ),
                     ],
                   ),
