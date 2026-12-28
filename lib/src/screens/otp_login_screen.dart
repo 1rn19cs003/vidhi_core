@@ -142,7 +142,10 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
         'preferredLanguage': _lang,
         'consentAccepted': _consent,
       }) as Map<String, dynamic>;
-      await widget.api.setToken(res['accessToken'] as String);
+      await widget.api.setToken(
+        res['accessToken'] as String,
+        refreshToken: res['refreshToken'] as String?,
+      );
       widget.onAuthenticated();
     } catch (e) {
       setState(() => _error = e.toString());

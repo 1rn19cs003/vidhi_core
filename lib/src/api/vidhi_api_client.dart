@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -18,6 +19,7 @@ class ApiException implements Exception {
 
 class VidhiApiClient {
   static const _tokenKey = 'vidhi_jwt_token';
+  static const _refreshKey = 'vidhi_refresh_token';
   static const _langKey = 'vidhi_preferred_lang';
   static const _cityKey = 'vidhi_city_id';
   static const _termsKey = 'vidhi_terms_accepted_v1';
@@ -28,6 +30,7 @@ class VidhiApiClient {
   final http.Client _client;
   final FlutterSecureStorage _secureStorage;
   String? _cachedToken;
+  Future<bool>? _refreshing;
 
   VidhiApiClient({
     String? baseUrl,
@@ -40,6 +43,8 @@ class VidhiApiClient {
   static String _defaultBaseUrl() {
     const defined = String.fromEnvironment('API_BASE_URL');
     if (defined.isNotEmpty) return defined;
+    // A release build must never point at a developer machine.
+    if (kReleaseMode) return 'https://vidhi-fivl.onrender.com/v1';
     if (!kIsWeb && Platform.isAndroid) {
       return 'http://10.0.2.2:4000/v1';
     }
@@ -69,9 +74,15 @@ class VidhiApiClient {
     return _cachedToken;
   }
 
-  Future<void> setToken(String token) async {
+  /// Public policy pages served by the API: privacy, terms, account-deletion.
+  String legalUrl(String page) => '$baseUrl/legal/$page';
+
+  Future<void> setToken(String token, {String? refreshToken}) async {
     _cachedToken = token;
     await _secureStorage.write(key: _tokenKey, value: token);
+    if (refreshToken != null) {
+      await _secureStorage.write(key: _refreshKey, value: refreshToken);
+    }
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_tokenKey);
   }
@@ -80,6 +91,7 @@ class VidhiApiClient {
     _cachedToken = null;
     try {
       await _secureStorage.delete(key: _tokenKey);
+      await _secureStorage.delete(key: _refreshKey);
     } catch (_) {}
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_tokenKey);
@@ -175,10 +187,41 @@ class VidhiApiClient {
 
   Future<dynamic> delete(String path) => _request('DELETE', path);
 
+  /// Access tokens last an hour. Swaps the refresh token for a new pair so the
+  /// user stays signed in; concurrent callers share one attempt.
+  Future<bool> _refreshSession() {
+    return _refreshing ??= () async {
+      try {
+        final refreshToken = await _secureStorage.read(key: _refreshKey);
+        if (refreshToken == null) return false;
+        final res = await _client
+            .post(
+              Uri.parse('$baseUrl/auth/refresh'),
+              headers: const {'Content-Type': 'application/json'},
+              body: jsonEncode({'refreshToken': refreshToken}),
+            )
+            .timeout(_timeout);
+        if (res.statusCode >= 500) {
+          throw const ApiException('Vidhi server is busy. Please try again.', isNetworkError: true);
+        }
+        if (res.statusCode >= 300) return false;
+        final data = jsonDecode(res.body) as Map<String, dynamic>;
+        await setToken(data['accessToken'] as String, refreshToken: data['refreshToken'] as String?);
+        return true;
+      } finally {
+        _refreshing = null;
+      }
+    }();
+  }
+
+  // A sleeping free-tier server can take most of a minute to wake up.
+  static const _timeout = Duration(seconds: 60);
+
   Future<dynamic> _request(
     String method,
     String path, {
     Map<String, dynamic>? body,
+    bool allowRefresh = true,
   }) async {
     final token = await getToken();
     final uri = Uri.parse('$baseUrl$path');
@@ -192,15 +235,15 @@ class VidhiApiClient {
       final encoded = body != null ? jsonEncode(body) : null;
       switch (method) {
         case 'GET':
-          res = await _client.get(uri, headers: headers);
+          res = await _client.get(uri, headers: headers).timeout(_timeout);
         case 'POST':
-          res = await _client.post(uri, headers: headers, body: encoded);
+          res = await _client.post(uri, headers: headers, body: encoded).timeout(_timeout);
         case 'PATCH':
-          res = await _client.patch(uri, headers: headers, body: encoded);
+          res = await _client.patch(uri, headers: headers, body: encoded).timeout(_timeout);
         case 'PUT':
-          res = await _client.put(uri, headers: headers, body: encoded);
+          res = await _client.put(uri, headers: headers, body: encoded).timeout(_timeout);
         case 'DELETE':
-          res = await _client.delete(uri, headers: headers);
+          res = await _client.delete(uri, headers: headers).timeout(_timeout);
         default:
           throw ApiException('Unsupported HTTP method: $method');
       }
@@ -208,6 +251,14 @@ class VidhiApiClient {
       if (res.statusCode >= 200 && res.statusCode < 300) {
         if (res.body.isEmpty) return null;
         return jsonDecode(res.body);
+      }
+
+      if (res.statusCode == 401 &&
+          allowRefresh &&
+          token != null &&
+          !path.startsWith('/auth/otp') &&
+          await _refreshSession()) {
+        return _request(method, path, body: body, allowRefresh: false);
       }
 
       String msg = 'Request failed (${res.statusCode})';
@@ -222,6 +273,11 @@ class VidhiApiClient {
     } on SocketException {
       throw const ApiException(
         'No internet connection. Please check your network and retry.',
+        isNetworkError: true,
+      );
+    } on TimeoutException {
+      throw const ApiException(
+        'Vidhi server is taking too long. Please try again.',
         isNetworkError: true,
       );
     } on http.ClientException {
