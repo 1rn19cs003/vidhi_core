@@ -1,6 +1,6 @@
 name: vidhi_core
 description: Shared UI atoms, API client, auth screens, and map picker for Vidhi Flutter apps.
-version: 1.0.5
+version: 1.0.6
 homepage: https://github.com/1rn19cs003/vidhi_core
 repository: https://github.com/1rn19cs003/vidhi_core
 issue_tracker: https://github.com/1rn19cs003/vidhi_core/issues

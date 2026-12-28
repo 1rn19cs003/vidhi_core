@@ -1,3 +1,7 @@
+## 1.0.6
+
+* **Referrals**: Added reusable `VidhiReferralsScreen` wired to `/v1/promotions/referrals/me` and `/v1/promotions/referrals/apply` with copyable code, reward stats, apply-code form, and referral history.
+
 ## 1.0.5
 
 * **Auth UX**: Added automatic country-code prefixing (`defaultCountryCode: '+91'`) and `OtpLoginScreen.normalizePhone(...)` so users can type 10-digit numbers without manually entering `+91` (still supports pasting `+91...` or leading `0`).
