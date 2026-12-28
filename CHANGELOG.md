@@ -1,3 +1,7 @@
+## 1.0.4
+
+* **Analytics (`DEF-029`)**: Added non-blocking `VidhiApiClient.trackFunnelEvent(...)` helper for PII-free funnel tracking (`puja_viewed`, `slot_picked`, `payment_started`, `paid`, `completed`).
+
 ## 1.0.3
 
 * **Security (`DEF-006`)**: Stored JWT access/refresh tokens in OS-backed encrypted storage (`flutter_secure_storage` — Android Keystore / iOS Keychain) with automatic migration from legacy `SharedPreferences`.

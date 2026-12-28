@@ -115,6 +115,25 @@ class VidhiApiClient {
     await prefs.setBool(_termsKey, accepted);
   }
 
+  /// Sends a PII-free funnel analytics event to the backend without throwing.
+  Future<void> trackFunnelEvent({
+    required String event,
+    String? cityId,
+    String? pujaId,
+    String platform = 'unknown',
+  }) async {
+    try {
+      await post('/analytics/events', {
+        'event': event,
+        if (cityId != null && cityId.isNotEmpty) 'cityId': cityId,
+        if (pujaId != null && pujaId.isNotEmpty) 'pujaId': pujaId,
+        'platform': platform,
+      });
+    } catch (_) {
+      // Analytics must never interrupt user journeys.
+    }
+  }
+
   /// Scrubs phone numbers, emails, and 12-digit IDs/PAN strings before logging.
   static String redactPiiForLog(String input) {
     return input
