@@ -351,7 +351,7 @@ class VidhiApiClient {
       throw ApiException(msg, statusCode: res.statusCode);
     } on SocketException {
       throw ApiException(
-        tr('No internet connection. Please check your network and retry.'),
+        tr('Could not reach Vidhi. Check your internet and try again.'),
         isNetworkError: true,
       );
     } on TimeoutException {

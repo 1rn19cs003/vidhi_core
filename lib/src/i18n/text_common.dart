@@ -156,9 +156,9 @@ const commonTexts = <String, (String, String)>{
   'Night': ('रात', 'ರಾತ್ರಿ'),
 
   // Connection problems
-  'No internet connection. Please check your network and retry.': (
-    'इंटरनेट नहीं है। नेटवर्क देखकर फिर कोशिश करें।',
-    'ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ನೆಟ್‌ವರ್ಕ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+  'Could not reach Vidhi. Check your internet and try again.': (
+    'विधि से संपर्क नहीं हो सका। अपना इंटरनेट देखें और फिर कोशिश करें।',
+    'ವಿಧಿಯನ್ನು ಸಂಪರ್ಕಿಸಲು ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
   ),
   'Vidhi server is taking too long. Please try again.': (
     'सर्वर से जवाब आने में देर हो रही है। फिर कोशिश करें।',
