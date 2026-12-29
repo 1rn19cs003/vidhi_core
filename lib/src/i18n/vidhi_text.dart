@@ -16,6 +16,17 @@ const Map<String, VidhiText> vidhiTexts = {
   ...panditTexts,
 };
 
+/// Languages a Pandit can speak: code and English name (show with [tr]).
+const vidhiSpokenLanguages = {
+  'kn': 'Kannada',
+  'hi': 'Hindi',
+  'en': 'English',
+  'ta': 'Tamil',
+  'te': 'Telugu',
+  'mr': 'Marathi',
+  'sa': 'Sanskrit',
+};
+
 /// The language the whole app is shown in: `en`, `hi` or `kn`.
 final ValueNotifier<String> vidhiLanguage = ValueNotifier('hi');
 

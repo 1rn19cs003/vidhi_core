@@ -222,6 +222,16 @@ const commonTexts = <String, (String, String)>{
   '{0}, rated {1} out of 5': ('{0}, 5 में से {1} रेटिंग', '{0}, 5 ರಲ್ಲಿ {1} ರೇಟಿಂಗ್'),
   '{0}, no ratings yet': ('{0}, अभी कोई रेटिंग नहीं', '{0}, ಇನ್ನೂ ರೇಟಿಂಗ್ ಇಲ್ಲ'),
 
+  // Languages a Pandit speaks
+  'Speaks {0}': ('भाषाएँ: {0}', 'ಭಾಷೆಗಳು: {0}'),
+  'Kannada': ('कन्नड़', 'ಕನ್ನಡ'),
+  'Hindi': ('हिन्दी', 'ಹಿಂದಿ'),
+  'English': ('अंग्रेज़ी', 'ಇಂಗ್ಲಿಷ್'),
+  'Tamil': ('तमिल', 'ತಮಿಳು'),
+  'Telugu': ('तेलुगु', 'ತೆಲುಗು'),
+  'Marathi': ('मराठी', 'ಮರಾಠಿ'),
+  'Sanskrit': ('संस्कृत', 'ಸಂಸ್ಕೃತ'),
+
   // Messages from the server
   'Please wait before requesting another OTP': (
     'नया ओटीपी माँगने से पहले थोड़ा रुकें',
