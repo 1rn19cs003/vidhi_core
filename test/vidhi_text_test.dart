@@ -67,6 +67,11 @@ void main() {
     expect(trServer('Something new'), 'Something new');
   });
 
+  test('headings in booking notes are translated, the customer\'s words are not', () {
+    vidhiLanguage.value = 'hi';
+    expect(vidhiNotes('Gotra: Kashyap | Note: Ring the bell'), 'गोत्र: Kashyap | टिप्पणी: Ring the bell');
+  });
+
   test('puja names use the chosen language, then English', () {
     final puja = {
       'slug': 'griha-pravesh',

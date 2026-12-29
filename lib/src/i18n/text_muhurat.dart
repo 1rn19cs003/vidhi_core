@@ -1,7 +1,7 @@
 /// The daily muhurat banner in the customer app. (Hindi, Kannada)
 const muhuratTexts = <String, (String, String)>{
   'MUHURAT · {0}': ('मुहूर्त · {0}', 'ಮುಹೂರ್ತ · {0}'),
-  '{0} · Tap for details →': ('{0} · जानकारी के लिए दबाएँ →', '{0} · ವಿವರಕ್ಕೆ ಒತ್ತಿರಿ →'),
+  '{0} · Tap for details →': ('{0} · देखें →', '{0} · ನೋಡಿ →'),
   'Significance & Overview': ('महत्व', 'ಮಹತ್ವ'),
   'Benefits of This Occasion': ('इस समय के लाभ', 'ಈ ಸಮಯದ ಪ್ರಯೋಜನಗಳು'),
   'What You Should Do': ('क्या करें', 'ಏನು ಮಾಡಬೇಕು'),

@@ -191,7 +191,7 @@ const panditTexts = <String, (String, String)>{
   'Open Map & Show Directions': ('नक्शा खोलें और रास्ता देखें', 'ನಕ್ಷೆ ತೆರೆದು ದಾರಿ ನೋಡಿ'),
   'Booking Value': ('बुकिंग की रकम', 'ಬುಕಿಂಗ್ ಮೊತ್ತ'),
   'Booking Value: ₹{0}': ('बुकिंग की रकम: ₹{0}', 'ಬುಕಿಂಗ್ ಮೊತ್ತ: ₹{0}'),
-  'Decline': ('अस्वीकार करें', 'ನಿರಾಕರಿಸಿ'),
+  'Decline': ('मना करें', 'ನಿರಾಕರಿಸಿ'),
   'Accept Booking': ('बुकिंग स्वीकार करें', 'ಬುಕಿಂಗ್ ಒಪ್ಪಿಕೊಳ್ಳಿ'),
   "Accepted · Waiting for customer's advance payment": (
     'स्वीकार · ग्राहक के अग्रिम भुगतान का इंतज़ार',
@@ -284,6 +284,10 @@ const panditTexts = <String, (String, String)>{
   'Pujas Completed': ('पूरी पूजाएँ', 'ಪೂರ್ಣಗೊಂಡ ಪೂಜೆಗಳು'),
   'Upcoming / Active': ('आने वाली / चालू', 'ಮುಂಬರುವ / ಸಕ್ರಿಯ'),
   'New Requests': ('नए अनुरोध', 'ಹೊಸ ವಿನಂತಿಗಳು'),
+  "Earnings are shown after Vidhi's commission. Still to be sent to you: ₹{0}": (
+    'कमाई विधि का कमीशन काटकर दिखाई गई है। आपको भेजना बाकी: ₹{0}',
+    'ಗಳಿಕೆಯನ್ನು ವಿಧಿ ಕಮಿಷನ್ ಕಳೆದು ತೋರಿಸಲಾಗಿದೆ. ನಿಮಗೆ ಕಳುಹಿಸಬೇಕಾದದ್ದು: ₹{0}'
+  ),
   'Total Earnings': ('कुल कमाई', 'ಒಟ್ಟು ಗಳಿಕೆ'),
   'Journey Fulfillment Rate': ('पूजा पूरी करने की दर', 'ಪೂಜೆ ಪೂರ್ಣಗೊಳಿಸಿದ ಪ್ರಮಾಣ'),
   'Total bookings handled: {0} · Service radius: {1} km': (

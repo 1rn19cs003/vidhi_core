@@ -58,6 +58,12 @@ String trServer(String message) {
   return message;
 }
 
+/// Booking notes with their headings (saved in English) in the chosen language.
+String vidhiNotes(String notes) => notes.replaceAllMapped(
+      RegExp(r'(^| \| )(Gotra|Sankalp|Note): '),
+      (m) => '${m[1]}${tr(m[2]!)}: ',
+    );
+
 /// The puja's name in the chosen language, from the translations the server sends.
 String vidhiPujaName(Map<String, dynamic>? puja) {
   final names = <String, String>{
