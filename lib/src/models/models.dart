@@ -1,3 +1,5 @@
+import '../i18n/vidhi_text.dart';
+
 /// Represents a serviceable city supported by the Vidhi platform.
 class CityModel {
   /// Unique city ID.
@@ -133,7 +135,7 @@ class AvailablePanditModel {
   factory AvailablePanditModel.fromJson(Map<String, dynamic> json) {
     return AvailablePanditModel(
       panditId: json['panditId'] as String,
-      name: (json['name'] as String?) ?? 'Panditji',
+      name: (json['name'] as String?) ?? tr('Panditji'),
       languages: List<String>.from((json['languages'] as List?) ?? const ['hi']),
       experienceYears: (json['experienceYears'] as num?)?.toInt() ?? 0,
       avgRating: (json['avgRating'] as num?)?.toDouble() ?? 0,

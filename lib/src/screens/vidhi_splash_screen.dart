@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../i18n/vidhi_text.dart';
 import '../theme/vidhi_theme.dart';
 
 class VidhiSplashScreen extends StatefulWidget {
@@ -114,7 +115,7 @@ class _VidhiSplashScreenState extends State<VidhiSplashScreen>
             ),
             const SizedBox(height: 26),
             Text(
-              widget.title,
+              tr(widget.title),
               style: const TextStyle(
                 fontSize: 30,
                 fontWeight: FontWeight.w900,
@@ -124,7 +125,7 @@ class _VidhiSplashScreenState extends State<VidhiSplashScreen>
             ),
             const SizedBox(height: 6),
             Text(
-              widget.subtitle,
+              tr(widget.subtitle),
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,

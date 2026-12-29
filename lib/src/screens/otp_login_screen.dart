@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../i18n/vidhi_text.dart';
 import '../api/vidhi_api_client.dart';
 import '../i18n/vidhi_strings.dart';
 import '../theme/vidhi_theme.dart';
@@ -101,7 +102,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
     }
     final phone = _normalizedPhone;
     if (phone.replaceAll(RegExp(r'\D'), '').length < 11) {
-      setState(() => _error = 'Please enter a valid mobile number.');
+      setState(() => _error = tr('Please enter a valid mobile number.'));
       return;
     }
     setState(() {
@@ -216,7 +217,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'ID-checked Panditjis · Transparent Pricing',
+                      tr('ID-checked Panditjis · Transparent Pricing'),
                       style: TextStyle(
                         fontSize: 13,
                         color: Colors.white.withValues(alpha: 0.9),
@@ -268,7 +269,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                         if (_devOtp != null)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 8),
-                            child: VidhiBadge(label: 'Dev OTP: $_devOtp'),
+                            child: VidhiBadge(label: tr('Dev OTP: {0}', [_devOtp])),
                           ),
                         TextField(
                           controller: _otpCtrl,

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../i18n/vidhi_text.dart';
 
 class ApiException implements Exception {
   final int? statusCode;
@@ -99,10 +100,12 @@ class VidhiApiClient {
 
   Future<String> getLanguage() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_langKey) ?? 'hi';
+    return vidhiLanguage.value = prefs.getString(_langKey) ?? 'hi';
   }
 
+  /// Switches the whole app at once and remembers the choice.
   Future<void> setLanguage(String lang) async {
+    vidhiLanguage.value = lang;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_langKey, lang);
   }
@@ -198,7 +201,7 @@ class VidhiApiClient {
       return getBytes(path, allowRefresh: false);
     }
     if (res.statusCode >= 300) {
-      throw ApiException('Could not load the file (${res.statusCode})', statusCode: res.statusCode);
+      throw ApiException(tr('Could not load the file ({0})', [res.statusCode]), statusCode: res.statusCode);
     }
     return res.bodyBytes;
   }
@@ -218,7 +221,7 @@ class VidhiApiClient {
             )
             .timeout(_timeout);
         if (res.statusCode >= 500) {
-          throw const ApiException('Vidhi server is busy. Please try again.', isNetworkError: true);
+          throw ApiException(tr('Vidhi server is busy. Please try again.'), isNetworkError: true);
         }
         if (res.statusCode >= 300) return false;
         final data = jsonDecode(res.body) as Map<String, dynamic>;
@@ -277,28 +280,28 @@ class VidhiApiClient {
         return _request(method, path, body: body, allowRefresh: false);
       }
 
-      String msg = 'Request failed (${res.statusCode})';
+      String msg = tr('Request failed ({0})', [res.statusCode]);
       try {
         final decoded = jsonDecode(res.body);
         if (decoded is Map<String, dynamic> && decoded['message'] != null) {
           final m = decoded['message'];
-          msg = m is List ? m.join(', ') : m.toString();
+          msg = trServer(m is List ? m.join(', ') : m.toString());
         }
       } catch (_) {}
       throw ApiException(msg, statusCode: res.statusCode);
     } on SocketException {
-      throw const ApiException(
-        'No internet connection. Please check your network and retry.',
+      throw ApiException(
+        tr('No internet connection. Please check your network and retry.'),
         isNetworkError: true,
       );
     } on TimeoutException {
-      throw const ApiException(
-        'Vidhi server is taking too long. Please try again.',
+      throw ApiException(
+        tr('Vidhi server is taking too long. Please try again.'),
         isNetworkError: true,
       );
     } on http.ClientException {
-      throw const ApiException(
-        'Unable to reach Vidhi server. Please try again.',
+      throw ApiException(
+        tr('Unable to reach Vidhi server. Please try again.'),
         isNetworkError: true,
       );
     }

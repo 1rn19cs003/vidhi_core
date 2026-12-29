@@ -17,9 +17,9 @@ class VidhiStrings {
       'term_1_title': '1. Account & OTP Authentication',
       'term_1_body':
           'Your mobile number is used to verify your identity via OTP and manage your bookings.',
-      'term_2_title': '2. Location, Address & Contact Masking',
+      'term_2_title': '2. Location, Address & Phone Numbers',
       'term_2_body':
-          'Addresses and GPS coordinates are used for Pandit assignment and navigation. Phone numbers stay masked between customers and Pandits.',
+          'Addresses and GPS are used only to assign a Pandit and find the way. Phone numbers are shared only between the customer and the assigned Pandit, and only after the booking is confirmed.',
       'term_3_title': '3. Payments & Pandit KYC Verification',
       'term_3_body':
           'Payment records are kept for tax/ledger compliance. Pandit KYC documents are encrypted at rest and access is role-limited and audit-logged.',
@@ -58,9 +58,9 @@ class VidhiStrings {
       'term_1_title': '1. खाता और ओटीपी सत्यापन',
       'term_1_body':
           'आपका मोबाइल नंबर ओटीपी द्वारा पहचान सत्यापित करने और आपकी बुकिंग प्रबंधित करने के लिए उपयोग किया जाता है।',
-      'term_2_title': '2. पता, लोकेशन और फ़ोन मास्किंग',
+      'term_2_title': '2. पता, लोकेशन और फ़ोन नंबर',
       'term_2_body':
-          'पते और जीपीएस का उपयोग केवल पंडित असाइनमेंट और नेविगेशन के लिए होता है। ग्राहक और पंडित के बीच फ़ोन नंबर मास्क रहते हैं।',
+          'पते और जीपीएस का उपयोग केवल पंडितजी चुनने और रास्ता दिखाने के लिए होता है। फ़ोन नंबर केवल ग्राहक और चुने गए पंडितजी को दिखते हैं, वह भी बुकिंग पक्की होने के बाद।',
       'term_3_title': '3. भुगतान और पंडित केवाईसी सुरक्षा',
       'term_3_body':
           'भुगतान रिकॉर्ड कर और लेखा अनुपालन के लिए सुरक्षित रखे जाते हैं। पंडित केवाईसी दस्तावेज़ एन्क्रिप्टेड रहते हैं और उनकी पहुँच ऑडिट-लॉग की जाती है।',
@@ -99,9 +99,9 @@ class VidhiStrings {
       'term_1_title': '1. ಖಾತೆ ಮತ್ತು OTP ದೃಢೀಕರಣ',
       'term_1_body':
           'OTP ಮೂಲಕ ನಿಮ್ಮ ಗುರುತನ್ನು ದೃಢೀಕರಿಸಲು ಮತ್ತು ಬುಕಿಂಗ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಲು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.',
-      'term_2_title': '2. ವಿಳಾಸ, ಸ್ಥಳ ಮತ್ತು ಫೋನ್ ಮಾಸ್ಕಿಂಗ್',
+      'term_2_title': '2. ವಿಳಾಸ, ಸ್ಥಳ ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆ',
       'term_2_body':
-          'ವಿಳಾಸ ಮತ್ತು GPS ನಿರ್ದೇಶಾಂಕಗಳನ್ನು ಪಂಡಿತರ ನಿಯೋಜನೆ ಮತ್ತು ನ್ಯಾವಿಗೇಶನ್‌ಗಾಗಿ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. ಗ್ರಾಹಕ ಮತ್ತು ಪಂಡಿತರ ನಡುವೆ ಫೋನ್ ಸಂಖ್ಯೆಗಳು ಮಾಸ್ಕ್ ಆಗಿರುತ್ತವೆ.',
+          'ವಿಳಾಸ ಮತ್ತು GPS ಅನ್ನು ಪಂಡಿತರ ನಿಯೋಜನೆ ಮತ್ತು ದಾರಿ ತೋರಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. ಫೋನ್ ಸಂಖ್ಯೆಗಳು ಗ್ರಾಹಕರು ಮತ್ತು ನಿಯೋಜಿತ ಪಂಡಿತರಿಗೆ ಮಾತ್ರ, ಬುಕಿಂಗ್ ಖಚಿತವಾದ ನಂತರವೇ ಕಾಣುತ್ತವೆ.',
       'term_3_title': '3. ಪಾವತಿಗಳು ಮತ್ತು ಪಂಡಿತ್ KYC ಭದ್ರತೆ',
       'term_3_body':
           'ಪಾವತಿ ದಾಖಲೆಗಳನ್ನು ತೆರಿಗೆ/ಲೆಕ್ಕಪತ್ರ ನಿಯಮಗಳಿಗಾಗಿ ಉಳಿಸಿಕೊಳ್ಳಲಾಗುತ್ತದೆ. ಪಂಡಿತ್ KYC ದಾಖಲೆಗಳು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿರುತ್ತವೆ ಮತ್ತು ಪ್ರವೇಶವನ್ನು ಆಡಿಟ್-ಲಾಗ್ ಮಾಡಲಾಗುತ್ತದೆ.',

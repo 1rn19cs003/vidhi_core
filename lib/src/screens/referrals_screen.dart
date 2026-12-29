@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../i18n/vidhi_text.dart';
 import 'package:flutter/services.dart';
 import '../api/vidhi_api_client.dart';
 import '../theme/vidhi_theme.dart';
@@ -86,12 +87,12 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
     if (_code.isEmpty) return;
     await Clipboard.setData(
       ClipboardData(
-        text: 'Use my Vidhi referral code $_code when booking your next puja!',
+        text: tr('Use my Vidhi referral code {0} when booking your next puja!', [_code]),
       ),
     );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Referral code $_code copied!')),
+      SnackBar(content: Text(tr('Referral code {0} copied!', [_code]))),
     );
   }
 
@@ -100,7 +101,7 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
     if (trimmed.length < 4) {
       setState(() {
         _applySuccess = false;
-        _applyMessage = 'Please enter a valid referral code.';
+        _applyMessage = tr('Please enter a valid referral code.');
       });
       return;
     }
@@ -117,7 +118,7 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
       if (!mounted) return;
       setState(() {
         _applySuccess = true;
-        _applyMessage = 'Referral code applied successfully!';
+        _applyMessage = tr('Referral code applied successfully!');
       });
       await _load();
     } catch (e) {
@@ -135,7 +136,7 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: VidhiColors.whiteOff,
-      appBar: AppBar(title: const Text('Refer & Earn')),
+      appBar: AppBar(title: Text(tr('Refer & Earn'))),
       body: _loading
           ? const Padding(
               padding: EdgeInsets.all(16),
@@ -144,9 +145,9 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
           : _error != null
               ? VidhiStateView(
                   icon: Icons.error_outline_rounded,
-                  title: 'Could not load referrals',
+                  title: tr('Could not load referrals'),
                   subtitle: _error,
-                  actionLabel: 'Retry',
+                  actionLabel: tr('Retry'),
                   onAction: _load,
                 )
               : RefreshIndicator(
@@ -159,19 +160,19 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const Row(
+                            Row(
                               children: [
                                 Icon(Icons.card_giftcard_rounded, color: VidhiColors.primary),
                                 SizedBox(width: 8),
                                 Text(
-                                  'Your Referral Code',
+                                  tr('Your Referral Code'),
                                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                                 ),
                               ],
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              widget.subtitle,
+                              tr(widget.subtitle),
                               style: const TextStyle(fontSize: 13, color: VidhiColors.textSecondary),
                             ),
                             const SizedBox(height: 16),
@@ -197,7 +198,7 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
                                   TextButton.icon(
                                     onPressed: _copyCode,
                                     icon: const Icon(Icons.copy_rounded, size: 18),
-                                    label: const Text('Copy'),
+                                    label: Text(tr('Copy')),
                                   ),
                                 ],
                               ),
@@ -209,15 +210,15 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
                       Row(
                         children: [
                           Expanded(
-                            child: _StatBox(label: 'Invited', value: '$_totalReferrals'),
+                            child: _StatBox(label: tr('Invited'), value: '$_totalReferrals'),
                           ),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: _StatBox(label: 'Rewarded', value: '$_rewardedCount'),
+                            child: _StatBox(label: tr('Rewarded'), value: '$_rewardedCount'),
                           ),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: _StatBox(label: 'Earned', value: '₹$_totalRewardInr'),
+                            child: _StatBox(label: tr('Earned'), value: '₹$_totalRewardInr'),
                           ),
                         ],
                       ),
@@ -227,8 +228,8 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const Text(
-                              'Have a Referral Code?',
+                            Text(
+                              tr('Have a Referral Code?'),
                               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                             ),
                             const SizedBox(height: 8),
@@ -255,9 +256,9 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
                                   child: TextField(
                                     controller: _applyCtrl,
                                     textCapitalization: TextCapitalization.characters,
-                                    decoration: const InputDecoration(
-                                      labelText: 'Friend’s Code',
-                                      hintText: 'VDH-ABC123',
+                                    decoration: InputDecoration(
+                                      labelText: tr('Friend’s Code'),
+                                      hintText: tr('VDH-ABC123'),
                                     ),
                                   ),
                                 ),
@@ -266,7 +267,7 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
                                   height: 48,
                                   child: ElevatedButton(
                                     onPressed: _applying ? null : _applyCode,
-                                    child: Text(_applying ? '...' : 'Apply'),
+                                    child: Text(_applying ? '...' : tr('Apply')),
                                   ),
                                 ),
                               ],
@@ -275,17 +276,17 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      const Text(
-                        'Your Referrals',
+                      Text(
+                        tr('Your Referrals'),
                         style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
                       ),
                       const SizedBox(height: 8),
                       if (_referrals.isEmpty)
-                        const VidhiCard(
+                        VidhiCard(
                           padding: EdgeInsets.all(20),
                           child: Center(
                             child: Text(
-                              'No referrals yet. Share your code above to get started!',
+                              tr('No referrals yet. Share your code above to get started!'),
                               style: TextStyle(fontSize: 13, color: VidhiColors.textSecondary),
                               textAlign: TextAlign.center,
                             ),
@@ -307,7 +308,7 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Referral Reward: ₹$reward',
+                                        tr('Referral Reward: ₹{0}', [reward]),
                                         style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
                                       ),
                                       Text(
@@ -317,7 +318,7 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
                                     ],
                                   ),
                                   VidhiBadge(
-                                    label: status,
+                                    label: tr(status),
                                     bgColor: isRewarded ? VidhiColors.successBg : VidhiColors.warningBg,
                                     textColor: isRewarded ? VidhiColors.success : VidhiColors.warningText,
                                   ),
@@ -326,11 +327,11 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
                             ),
                           );
                         }),
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.symmetric(vertical: 12),
                           child: Center(
                             child: Text(
-                              "You've reached the end of your referrals",
+                              tr("You've reached the end of your referrals"),
                               style: TextStyle(fontSize: 12, color: VidhiColors.textSecondary),
                             ),
                           ),
