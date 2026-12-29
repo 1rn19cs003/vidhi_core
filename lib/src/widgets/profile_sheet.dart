@@ -53,6 +53,7 @@ class _VidhiProfileSheet extends StatefulWidget {
 class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
   late TextEditingController _nameCtrl;
   bool _saving = false;
+  String? _nameError;
 
   @override
   void initState() {
@@ -68,6 +69,10 @@ class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
 
   Future<void> _save() async {
     final trimmed = _nameCtrl.text.trim();
+    if (trimmed.length < 2) {
+      setState(() => _nameError = tr('Enter your name'));
+      return;
+    }
     setState(() => _saving = true);
     try {
       await widget.api.patch('/auth/me', {
@@ -134,7 +139,8 @@ class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
           const SizedBox(height: 20),
           TextField(
             controller: _nameCtrl,
-            decoration: InputDecoration(labelText: tr('Full Name')),
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(labelText: tr('Full Name'), errorText: _nameError),
           ),
           const SizedBox(height: 20),
           VidhiButton(label: tr('Save Profile'), loading: _saving, onPressed: _save),

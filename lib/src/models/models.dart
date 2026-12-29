@@ -156,6 +156,8 @@ class AddressModel {
   final String pincode;
   final String? contactName;
   final String? contactPhone;
+  final double? latitude;
+  final double? longitude;
 
   const AddressModel({
     required this.id,
@@ -165,6 +167,8 @@ class AddressModel {
     required this.pincode,
     this.contactName,
     this.contactPhone,
+    this.latitude,
+    this.longitude,
   });
 
   factory AddressModel.fromJson(Map<String, dynamic> json) {
@@ -176,6 +180,9 @@ class AddressModel {
       pincode: json['pincode'] as String,
       contactName: json['contactName'] as String?,
       contactPhone: json['contactPhone'] as String?,
+      // The server sends decimals as text
+      latitude: double.tryParse('${json['latitude']}'),
+      longitude: double.tryParse('${json['longitude']}'),
     );
   }
 }

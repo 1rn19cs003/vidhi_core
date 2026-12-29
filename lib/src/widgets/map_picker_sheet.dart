@@ -40,7 +40,7 @@ class VidhiMapPickerResult {
   /// Selected longitude.
   final double longitude;
 
-  /// Reverse-geocoded or selected street/area description.
+  /// Reverse-geocoded or selected street/area description; empty when it could not be found.
   final String addressLine;
 
   /// Locality / city name if available.
@@ -135,16 +135,18 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
 
   final _mapCtrl = MapController();
   final _searchCtrl = TextEditingController();
-  final _geocoder = Geocoding();
+  // Created on first use, so a device without address lookup still gets the map
+  late final _geocoder = Geocoding();
   late LatLng _center;
   Timer? _debounce;
   int _geoSeq = 0;
   bool _geocoding = false;
   bool _locating = false;
   bool _searching = false;
-  String _addressLine = 'Bengaluru, Karnataka';
-  String? _city = 'Bengaluru';
-  String? _postalCode = '560001';
+  // Only ever what was found for this exact place: a guessed PIN would be saved with the address
+  String _addressLine = '';
+  String? _city;
+  String? _postalCode;
 
   List<VidhiQuickArea> get _areas => widget.quickAreas ?? _defaultQuickAreas;
 
@@ -172,7 +174,14 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
 
   Future<void> _reverseGeocode(LatLng pos) async {
     final seq = ++_geoSeq;
-    if (mounted) setState(() => _geocoding = true);
+    if (mounted) {
+      setState(() {
+        _geocoding = true;
+        _addressLine = '';
+        _city = null;
+        _postalCode = null;
+      });
+    }
     try {
       final marks = await _geocoder.placemarkFromCoordinates(pos.latitude, pos.longitude);
       if (seq != _geoSeq || !mounted) return;
@@ -185,20 +194,13 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
           p.administrativeArea,
         ].where((s) => s != null && s.trim().isNotEmpty).toSet().toList();
         setState(() {
-          _addressLine = parts.isNotEmpty
-              ? parts.join(', ')
-              : '${pos.latitude.toStringAsFixed(5)}, ${pos.longitude.toStringAsFixed(5)}';
+          _addressLine = parts.join(', ');
           _city = p.locality;
           _postalCode = p.postalCode;
         });
       }
     } catch (_) {
-      if (seq == _geoSeq && mounted) {
-        setState(() {
-          _addressLine =
-              tr('Pin ({0}, {1})', [pos.latitude.toStringAsFixed(5), pos.longitude.toStringAsFixed(5)]);
-        });
-      }
+      // The place on the map is still right; the address is written by hand.
     } finally {
       if (seq == _geoSeq && mounted) setState(() => _geocoding = false);
     }
@@ -447,7 +449,14 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        _geocoding ? tr('Updating address...') : tr(_addressLine),
+                        _geocoding
+                            ? tr('Updating address...')
+                            : _addressLine.isNotEmpty
+                            ? tr(_addressLine)
+                            : tr('Pin ({0}, {1})', [
+                                _center.latitude.toStringAsFixed(5),
+                                _center.longitude.toStringAsFixed(5),
+                              ]),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),

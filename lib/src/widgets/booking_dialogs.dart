@@ -25,6 +25,7 @@ Future<String?> askVidhiText(
   required String label,
   required String confirmLabel,
   int minLength = 3,
+  bool Function(String text)? accepts,
 }) {
   final controller = TextEditingController();
   return showDialog<String>(
@@ -52,7 +53,7 @@ Future<String?> askVidhiText(
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Back'))),
           FilledButton(
-            onPressed: controller.text.trim().length >= minLength
+            onPressed: (accepts?.call(controller.text.trim()) ?? controller.text.trim().length >= minLength)
                 ? () => Navigator.pop(ctx, controller.text.trim())
                 : null,
             child: Text(confirmLabel),
@@ -61,6 +62,52 @@ Future<String?> askVidhiText(
       ),
     ),
   );
+}
+
+/// Asks before removing something that cannot be brought back.
+Future<bool> confirmVidhiDelete(BuildContext context, {required String title, required String detail}) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: Text(detail),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Back'))),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: VidhiColors.error),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(tr('Delete')),
+          ),
+        ],
+      ),
+    ) ??
+    false;
+
+/// Deletes the account once the person has typed DELETE. Returns whether it is gone.
+Future<bool> deleteVidhiAccount(
+  BuildContext context,
+  VidhiApiClient api, {
+  required String message,
+  required String reason,
+}) async {
+  final typed = await askVidhiText(
+    context,
+    title: tr('Delete Account?'),
+    message: message,
+    label: tr('Type DELETE to confirm'),
+    confirmLabel: tr('Delete Account'),
+    accepts: (text) => text.toUpperCase() == 'DELETE',
+  );
+  if (typed == null) return false;
+  try {
+    await api.post('/auth/me/delete-request', {'confirmPhrase': 'DELETE', 'reason': reason});
+    return true;
+  } catch (e) {
+    if (context.mounted) {
+      showVidhiMessage(context, tr('Could not delete account: {0}', [e]), kind: VidhiNoticeKind.error);
+    }
+    return false;
+  }
 }
 
 /// Raises a dispute on a booking so the operations team can follow up.

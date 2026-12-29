@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../i18n/vidhi_text.dart';
 import '../api/vidhi_api_client.dart';
 import '../i18n/vidhi_strings.dart';
 import '../theme/vidhi_theme.dart';
 import '../widgets/atoms.dart';
+import '../widgets/booking_dialogs.dart';
 
 /// Phone OTP authentication screen with optional language selector and consent checkbox.
 class OtpLoginScreen extends StatefulWidget {
@@ -132,6 +134,10 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
       setState(() => _error = VidhiStrings.t(_lang, 'consent_required'));
       return;
     }
+    if (_otpCtrl.text.trim().length != 6) {
+      setState(() => _error = tr('Enter the 6-digit OTP.'));
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
@@ -192,7 +198,11 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                                 VidhiDropdownOption(value: 'kn', label: 'ಕನ್ನಡ'),
                               ],
                           onChanged: (val) async {
-                            setState(() => _lang = val);
+                            // An old message would stay in the previous language
+                            setState(() {
+                              _lang = val;
+                              _error = null;
+                            });
                             await widget.api.setLanguage(val);
                           },
                         ),
@@ -253,6 +263,16 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                       TextField(
                         controller: _phoneCtrl,
                         keyboardType: TextInputType.phone,
+                        // A code only works for the number it was sent to
+                        onChanged: (_) {
+                          if (!_otpSent && _error == null) return;
+                          setState(() {
+                            _otpSent = false;
+                            _devOtp = null;
+                            _error = null;
+                            _otpCtrl.clear();
+                          });
+                        },
                         decoration: InputDecoration(
                           labelText: VidhiStrings.t(_lang, 'phone_label'),
                           hintText: '9876543210',
@@ -274,9 +294,20 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                         TextField(
                           controller: _otpCtrl,
                           keyboardType: TextInputType.number,
+                          maxLength: 6,
+                          autofillHints: const [AutofillHints.oneTimeCode],
+                          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                           decoration: InputDecoration(
                             labelText: VidhiStrings.t(_lang, 'otp_label'),
                             prefixIcon: const Icon(Icons.lock_outline_rounded),
+                            counterText: '',
+                          ),
+                        ),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: _busy ? null : _sendOtp,
+                            child: Text(tr('Send a new OTP')),
                           ),
                         ),
                       ],
@@ -298,6 +329,20 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                           ),
                         ),
                       ],
+                      if (widget.showConsentCheckbox)
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          children: [
+                            for (final (label, page) in [
+                              (tr('Privacy Policy'), 'privacy'),
+                              (tr('Terms and conditions'), 'terms'),
+                            ])
+                              TextButton(
+                                onPressed: () => openVidhiLegalPage(context, widget.api, page),
+                                child: Text(label, style: const TextStyle(fontSize: 12)),
+                              ),
+                          ],
+                        ),
                       const SizedBox(height: 14),
                       VidhiButton(
                         label: VidhiStrings.t(_lang, _otpSent ? 'verify_otp' : 'send_otp'),
