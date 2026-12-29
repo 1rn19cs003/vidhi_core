@@ -18,7 +18,7 @@ Maintained by **Abhishek Jaiswal** ([@1rn19cs003](https://github.com/1rn19cs003)
 
 ```yaml
 dependencies:
-  vidhi_core: ^1.1.0
+  vidhi_core: ^1.2.0
 ```
 
 ## Example

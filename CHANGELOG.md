@@ -1,3 +1,7 @@
+## 1.2.0
+
+* **Tests**: Added `package:vidhi_core/testing.dart` with `missingVidhiTexts()`, so each app can check that all its texts have a Hindi and a Kannada version.
+
 ## 1.1.0
 
 * **Languages**: Every text is now shown fully in English, Hindi or Kannada. Added `tr(...)`, `trServer(...)`, `vidhiPujaName(...)`, `vidhiNotes(...)`, `vidhiSpokenLanguages` and the `vidhiLanguage` notifier; `VidhiApiClient.setLanguage` switches the whole app at once. **Changed:** wrap `MaterialApp` in a `ValueListenableBuilder` on `vidhiLanguage` to pick up the switch.
