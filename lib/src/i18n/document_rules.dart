@@ -19,6 +19,23 @@ String? vidhiMobile(String text) {
   return RegExp(r'^[6-9]\d{9}$').hasMatch(digits) ? digits : null;
 }
 
+/// The name people use for a document type, in the chosen language.
+String vidhiDocumentName(String docType) => switch (docType.replaceAll(' ', '_')) {
+  'PHOTO' => tr('Your selfie'),
+  'PAN' => tr('PAN card'),
+  'DRIVING_LICENCE' => tr('Driving licence'),
+  'VOTER_ID' => tr('Voter ID'),
+  'BANK_ACCOUNT' => tr('Bank account'),
+  'REFERENCE' => tr('Reference'),
+  _ => tr(docType.replaceAll('_', ' ')),
+};
+
+/// A reviewer's note. The server puts the document type before it, as in "PHOTO: not clear".
+String vidhiReviewNote(String note) {
+  final match = RegExp(r'^([A-Z]+(?: [A-Z]+)*): ([^]*)$').firstMatch(note);
+  return match == null ? note : '${vidhiDocumentName(match[1]!)}: ${match[2]}';
+}
+
 /// What is wrong with a document number, in the chosen language; null when it looks right.
 /// The same checks run on the server.
 String? vidhiDocumentError(String docType, String value) {
@@ -40,7 +57,7 @@ String? vidhiDocumentError(String docType, String value) {
     case 'BANK_ACCOUNT':
       return RegExp(r'^\d{9,18}$').hasMatch(value) ? null : tr('Bank account number must be 9 to 18 digits');
     case 'IFSC':
-      return RegExp(r'^[A-Z]{4}0[A-Z0-9]{6}$').hasMatch(value) ? null : tr('ifscCode must look like HDFC0001234');
+      return RegExp(r'^[A-Z]{4}0[A-Z0-9]{6}$').hasMatch(value) ? null : tr('IFSC must look like HDFC0001234');
     case 'UPI':
       return RegExp(r'^[\w.-]{2,}@[a-zA-Z]{2,}$').hasMatch(value) ? null : tr('UPI id must look like name@bank');
   }

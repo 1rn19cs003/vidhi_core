@@ -26,8 +26,8 @@ const customerTexts = <String, (String, String)>{
   'No pujas found in this city': ('इस शहर में कोई पूजा नहीं मिली', 'ಈ ನಗರದಲ್ಲಿ ಯಾವುದೇ ಪೂಜೆ ಸಿಗಲಿಲ್ಲ'),
   'Try another search or city.': ('दूसरा नाम या शहर खोजें।', 'ಬೇರೆ ಹೆಸರು ಅಥವಾ ನಗರ ಪ್ರಯತ್ನಿಸಿ.'),
   '{0} min': ('{0} मिनट', '{0} ನಿಮಿಷ'),
-  'Pandit brings': ('सामग्री पंडितजी लाएँगे', 'ಸಾಮಗ್ರಿ ಪಂಡಿತರು ತರುತ್ತಾರೆ'),
-  'Customer arranges': ('सामग्री आप लाएँगे', 'ಸಾಮಗ್ರಿ ನೀವು ತರಬೇಕು'),
+  'Pandit brings samagri': ('सामग्री पंडितजी लाएँगे', 'ಸಾಮಗ್ರಿ ಪಂಡಿತರು ತರುತ್ತಾರೆ'),
+  'You arrange samagri': ('सामग्री आप लाएँगे', 'ಸಾಮಗ್ರಿ ನೀವು ತರಬೇಕು'),
   'Book →': ('बुक करें →', 'ಬುಕ್ ಮಾಡಿ →'),
 
   // Booking a puja
@@ -101,7 +101,22 @@ const customerTexts = <String, (String, String)>{
   '{0}\nLandmark: {1}': ('{0}\nपहचान की जगह: {1}', '{0}\nಹೆಗ್ಗುರುತು: {1}'),
   'On-site Contact': ('वहाँ संपर्क करें', 'ಸ್ಥಳದಲ್ಲಿ ಸಂಪರ್ಕ'),
   'Payment Summary': ('भुगतान का हिसाब', 'ಪಾವತಿ ಸಾರಾಂಶ'),
+  'Puja price': ('पूजा की कीमत', 'ಪೂಜೆಯ ಬೆಲೆ'),
+  'Short notice fee': ('जल्दी बुकिंग की फ़ीस', 'ತುರ್ತು ಬುಕಿಂಗ್ ಶುಲ್ಕ'),
+  'Travel fee': ('आने-जाने की फ़ीस', 'ಪ್ರಯಾಣ ಶುಲ್ಕ'),
+  'Total': ('कुल', 'ಒಟ್ಟು'),
+  'Show all {0} Pandits': ('सभी {0} पंडितजी देखें', 'ಎಲ್ಲಾ {0} ಪಂಡಿತರನ್ನು ನೋಡಿ'),
+  'No Pandit is free at this time. Please try another time.': (
+    'इस समय कोई पंडितजी खाली नहीं हैं। कृपया दूसरा समय चुनें।',
+    'ಈ ಸಮಯದಲ್ಲಿ ಯಾವ ಪಂಡಿತರೂ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಬೇರೆ ಸಮಯ ಆರಿಸಿ.',
+  ),
   'Total Puja Fee': ('पूजा की कुल फ़ीस', 'ಪೂಜೆಯ ಒಟ್ಟು ಶುಲ್ಕ'),
+  'Advance Amount (paid)': ('अग्रिम रकम (चुकाई गई)', 'ಮುಂಗಡ ಮೊತ್ತ (ಪಾವತಿಸಲಾಗಿದೆ)'),
+  'Balance Amount (paid)': ('बाकी रकम (चुकाई गई)', 'ಬಾಕಿ ಮೊತ್ತ (ಪಾವತಿಸಲಾಗಿದೆ)'),
+  'Your Pandit could not come, so we are asking another one. The advance you paid is safe and counts for this booking.': (
+    'आपके पंडित जी नहीं आ सके, इसलिए हम दूसरे पंडित जी से पूछ रहे हैं। आपका दिया अग्रिम सुरक्षित है और इसी बुकिंग में गिना जाएगा।',
+    'ನಿಮ್ಮ ಪಂಡಿತರಿಗೆ ಬರಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ನಾವು ಇನ್ನೊಬ್ಬರನ್ನು ಕೇಳುತ್ತಿದ್ದೇವೆ. ನೀವು ಪಾವತಿಸಿದ ಮುಂಗಡ ಸುರಕ್ಷಿತವಾಗಿದೆ ಮತ್ತು ಈ ಬುಕಿಂಗ್‌ಗೆ ಲೆಕ್ಕವಾಗುತ್ತದೆ.',
+  ),
   'Advance Amount': ('अग्रिम रकम', 'ಮುಂಗಡ ಮೊತ್ತ'),
   'Balance Amount': ('बाकी रकम', 'ಬಾಕಿ ಮೊತ್ತ'),
   'Pay Advance via Razorpay (₹{0})': ('Razorpay से अग्रिम दें (₹{0})', 'Razorpay ಮೂಲಕ ಮುಂಗಡ ಪಾವತಿಸಿ (₹{0})'),
@@ -140,8 +155,18 @@ const customerTexts = <String, (String, String)>{
   ),
   'being processed': ('काम चल रहा है', 'ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ'),
   'Payment verified successfully!': ('भुगतान हो गया!', 'ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ!'),
-  'Verification failed: {0}': ('भुगतान की पुष्टि नहीं हुई: {0}', 'ಪಾವತಿ ದೃಢೀಕರಣ ವಿಫಲ: {0}'),
-  'Payment cancelled or failed ({0})': ('भुगतान रद्द या असफल रहा ({0})', 'ಪಾವತಿ ರದ್ದಾಗಿದೆ ಅಥವಾ ವಿಫಲವಾಗಿದೆ ({0})'),
+  'Your payment went through, but it is not confirmed here yet. Please do not pay again. Pull down to refresh in a minute.': (
+    'आपका भुगतान हो गया है, पर यहाँ अभी पुष्टि नहीं हुई है। कृपया दोबारा भुगतान न करें। एक मिनट बाद नीचे खींचकर रीफ़्रेश करें।',
+    'ನಿಮ್ಮ ಪಾವತಿ ಆಗಿದೆ, ಆದರೆ ಇಲ್ಲಿ ಇನ್ನೂ ದೃಢಪಟ್ಟಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪಾವತಿಸಬೇಡಿ. ಒಂದು ನಿಮಿಷದ ನಂತರ ಕೆಳಗೆ ಎಳೆದು ರಿಫ್ರೆಶ್ ಮಾಡಿ.',
+  ),
+  'Payment cancelled. You can try again.': (
+    'भुगतान रद्द हुआ। आप फिर से कोशिश कर सकते हैं।',
+    'ಪಾವತಿ ರದ್ದಾಗಿದೆ. ನೀವು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಬಹುದು.',
+  ),
+  'The payment did not go through. Please try again.': (
+    'भुगतान नहीं हो पाया। कृपया फिर से कोशिश करें।',
+    'ಪಾವತಿ ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+  ),
   'External wallet selected: {0}': ('चुना गया वॉलेट: {0}', 'ಆಯ್ಕೆಮಾಡಿದ ವಾಲೆಟ್: {0}'),
   'Order reference is not ready yet. Pull down to refresh.': (
     'भुगतान अभी तैयार नहीं है। नीचे खींचकर ताज़ा करें।',
@@ -175,6 +200,7 @@ const customerTexts = <String, (String, String)>{
   'Account': ('खाता', 'ಖಾತೆ'),
   'Devotee': ('भक्त', 'ಭಕ್ತರು'),
   'Edit': ('बदलें', 'ಬದಲಿಸಿ'),
+  'Delete this address?': ('यह पता हटाएँ?', 'ಈ ವಿಳಾಸವನ್ನು ಅಳಿಸಬೇಕೇ?'),
   'Delete': ('हटाएँ', 'ಅಳಿಸಿ'),
   'Bookings & Addresses': ('बुकिंग और पते', 'ಬುಕಿಂಗ್‌ಗಳು ಮತ್ತು ವಿಳಾಸಗಳು'),
   'Share your code and earn rewards on referrals': (
@@ -243,6 +269,7 @@ const customerTexts = <String, (String, String)>{
   'Parents': ('माता-पिता', 'ತಂದೆ-ತಾಯಿ'),
   'Temple': ('मंदिर', 'ದೇವಸ್ಥಾನ'),
   'Address name': ('पते का नाम', 'ವಿಳಾಸದ ಹೆಸರು'),
+  'Enter the 6-digit PIN code.': ('6 अंकों का पिन कोड लिखें।', '6 ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್ ನಮೂದಿಸಿ.'),
   '6-digit PIN Code': ('6 अंकों का पिन कोड', '6 ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್'),
   'Use my account details (Default)': ('मेरे खाते की जानकारी लें', 'ನನ್ನ ಖಾತೆಯ ವಿವರ ಬಳಸಿ'),
   'Contact Person Name': ('संपर्क करने वाले का नाम', 'ಸಂಪರ್ಕಿಸುವವರ ಹೆಸರು'),

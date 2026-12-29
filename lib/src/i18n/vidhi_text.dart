@@ -49,11 +49,15 @@ String tr(String english, [List<Object?> args = const []]) {
 
 /// Translates a message sent by the server, also when it contains a number or a code.
 String trServer(String message) {
-  if (vidhiLanguage.value == 'en' || vidhiTexts.containsKey(message)) return tr(message);
+  if (vidhiTexts.containsKey(message)) return tr(message);
   for (final english in serverPatterns) {
     final pattern = RegExp('^${RegExp.escape(english).replaceAll(RegExp(r'\\\{\d\\\}'), '(.+)')}\$');
     final match = pattern.firstMatch(message);
     if (match != null) return tr(english, match.groups([for (var i = 1; i <= match.groupCount; i++) i]));
+  }
+  // Checks written for developers, such as "experienceYears must not be greater than 80"
+  if (RegExp(r'^(property |[a-z]+[A-Z]?\w*(\.\d+\.\w+)? (must|should) )').hasMatch(message)) {
+    return tr('Please check the details and try again.');
   }
   return message;
 }

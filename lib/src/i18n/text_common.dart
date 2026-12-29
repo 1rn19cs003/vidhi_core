@@ -90,6 +90,12 @@ const commonTexts = <String, (String, String)>{
   'Delete Account': ('खाता हटाएँ', 'ಖಾತೆ ಅಳಿಸಿ'),
   'Type DELETE to confirm': ('पक्का करने के लिए DELETE लिखें', 'ಖಚಿತಪಡಿಸಲು DELETE ಎಂದು ಬರೆಯಿರಿ'),
   'Could not delete account: {0}': ('खाता नहीं हट सका: {0}', 'ಖಾತೆ ಅಳಿಸಲು ಆಗಲಿಲ್ಲ: {0}'),
+  'Please check the details and try again.': (
+    'कृपया जानकारी जाँचकर फिर कोशिश करें।',
+    'ದಯವಿಟ್ಟು ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+  ),
+  'Enter the 6-digit OTP.': ('6 अंकों का ओटीपी डालें।', '6 ಅಂಕಿಯ OTP ನಮೂದಿಸಿ.'),
+  'Send a new OTP': ('नया ओटीपी भेजें', 'ಹೊಸ OTP ಕಳುಹಿಸಿ'),
   'Please enter a valid mobile number.': ('कृपया सही मोबाइल नंबर डालें।', 'ದಯವಿಟ್ಟು ಸರಿಯಾದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.'),
   'ID-checked Panditjis · Transparent Pricing': ('पहचान जाँचे हुए पंडितजी · साफ़ कीमत', 'ಗುರುತು ಪರಿಶೀಲಿಸಿದ ಪಂಡಿತರು · ಸ್ಪಷ್ಟ ಬೆಲೆ'),
   'ID-checked Panditji': ('पहचान जाँचे हुए पंडितजी', 'ಗುರುತು ಪರಿಶೀಲಿಸಿದ ಪಂಡಿತರು'),
@@ -109,6 +115,10 @@ const commonTexts = <String, (String, String)>{
   'Cancelled': ('रद्द', 'ರದ್ದಾಗಿದೆ'),
   'Payout Done': ('पंडितजी को भुगतान हो गया', 'ಪಂಡಿತರಿಗೆ ಪಾವತಿಯಾಗಿದೆ'),
   'Disputed': ('शिकायत की जाँच जारी', 'ದೂರು ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ'),
+  'Problem reported · Our team is checking': (
+    'समस्या बताई गई · हमारी टीम जाँच कर रही है',
+    'ಸಮಸ್ಯೆ ವರದಿಯಾಗಿದೆ · ನಮ್ಮ ತಂಡ ಪರಿಶೀಲಿಸುತ್ತಿದೆ',
+  ),
   'Refunded': ('पैसे वापस किए गए', 'ಹಣ ಹಿಂತಿರುಗಿಸಲಾಗಿದೆ'),
   'Not Accepted': ('स्वीकार नहीं हुई', 'ಒಪ್ಪಿಕೊಂಡಿಲ್ಲ'),
   'Advance Paid': ('अग्रिम भुगतान हो गया', 'ಮುಂಗಡ ಪಾವತಿಯಾಗಿದೆ'),
@@ -310,6 +320,22 @@ const commonTexts = <String, (String, String)>{
     'चालू बुकिंग या शिकायत रहते खाता नहीं हट सकता। पहले उन्हें पूरा करें।',
     'ಸಕ್ರಿಯ ಬುಕಿಂಗ್ ಅಥವಾ ದೂರು ಇರುವಾಗ ಖಾತೆ ಅಳಿಸಲಾಗದು. ಮೊದಲು ಅವುಗಳನ್ನು ಮುಗಿಸಿ.',
   ),
+  'We still owe you earnings. Delete your account after they are paid.': (
+    'आपकी कमाई का भुगतान अभी बाकी है। पैसे मिलने के बाद खाता हटाएँ।',
+    'ನಿಮ್ಮ ಗಳಿಕೆಯ ಪಾವತಿ ಇನ್ನೂ ಬಾಕಿ ಇದೆ. ಹಣ ಬಂದ ನಂತರ ಖಾತೆಯನ್ನು ಅಳಿಸಿ.',
+  ),
+  'Your name was checked with your ID. Contact support to change it.': (
+    'आपका नाम आपके पहचान पत्र से जाँचा गया है। बदलने के लिए सहायता टीम से संपर्क करें।',
+    'ನಿಮ್ಮ ಹೆಸರನ್ನು ಗುರುತಿನ ಚೀಟಿಯೊಂದಿಗೆ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ಬದಲಿಸಲು ಸಹಾಯ ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+  ),
+  'You have already reported this booking. Our team will contact you.': (
+    'आप इस बुकिंग की शिकायत पहले ही कर चुके हैं। हमारी टीम आपसे संपर्क करेगी।',
+    'ಈ ಬುಕಿಂಗ್ ಬಗ್ಗೆ ನೀವು ಈಗಾಗಲೇ ದೂರು ನೀಡಿದ್ದೀರಿ. ನಮ್ಮ ತಂಡ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ.',
+  ),
+  'No Pandit has accepted this booking yet. You can cancel it instead.': (
+    'इस बुकिंग को अभी किसी पंडित जी ने स्वीकार नहीं किया है। आप इसे रद्द कर सकते हैं।',
+    'ಈ ಬುಕಿಂಗ್ ಅನ್ನು ಇನ್ನೂ ಯಾವ ಪಂಡಿತರೂ ಸ್ವೀಕರಿಸಿಲ್ಲ. ನೀವು ಇದನ್ನು ರದ್ದು ಮಾಡಬಹುದು.',
+  ),
   'Cannot delete account while pending or held payouts remain unsettled.': (
     'भुगतान बाकी रहते खाता नहीं हट सकता।',
     'ಪಾವತಿ ಬಾಕಿ ಇರುವಾಗ ಖಾತೆ ಅಳಿಸಲಾಗದು.',
@@ -381,6 +407,10 @@ const commonTexts = <String, (String, String)>{
     'ಮುಕ್ತಾಯ OTP ಗೆ ಮೊದಲು ಗ್ರಾಹಕರು ಬಾಕಿ ಪಾವತಿಸಬೇಕು',
   ),
   'Invalid Completion OTP': ('समाप्ति ओटीपी गलत है', 'ಮುಕ್ತಾಯ OTP ತಪ್ಪಾಗಿದೆ'),
+  'This puja can be started from {0} hours before its time': (
+    'यह पूजा अपने समय से {0} घंटे पहले से शुरू की जा सकती है',
+    'ಈ ಪೂಜೆಯನ್ನು ನಿಗದಿತ ಸಮಯಕ್ಕಿಂತ {0} ಗಂಟೆ ಮೊದಲಿನಿಂದ ಪ್ರಾರಂಭಿಸಬಹುದು',
+  ),
   'Invalid Start OTP': ('शुरुआत का ओटीपी गलत है', 'ಪ್ರಾರಂಭ OTP ತಪ್ಪಾಗಿದೆ'),
   'Only accepted or confirmed bookings can be cancelled by Pandit': (
     'केवल स्वीकार की हुई बुकिंग ही रद्द हो सकती है',
@@ -451,7 +481,7 @@ const commonTexts = <String, (String, String)>{
     'पूजा {0} दिन आगे तक की ही बुक हो सकती है',
     'ಪೂಜೆಯನ್ನು {0} ದಿನಗಳ ಮುಂಚೆ ಮಾತ್ರ ಬುಕ್ ಮಾಡಬಹುದು',
   ),
-  'pujaStartTime must be in the future, at least {0} minutes from now': (
+  'Choose a time at least {0} minutes from now': (
     'पूजा का समय अब से कम से कम {0} मिनट बाद का चुनें',
     'ಈಗಿನಿಂದ ಕನಿಷ್ಠ {0} ನಿಮಿಷಗಳ ನಂತರದ ಸಮಯ ಆಯ್ಕೆಮಾಡಿ',
   ),
@@ -483,8 +513,9 @@ const commonTexts = <String, (String, String)>{
 
 /// Server messages that contain a number, code or name.
 const serverPatterns = [
+  'This puja can be started from {0} hours before its time',
   'Pujas can be booked up to {0} days ahead',
-  'pujaStartTime must be in the future, at least {0} minutes from now',
+  'Choose a time at least {0} minutes from now',
   'Daily pilot booking cap ({0}) reached for this city. Please choose another day.',
   'PIN code {0} is outside the serviceable area for {1}',
   'You already have an active booking ({0}) for this Puja at the same time',
