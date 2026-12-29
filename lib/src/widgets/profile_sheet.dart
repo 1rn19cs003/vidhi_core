@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../i18n/vidhi_text.dart';
 import '../api/vidhi_api_client.dart';
 import '../theme/vidhi_theme.dart';
+import 'notice.dart';
 import 'atoms.dart';
 
 Future<String?> showVidhiProfileSheet({
@@ -76,7 +77,7 @@ class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
       if (mounted) Navigator.pop(context, trimmed);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+        showVidhiMessage(context, e);
       }
     } finally {
       if (mounted) setState(() => _saving = false);

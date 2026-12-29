@@ -3,6 +3,7 @@ import '../i18n/vidhi_text.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../api/vidhi_api_client.dart';
 import '../theme/vidhi_theme.dart';
+import 'notice.dart';
 
 /// Opens a public policy page (privacy, terms or account-deletion) in the browser.
 Future<void> openVidhiLegalPage(BuildContext context, VidhiApiClient api, String page) async {
@@ -12,12 +13,8 @@ Future<void> openVidhiLegalPage(BuildContext context, VidhiApiClient api, String
     opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
   } catch (_) {}
   if (!opened && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Open {0} in your browser', [uri]))));
+    showVidhiMessage(context, tr('Open {0} in your browser', [uri]), kind: VidhiNoticeKind.info);
   }
-}
-
-void showVidhiMessage(BuildContext context, Object message) {
-  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message.toString())));
 }
 
 /// Asks for a short text such as a reason. Returns null when dismissed.

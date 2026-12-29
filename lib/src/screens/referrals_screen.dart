@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../api/vidhi_api_client.dart';
 import '../theme/vidhi_theme.dart';
 import '../widgets/atoms.dart';
+import '../widgets/notice.dart';
 
 /// Shared Refer & Earn screen backed by `/v1/promotions/referrals/*`.
 class VidhiReferralsScreen extends StatefulWidget {
@@ -91,9 +92,7 @@ class _VidhiReferralsScreenState extends State<VidhiReferralsScreen> {
       ),
     );
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(tr('Referral code {0} copied!', [_code]))),
-    );
+    showVidhiMessage(context, tr('Referral code {0} copied!', [_code]));
   }
 
   Future<void> _applyCode() async {

@@ -6,6 +6,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 import '../theme/vidhi_theme.dart';
+import 'notice.dart';
 import 'atoms.dart';
 
 /// A preset quick-jump area chip displayed in [VidhiMapPickerSheet].
@@ -162,6 +163,13 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
     super.dispose();
   }
 
+  /// Shown inside the sheet: a message at the bottom of the page would be hidden behind it.
+  String? _notice;
+
+  void _say(String text) {
+    if (mounted) setState(() => _notice = text);
+  }
+
   Future<void> _reverseGeocode(LatLng pos) async {
     final seq = ++_geoSeq;
     if (mounted) setState(() => _geocoding = true);
@@ -210,14 +218,15 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
   }
 
   Future<void> _locateMe() async {
-    setState(() => _locating = true);
+    setState(() {
+      _locating = true;
+      _notice = null;
+    });
     try {
       final enabled = await Geolocator.isLocationServiceEnabled();
       if (!enabled) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(tr('Please turn on Location / GPS on your phone.'))),
-          );
+          _say(tr('Please turn on Location / GPS on your phone.'));
         }
         return;
       }
@@ -227,9 +236,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
       }
       if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(tr('Location permission denied.'))),
-          );
+          _say(tr('Location permission denied.'));
         }
         return;
       }
@@ -254,9 +261,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(tr('Could not get current location. Try searching or dragging the map.'))),
-        );
+        _say(tr('Could not get current location. Try searching or dragging the map.'));
       }
     } finally {
       if (mounted) setState(() => _locating = false);
@@ -277,9 +282,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(tr('Location not found. Try area or PIN code.'))),
-        );
+        _say(tr('Location not found. Try area or PIN code.'));
       }
     } finally {
       if (mounted) setState(() => _searching = false);
@@ -324,6 +327,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                     ),
                   ],
                 ),
+                if (_notice != null) VidhiNotice(kind: VidhiNoticeKind.error, text: _notice!),
                 if (widget.enableSearch)
                   TextField(
                     controller: _searchCtrl,

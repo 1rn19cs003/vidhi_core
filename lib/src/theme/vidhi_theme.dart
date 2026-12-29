@@ -26,8 +26,12 @@ class VidhiColors {
   static const Color successDark = Color(0xFF065F46);
   static const Color warningBg = Color(0xFFFEF3C7);
   static const Color warningText = Color(0xFFB45309);
+  static const Color warningDark = Color(0xFF854D0E);
   static const Color error = Color(0xFFEF4444);
   static const Color errorBg = Color(0xFFFEF2F2);
+  static const Color errorDark = Color(0xFFB91C1C);
+  static const Color infoBg = Color(0xFFEFF6FF);
+  static const Color infoDark = Color(0xFF1E40AF);
 }
 
 class VidhiTheme {
