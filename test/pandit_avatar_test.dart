@@ -4,6 +4,7 @@ import 'package:vidhi_core/vidhi_core.dart';
 
 void main() {
   testWidgets('shows the score on the photo, or New without reviews', (tester) async {
+    vidhiLanguage.value = 'en';
     final api = VidhiApiClient(baseUrl: 'http://test');
     await tester.pumpWidget(MaterialApp(
       home: Row(children: [
