@@ -187,6 +187,22 @@ class VidhiApiClient {
 
   Future<dynamic> delete(String path) => _request('DELETE', path);
 
+  /// Downloads a protected file (such as a Pandit's photo) with the signed-in token.
+  Future<Uint8List> getBytes(String path, {bool allowRefresh = true}) async {
+    final token = await getToken();
+    final res = await _client.get(
+      Uri.parse('$baseUrl$path'),
+      headers: {if (token != null) 'Authorization': 'Bearer $token'},
+    ).timeout(_timeout);
+    if (res.statusCode == 401 && allowRefresh && await _refreshSession()) {
+      return getBytes(path, allowRefresh: false);
+    }
+    if (res.statusCode >= 300) {
+      throw ApiException('Could not load the file (${res.statusCode})', statusCode: res.statusCode);
+    }
+    return res.bodyBytes;
+  }
+
   /// Access tokens last an hour. Swaps the refresh token for a new pair so the
   /// user stays signed in; concurrent callers share one attempt.
   Future<bool> _refreshSession() {

@@ -111,6 +111,8 @@ class AvailablePanditModel {
   final List<String> languages;
   final int experienceYears;
   final double avgRating;
+  final int ratingCount;
+  final String? photoUrl;
   final double estimatedDistanceKm;
   final int estimatedTravelMinutes;
   final double travelFeeInr;
@@ -121,6 +123,8 @@ class AvailablePanditModel {
     required this.languages,
     required this.experienceYears,
     required this.avgRating,
+    this.ratingCount = 0,
+    this.photoUrl,
     required this.estimatedDistanceKm,
     required this.estimatedTravelMinutes,
     required this.travelFeeInr,
@@ -133,6 +137,8 @@ class AvailablePanditModel {
       languages: List<String>.from((json['languages'] as List?) ?? const ['hi']),
       experienceYears: (json['experienceYears'] as num?)?.toInt() ?? 0,
       avgRating: (json['avgRating'] as num?)?.toDouble() ?? 0,
+      ratingCount: (json['ratingCount'] as num?)?.toInt() ?? 0,
+      photoUrl: json['photoUrl'] as String?,
       estimatedDistanceKm: (json['estimatedDistanceKm'] as num?)?.toDouble() ?? 0,
       estimatedTravelMinutes: (json['estimatedTravelMinutes'] as num?)?.toInt() ?? 20,
       travelFeeInr: (json['travelFeeInr'] as num?)?.toDouble() ?? 0,
