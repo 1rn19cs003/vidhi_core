@@ -4,6 +4,7 @@ library;
 
 export 'src/api/vidhi_api_client.dart';
 export 'src/i18n/vidhi_strings.dart';
+export 'src/i18n/vidhi_text.dart';
 export 'src/models/models.dart';
 export 'src/screens/otp_login_screen.dart';
 export 'src/screens/referrals_screen.dart';

@@ -1,0 +1,62 @@
+import 'package:flutter/foundation.dart';
+
+import 'text_common.dart';
+import 'text_customer.dart';
+import 'text_muhurat.dart';
+import 'text_pandit.dart';
+
+/// Hindi and Kannada for one English text.
+typedef VidhiText = (String hi, String kn);
+
+/// Every translated text, by its English wording.
+const Map<String, VidhiText> vidhiTexts = {
+  ...commonTexts,
+  ...customerTexts,
+  ...muhuratTexts,
+  ...panditTexts,
+};
+
+/// The language the whole app is shown in: `en`, `hi` or `kn`.
+final ValueNotifier<String> vidhiLanguage = ValueNotifier('hi');
+
+String? _lookup(String english) {
+  final text = vidhiTexts[english];
+  return switch (vidhiLanguage.value) {
+    'hi' => text?.$1,
+    'kn' => text?.$2,
+    _ => english,
+  };
+}
+
+/// [english] in the chosen language, with `{0}`, `{1}` … replaced by [args].
+/// Text without a translation (names, addresses) comes back unchanged.
+String tr(String english, [List<Object?> args = const []]) {
+  final text = _lookup(english) ?? english;
+  if (args.isEmpty) return text;
+  return text.replaceAllMapped(RegExp(r'\{(\d)\}'), (m) => '${args[int.parse(m[1]!)]}');
+}
+
+/// Translates a message sent by the server, also when it contains a number or a code.
+String trServer(String message) {
+  if (vidhiLanguage.value == 'en' || vidhiTexts.containsKey(message)) return tr(message);
+  for (final english in serverPatterns) {
+    final pattern = RegExp('^${RegExp.escape(english).replaceAll(RegExp(r'\\\{\d\\\}'), '(.+)')}\$');
+    final match = pattern.firstMatch(message);
+    if (match != null) return tr(english, match.groups([for (var i = 1; i <= match.groupCount; i++) i]));
+  }
+  return message;
+}
+
+/// The puja's name in the chosen language, from the translations the server sends.
+String vidhiPujaName(Map<String, dynamic>? puja) {
+  final names = <String, String>{
+    for (final t in (puja?['translations'] as List<dynamic>?) ?? const [])
+      if (t is Map<String, dynamic> && (t['name'] as String?)?.isNotEmpty == true)
+        t['languageCode'] as String: t['name'] as String,
+  };
+  final name = names[vidhiLanguage.value] ?? names['en'];
+  if (name != null) return name;
+  final slug = (puja?['slug'] as String?) ?? '';
+  if (slug.isEmpty) return tr('Sacred Puja');
+  return slug.split('-').where((s) => s.isNotEmpty).map((s) => s[0].toUpperCase() + s.substring(1)).join(' ');
+}
