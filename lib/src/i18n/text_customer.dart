@@ -176,7 +176,6 @@ const customerTexts = <String, (String, String)>{
   'Devotee': ('भक्त', 'ಭಕ್ತರು'),
   'Edit': ('बदलें', 'ಬದಲಿಸಿ'),
   'Delete': ('हटाएँ', 'ಅಳಿಸಿ'),
-  'Close': ('बंद करें', 'ಮುಚ್ಚಿ'),
   'Bookings & Addresses': ('बुकिंग और पते', 'ಬುಕಿಂಗ್‌ಗಳು ಮತ್ತು ವಿಳಾಸಗಳು'),
   'Share your code and earn rewards on referrals': (
     'अपना कोड दें और इनाम पाएँ',
@@ -244,7 +243,6 @@ const customerTexts = <String, (String, String)>{
   'Parents': ('माता-पिता', 'ತಂದೆ-ತಾಯಿ'),
   'Temple': ('मंदिर', 'ದೇವಸ್ಥಾನ'),
   'Address name': ('पते का नाम', 'ವಿಳಾಸದ ಹೆಸರು'),
-  'House / Street / Landmark': ('घर / गली / पहचान की जगह', 'ಮನೆ / ಬೀದಿ / ಹೆಗ್ಗುರುತು'),
   '6-digit PIN Code': ('6 अंकों का पिन कोड', '6 ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್'),
   'Use my account details (Default)': ('मेरे खाते की जानकारी लें', 'ನನ್ನ ಖಾತೆಯ ವಿವರ ಬಳಸಿ'),
   'Contact Person Name': ('संपर्क करने वाले का नाम', 'ಸಂಪರ್ಕಿಸುವವರ ಹೆಸರು'),
