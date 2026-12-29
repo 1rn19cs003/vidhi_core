@@ -216,7 +216,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Verified Panditjis · Transparent Pricing',
+                      'ID-checked Panditjis · Transparent Pricing',
                       style: TextStyle(
                         fontSize: 13,
                         color: Colors.white.withValues(alpha: 0.9),

@@ -10,7 +10,7 @@ class VidhiSplashScreen extends StatefulWidget {
   const VidhiSplashScreen({
     super.key,
     this.title = 'Vidhi',
-    this.subtitle = 'Sacred Rituals · Verified Panditjis',
+    this.subtitle = 'Sacred Rituals · ID-checked Panditjis',
     this.logoAsset,
   });
 
