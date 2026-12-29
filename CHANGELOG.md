@@ -8,7 +8,7 @@
 * **Map picker**: Location problems now show inside the sheet instead of behind it.
 * **Layout**: `VidhiButton` labels shrink to fit instead of being cut off, and rows inside `VidhiCard` show their tap ripple.
 * **Bookings**: Added shared dialogs to cancel a booking, report a problem and open links.
-* **Accounts**: Added `deleteVidhiAccount` and `confirmVidhiDelete`. Deleting needs the word DELETE before the button works, and the profile sheet asks for a name instead of closing on a blank one.
+* **Accounts**: Added `deleteVidhiAccount` and `confirmVidhiDelete`. The button of `confirmVidhiDelete` can be renamed, for example to Remove. Deleting needs the word DELETE before the button works, and the profile sheet asks for a name instead of closing on a blank one.
 * **Reviews**: Added `vidhiDocumentName` and `vidhiReviewNote`, so a rejected document is named in the reader's language.
 * **Sign-in**: Users stay signed in. The client swaps its refresh token for a new session when the old one expires.
 * **API client**: Added `getBytes` for protected images and clearer messages when the server is busy or unreachable.

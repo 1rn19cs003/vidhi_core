@@ -65,7 +65,12 @@ Future<String?> askVidhiText(
 }
 
 /// Asks before removing something that cannot be brought back.
-Future<bool> confirmVidhiDelete(BuildContext context, {required String title, required String detail}) async =>
+Future<bool> confirmVidhiDelete(
+  BuildContext context, {
+  required String title,
+  required String detail,
+  String? confirmLabel,
+}) async =>
     await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -76,7 +81,7 @@ Future<bool> confirmVidhiDelete(BuildContext context, {required String title, re
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: VidhiColors.error),
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(tr('Delete')),
+            child: Text(confirmLabel ?? tr('Delete')),
           ),
         ],
       ),
