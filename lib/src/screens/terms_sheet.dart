@@ -46,23 +46,55 @@ List<VidhiTermsPart> vidhiTerms({required bool pandit}) {
   ];
 }
 
-/// Opens the terms in a scrollable window. The box to agree unlocks at the end of the text.
-/// Returns true when the user agreed.
-Future<bool> showVidhiTermsSheet(BuildContext context, {required bool pandit}) async {
-  final agreed = await showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    backgroundColor: VidhiColors.white,
-    builder: (_) => FractionallySizedBox(heightFactor: 0.92, child: _TermsSheet(pandit: pandit)),
-  );
-  return agreed ?? false;
+/// The user's answer to the terms. The page and the terms window share one, so
+/// their two checkboxes always show the same thing.
+class VidhiTermsConsent extends ChangeNotifier {
+  bool _read = false;
+  bool _agreed = false;
+
+  /// The user has scrolled to the end at least once.
+  bool get read => _read;
+  bool get agreed => _agreed;
+
+  void markRead() {
+    if (_read) return;
+    _read = true;
+    notifyListeners();
+  }
+
+  set agreed(bool value) {
+    // Nobody can agree to terms they have not read.
+    final next = value && _read;
+    if (next == _agreed) return;
+    _agreed = next;
+    notifyListeners();
+  }
 }
+
+/// Opens the terms in a scrollable window. The box to agree unlocks at the end of the text.
+Future<void> showVidhiTermsSheet(
+  BuildContext context, {
+  required bool pandit,
+  required VidhiTermsConsent consent,
+}) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  backgroundColor: VidhiColors.white,
+  builder: (_) => FractionallySizedBox(
+    heightFactor: 0.92,
+    child: ListenableBuilder(
+      listenable: consent,
+      builder: (_, _) => _TermsSheet(pandit: pandit, consent: consent),
+    ),
+  ),
+);
 
 class _TermsSheet extends StatefulWidget {
   final bool pandit;
+  final VidhiTermsConsent consent;
 
-  const _TermsSheet({required this.pandit});
+  const _TermsSheet({required this.pandit, required this.consent});
 
   @override
   State<_TermsSheet> createState() => _TermsSheetState();
@@ -70,8 +102,6 @@ class _TermsSheet extends StatefulWidget {
 
 class _TermsSheetState extends State<_TermsSheet> {
   final _scroll = ScrollController();
-  bool _read = false;
-  bool _agreed = false;
 
   @override
   void initState() {
@@ -82,8 +112,7 @@ class _TermsSheetState extends State<_TermsSheet> {
   }
 
   void _checkEnd() {
-    if (_read || !mounted || !_scroll.hasClients) return;
-    if (_scroll.position.extentAfter < 24) setState(() => _read = true);
+    if (mounted && _scroll.hasClients && _scroll.position.extentAfter < 24) widget.consent.markRead();
   }
 
   @override
@@ -94,6 +123,7 @@ class _TermsSheetState extends State<_TermsSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final consent = widget.consent;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
       child: Column(
@@ -145,7 +175,7 @@ class _TermsSheetState extends State<_TermsSheet> {
             ),
           ),
           const Divider(height: 1),
-          if (!_read)
+          if (!consent.read)
             TextButton.icon(
               icon: const Icon(Icons.arrow_downward_rounded, size: 18),
               label: Text(tr('Scroll to the end to agree')),
@@ -161,13 +191,13 @@ class _TermsSheetState extends State<_TermsSheet> {
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
             controlAffinity: ListTileControlAffinity.leading,
-            value: _agreed,
-            onChanged: _read ? (v) => setState(() => _agreed = v ?? false) : null,
+            value: consent.agreed,
+            onChanged: consent.read ? (v) => consent.agreed = v ?? false : null,
             title: Text(tr('I have read these terms and I agree')),
           ),
           VidhiButton(
             label: tr('Agree and continue'),
-            onPressed: _agreed ? () => Navigator.pop(context, true) : null,
+            onPressed: consent.agreed ? () => Navigator.pop(context) : null,
           ),
         ],
       ),

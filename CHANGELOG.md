@@ -4,7 +4,7 @@
 * **Pandit photo**: Added `VidhiPanditAvatar`, a round photo with a star rating badge, and `photoUrl` / `ratingCount` on `AvailablePanditModel`.
 * **Messages**: Added `VidhiNotice` and `VidhiStatusChip` in light green, yellow, red and blue. `showVidhiMessage` uses the same colours; pass `kind` to choose one.
 * **Uploads**: `VidhiApiClient.send(...)` takes a `VidhiTransfer` that reports progress and can be cancelled. A slow upload is no longer cut off after 60 seconds while it is still moving.
-* **Forms**: Added `VidhiAddressForm` / `VidhiAddressFields` for a full written address, `showVidhiTermsSheet` (agree only after reading to the end), and `vidhiDocumentError`, `vidhiMobile` and `VidhiCapitals` for ID and phone checks.
+* **Forms**: Added `VidhiAddressForm` / `VidhiAddressFields` for a full written address, `showVidhiTermsSheet` with `VidhiTermsConsent` (agree only after reading to the end; every checkbox shows the same answer), and `vidhiDocumentError`, `vidhiMobile` and `VidhiCapitals` for ID and phone checks.
 * **Map picker**: Location problems now show inside the sheet instead of behind it.
 * **Layout**: `VidhiButton` labels shrink to fit instead of being cut off, and rows inside `VidhiCard` show their tap ripple.
 * **Bookings**: Added shared dialogs to cancel a booking, report a problem and open links.

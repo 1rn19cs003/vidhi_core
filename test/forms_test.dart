@@ -99,12 +99,13 @@ void main() {
   });
 
   testWidgets('the terms can be accepted only after reading to the end', (tester) async {
-    bool? agreed;
+    final consent = VidhiTermsConsent()..agreed = true;
+    expect(consent.agreed, isFalse, reason: 'unread terms cannot be accepted');
     await tester.pumpWidget(
       MaterialApp(
         home: Builder(
           builder: (context) => TextButton(
-            onPressed: () async => agreed = await showVidhiTermsSheet(context, pandit: true),
+            onPressed: () => showVidhiTermsSheet(context, pandit: true, consent: consent),
             child: const Text('open'),
           ),
         ),
@@ -122,7 +123,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Agree and continue'));
     await tester.pumpAndSettle();
-    expect(agreed, isTrue);
+    expect(consent.agreed, isTrue);
   });
 }
 
