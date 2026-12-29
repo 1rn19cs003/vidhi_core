@@ -125,6 +125,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(consent.agreed, isTrue);
   });
+
+  test("a reviewer's note names the document in words people use", () {
+    expect(vidhiReviewNote('PHOTO: Face is not clear: use daylight'), 'Your selfie: Face is not clear: use daylight');
+    expect(vidhiReviewNote('BANK ACCOUNT: wrong name'), 'Bank account: wrong name');
+    expect(vidhiReviewNote('Please call us'), 'Please call us');
+  });
 }
 
 /// The test binding blocks network calls; this test talks to its own local server.
