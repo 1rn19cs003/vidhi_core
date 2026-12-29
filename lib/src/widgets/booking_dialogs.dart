@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../i18n/vidhi_text.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../api/vidhi_api_client.dart';
 import '../theme/vidhi_theme.dart';
@@ -11,7 +12,7 @@ Future<void> openVidhiLegalPage(BuildContext context, VidhiApiClient api, String
     opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
   } catch (_) {}
   if (!opened && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Open $uri in your browser')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Open {0} in your browser', [uri]))));
   }
 }
 
@@ -52,7 +53,7 @@ Future<String?> askVidhiText(
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Back')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Back'))),
           FilledButton(
             onPressed: controller.text.trim().length >= minLength
                 ? () => Navigator.pop(ctx, controller.text.trim())
@@ -73,11 +74,11 @@ Future<void> reportVidhiProblem(
   bool asPandit = false,
 }) async {
   final scenarios = <String, String>{
-    if (asPandit) 'CUSTOMER_UNAVAILABLE': 'Customer not available',
-    if (!asPandit) 'PANDIT_NO_SHOW': 'Pandit did not arrive',
-    'PARTIAL_PUJA': 'Puja not completed fully',
-    'PAYMENT_DISPUTE': 'Payment problem',
-    'MISCONDUCT': 'Behaviour problem',
+    if (asPandit) 'CUSTOMER_UNAVAILABLE': tr('Customer not available'),
+    if (!asPandit) 'PANDIT_NO_SHOW': tr('Pandit did not arrive'),
+    'PARTIAL_PUJA': tr('Puja not completed fully'),
+    'PAYMENT_DISPUTE': tr('Payment problem'),
+    'MISCONDUCT': tr('Behaviour problem'),
   };
   var scenario = scenarios.keys.first;
   final details = TextEditingController();
@@ -86,7 +87,7 @@ Future<void> reportVidhiProblem(
     context: context,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setState) => AlertDialog(
-        title: const Text('Report a problem'),
+        title: Text(tr('Report a problem')),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -109,21 +110,21 @@ Future<void> reportVidhiProblem(
                 minLines: 2,
                 maxLines: 4,
                 onChanged: (_) => setState(() {}),
-                decoration: const InputDecoration(labelText: 'What happened?'),
+                decoration: InputDecoration(labelText: tr('What happened?')),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Our team will contact you. In an emergency call 112.',
+              Text(
+                tr('Our team will contact you. In an emergency call 112.'),
                 style: TextStyle(fontSize: 12, color: VidhiColors.textSecondary),
               ),
             ],
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Back')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Back'))),
           FilledButton(
             onPressed: details.text.trim().length >= 5 ? () => Navigator.pop(ctx, true) : null,
-            child: const Text('Send'),
+            child: Text(tr('Send')),
           ),
         ],
       ),
@@ -136,7 +137,7 @@ Future<void> reportVidhiProblem(
       'scenario': scenario,
       'description': details.text.trim(),
     });
-    if (context.mounted) showVidhiMessage(context, 'Report sent. Our team will follow up.');
+    if (context.mounted) showVidhiMessage(context, tr('Report sent. Our team will follow up.'));
   } catch (e) {
     if (context.mounted) showVidhiMessage(context, e);
   }

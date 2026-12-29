@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../i18n/vidhi_text.dart';
 import '../models/models.dart';
 import '../theme/vidhi_theme.dart';
 import 'atoms.dart';
@@ -80,12 +81,12 @@ class VidhiPujaHeroHeader extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 6,
                   children: [
-                    VidhiBadge(label: '${puja.defaultDurationMinutes} mins'),
-                    const VidhiBadge(label: 'Verified Panditji'),
+                    VidhiBadge(label: tr('{0} mins', [puja.defaultDurationMinutes])),
+                    VidhiBadge(label: tr('ID-checked Panditji')),
                     VidhiBadge(
                       label: puja.samagriMode == 'PANDIT_BRINGS'
-                          ? 'Samagri Included'
-                          : 'Samagri Checklist Ready',
+                          ? tr('Samagri Included')
+                          : tr('Samagri Checklist Ready'),
                     ),
                   ],
                 ),
@@ -129,8 +130,8 @@ class VidhiMuhuratSlotSelector extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Select Date & Muhurat Slot',
+          Text(
+            tr('Select Date & Muhurat Slot'),
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 12),
@@ -145,7 +146,7 @@ class VidhiMuhuratSlotSelector extends StatelessWidget {
                 final isSelected = d.year == selectedDateTime.year &&
                     d.month == selectedDateTime.month &&
                     d.day == selectedDateTime.day;
-                const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                final weekdays = [tr('Mon'), tr('Tue'), tr('Wed'), tr('Thu'), tr('Fri'), tr('Sat'), tr('Sun')];
                 return GestureDetector(
                   onTap: () => onChanged(
                     DateTime(d.year, d.month, d.day, selectedDateTime.hour, selectedDateTime.minute),
@@ -196,7 +197,7 @@ class VidhiMuhuratSlotSelector extends StatelessWidget {
               final ampm = slot.$2 >= 12 ? 'PM' : 'AM';
               final min = slot.$3.toString().padLeft(2, '0');
               return ChoiceChip(
-                label: Text('${slot.$1} · $h12:$min $ampm'),
+                label: Text('${tr(slot.$1)} · $h12:$min $ampm'),
                 selected: isSelected,
                 selectedColor: slot.$4.withValues(alpha: 0.16),
                 labelStyle: TextStyle(
@@ -251,28 +252,28 @@ class _VidhiSamagriChecklistCardState extends State<VidhiSamagriChecklistCard> {
   List<String> _items() {
     if (widget.customItems != null) return widget.customItems!;
     if (widget.pujaSlug.contains('satyanarayan')) {
-      return const [
-        'Kalash, Coconut & Mango Leaves',
-        'Panchamrit (Milk, Curd, Ghee, Honey, Sugar)',
-        'Tulsi Leaves, Betel Leaves & Supari',
-        'Haldi, Kumkum, Chandan, Akshata & Camphor',
-        'Banana Leaves, Flowers & Fruits',
-        'Suji Halwa / Sheera Prasad',
+      return [
+        tr('Kalash, Coconut & Mango Leaves'),
+        tr('Panchamrit (Milk, Curd, Ghee, Honey, Sugar)'),
+        tr('Tulsi Leaves, Betel Leaves & Supari'),
+        tr('Haldi, Kumkum, Chandan, Akshata & Camphor'),
+        tr('Banana Leaves, Flowers & Fruits'),
+        tr('Suji Halwa / Sheera Prasad'),
       ];
     }
     if (widget.pujaSlug.contains('hawan') || widget.pujaSlug.contains('havan')) {
-      return const [
-        'Hawan Kund & Mango Wood Samidha',
-        'Pure Cow Ghee & Hawan Samagri Mix',
-        'Camphor, Loban & Dhoop',
-        'Kalash, Coconut & Red Cloth',
+      return [
+        tr('Hawan Kund & Mango Wood Samidha'),
+        tr('Pure Cow Ghee & Hawan Samagri Mix'),
+        tr('Camphor, Loban & Dhoop'),
+        tr('Kalash, Coconut & Red Cloth'),
       ];
     }
-    return const [
-      'Kalash, Coconut & Mango Leaves',
-      'Haldi, Kumkum, Incense & Camphor',
-      'Fresh Flowers, Fruits & Sweets',
-      'Diya with Cotton Wicks & Ghee',
+    return [
+      tr('Kalash, Coconut & Mango Leaves'),
+      tr('Haldi, Kumkum, Incense & Camphor'),
+      tr('Fresh Flowers, Fruits & Sweets'),
+      tr('Diya with Cotton Wicks & Ghee'),
     ];
   }
 
@@ -287,22 +288,22 @@ class _VidhiSamagriChecklistCardState extends State<VidhiSamagriChecklistCard> {
             children: [
               const Icon(Icons.inventory_2_outlined, size: 18, color: VidhiColors.primary),
               const SizedBox(width: 8),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Samagri Checklist',
+                  tr('Samagri Checklist'),
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
                 ),
               ),
               TextButton(
                 onPressed: () => setState(() => _expanded = !_expanded),
-                child: Text(_expanded ? 'Hide' : 'View (${items.length})'),
+                child: Text(_expanded ? tr('Hide') : tr('View ({0})', [items.length])),
               ),
             ],
           ),
           Text(
             widget.defaultMode == 'PANDIT_BRINGS'
-                ? 'Panditji brings core puja samagri; keep fruits & prasad ready.'
-                : 'Please arrange these items before Panditji arrives.',
+                ? tr('Panditji brings core puja samagri; keep fruits & prasad ready.')
+                : tr('Please arrange these items before Panditji arrives.'),
             style: const TextStyle(fontSize: 12, color: VidhiColors.textSecondary),
           ),
           if (_expanded) ...[
@@ -314,7 +315,7 @@ class _VidhiSamagriChecklistCardState extends State<VidhiSamagriChecklistCard> {
                   children: [
                     const Icon(Icons.check_circle_outline_rounded, size: 16, color: VidhiColors.primary),
                     const SizedBox(width: 8),
-                    Expanded(child: Text(item, style: const TextStyle(fontSize: 13))),
+                    Expanded(child: Text(tr(item), style: const TextStyle(fontSize: 13))),
                   ],
                 ),
               ),
@@ -363,34 +364,34 @@ class VidhiSankalpCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Sankalp Details (Optional)',
+          Text(
+            tr('Sankalp Details (Optional)'),
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 4),
-          const Text(
-            'Shared with your Panditji before the ritual begins',
+          Text(
+            tr('Shared with your Panditji before the ritual begins'),
             style: TextStyle(fontSize: 12, color: VidhiColors.textSecondary),
           ),
           const SizedBox(height: 12),
           if (showGotra) ...[
             TextField(
               controller: gotraCtrl,
-              decoration: const InputDecoration(labelText: 'Gotra (e.g. Kashyap, Bharadwaj)'),
+              decoration: InputDecoration(labelText: tr('Gotra (e.g. Kashyap, Bharadwaj)')),
             ),
             const SizedBox(height: 10),
           ],
           if (showFamilyNames) ...[
             TextField(
               controller: familyCtrl,
-              decoration: const InputDecoration(labelText: 'Devotee / Family Names for Sankalp'),
+              decoration: InputDecoration(labelText: tr('Devotee / Family Names for Sankalp')),
             ),
             const SizedBox(height: 10),
           ],
           if (showNotes)
             TextField(
               controller: noteCtrl,
-              decoration: const InputDecoration(labelText: 'Special Request or Landmark Note'),
+              decoration: InputDecoration(labelText: tr('Special Request or Landmark Note')),
             ),
         ],
       ),

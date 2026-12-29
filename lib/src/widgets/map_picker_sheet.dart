@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../i18n/vidhi_text.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -187,7 +188,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
       if (seq == _geoSeq && mounted) {
         setState(() {
           _addressLine =
-              'Pin (${pos.latitude.toStringAsFixed(5)}, ${pos.longitude.toStringAsFixed(5)})';
+              tr('Pin ({0}, {1})', [pos.latitude.toStringAsFixed(5), pos.longitude.toStringAsFixed(5)]);
         });
       }
     } finally {
@@ -215,7 +216,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
       if (!enabled) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Please turn on Location / GPS on your phone.')),
+            SnackBar(content: Text(tr('Please turn on Location / GPS on your phone.'))),
           );
         }
         return;
@@ -227,7 +228,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
       if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Location permission denied.')),
+            SnackBar(content: Text(tr('Location permission denied.'))),
           );
         }
         return;
@@ -254,7 +255,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not get current location. Try searching or dragging the map.')),
+          SnackBar(content: Text(tr('Could not get current location. Try searching or dragging the map.'))),
         );
       }
     } finally {
@@ -277,7 +278,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Location not found. Try area or PIN code.')),
+          SnackBar(content: Text(tr('Location not found. Try area or PIN code.'))),
         );
       }
     } finally {
@@ -313,7 +314,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                   children: [
                     Expanded(
                       child: Text(
-                        widget.title,
+                        tr(widget.title),
                         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                       ),
                     ),
@@ -329,7 +330,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                     textInputAction: TextInputAction.search,
                     onSubmitted: (_) => _searchPlace(),
                     decoration: InputDecoration(
-                      hintText: 'Search area, landmark, or PIN',
+                      hintText: tr('Search area, landmark, or PIN'),
                       prefixIcon: const Icon(Icons.search_rounded),
                       suffixIcon: _searching
                           ? const Padding(
@@ -358,7 +359,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                         final area = _areas[i];
                         return ActionChip(
                           label: Text(
-                            area.name,
+                            tr(area.name),
                             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                           ),
                           onPressed: () => _jumpToQuickArea(area),
@@ -412,7 +413,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                     right: 14,
                     bottom: 14,
                     child: FloatingActionButton.small(
-                      tooltip: 'Current Location',
+                      tooltip: tr('Current Location'),
                       backgroundColor: VidhiColors.white,
                       onPressed: _locating ? null : _locateMe,
                       child: _locating
@@ -442,7 +443,7 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        _geocoding ? 'Updating address...' : _addressLine,
+                        _geocoding ? tr('Updating address...') : tr(_addressLine),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
@@ -453,13 +454,13 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                 if (_postalCode != null && _postalCode!.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Text(
-                    'PIN: $_postalCode',
+                    tr('PIN: {0}', [_postalCode]),
                     style: const TextStyle(fontSize: 12, color: VidhiColors.textSecondary),
                   ),
                 ],
                 const SizedBox(height: 12),
                 VidhiButton(
-                  label: widget.confirmLabel,
+                  label: tr(widget.confirmLabel),
                   onPressed: () => Navigator.pop(
                     context,
                     VidhiMapPickerResult(

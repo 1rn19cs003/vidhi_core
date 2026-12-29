@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import '../i18n/vidhi_text.dart';
 
 import '../api/vidhi_api_client.dart';
 import '../theme/vidhi_theme.dart';
@@ -78,11 +79,11 @@ class _VidhiPanditAvatarState extends State<VidhiPanditAvatar> {
   @override
   Widget build(BuildContext context) {
     final initial = widget.name.trim().isEmpty ? '?' : widget.name.trim()[0].toUpperCase();
-    final label = widget.ratingCount > 0 ? widget.rating.toStringAsFixed(1) : 'New';
+    final label = widget.ratingCount > 0 ? widget.rating.toStringAsFixed(1) : tr('New');
     return Semantics(
       label: widget.ratingCount > 0
-          ? '${widget.name}, rated $label out of 5'
-          : '${widget.name}, no ratings yet',
+          ? tr('{0}, rated {1} out of 5', [widget.name, label])
+          : tr('{0}, no ratings yet', [widget.name]),
       child: SizedBox(
         width: widget.size + 8,
         height: widget.size + 8,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../i18n/vidhi_text.dart';
 import '../api/vidhi_api_client.dart';
 import '../theme/vidhi_theme.dart';
 import 'atoms.dart';
@@ -118,7 +119,7 @@ class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    widget.currentName.isEmpty ? 'My Profile' : widget.currentName,
+                    widget.currentName.isEmpty ? tr('My Profile') : widget.currentName,
                     style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                   ),
                   Text(
@@ -132,10 +133,10 @@ class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
           const SizedBox(height: 20),
           TextField(
             controller: _nameCtrl,
-            decoration: const InputDecoration(labelText: 'Full Name'),
+            decoration: InputDecoration(labelText: tr('Full Name')),
           ),
           const SizedBox(height: 20),
-          VidhiButton(label: 'Save Profile', loading: _saving, onPressed: _save),
+          VidhiButton(label: tr('Save Profile'), loading: _saving, onPressed: _save),
           const SizedBox(height: 10),
           TextButton.icon(
             onPressed: () {
@@ -143,7 +144,7 @@ class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
               widget.onLogout();
             },
             icon: const Icon(Icons.logout, color: VidhiColors.error),
-            label: const Text('Sign Out', style: TextStyle(color: VidhiColors.error, fontWeight: FontWeight.w600)),
+            label: Text(tr('Sign Out'), style: TextStyle(color: VidhiColors.error, fontWeight: FontWeight.w600)),
           ),
         ],
       ),
