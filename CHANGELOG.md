@@ -1,7 +1,8 @@
 ## 1.1.0
 
-* **Languages**: Every text is now shown fully in English, Hindi or Kannada. Added `tr(...)`, `trServer(...)`, `vidhiPujaName(...)` and the `vidhiLanguage` notifier; `VidhiApiClient.setLanguage` switches the whole app at once. **Changed:** wrap `MaterialApp` in a `ValueListenableBuilder` on `vidhiLanguage` to pick up the switch.
+* **Languages**: Every text is now shown fully in English, Hindi or Kannada. Added `tr(...)`, `trServer(...)`, `vidhiPujaName(...)`, `vidhiNotes(...)`, `vidhiSpokenLanguages` and the `vidhiLanguage` notifier; `VidhiApiClient.setLanguage` switches the whole app at once. **Changed:** wrap `MaterialApp` in a `ValueListenableBuilder` on `vidhiLanguage` to pick up the switch.
 * **Pandit photo**: Added `VidhiPanditAvatar`, a round photo with a star rating badge, and `photoUrl` / `ratingCount` on `AvailablePanditModel`.
+* **Layout**: `VidhiButton` labels shrink to fit instead of being cut off, and rows inside `VidhiCard` show their tap ripple.
 * **Bookings**: Added shared dialogs to cancel a booking, report a problem and open links.
 * **Sign-in**: Users stay signed in. The client swaps its refresh token for a new session when the old one expires.
 * **API client**: Added `getBytes` for protected images and clearer messages when the server is busy or unreachable.

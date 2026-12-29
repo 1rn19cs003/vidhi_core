@@ -44,11 +44,17 @@ class VidhiButton extends StatelessWidget {
                     Icon(icon, size: large ? 22 : 18),
                     const SizedBox(width: 8),
                   ],
-                  Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: large ? 17 : 15,
-                      fontWeight: FontWeight.w700,
+                  // Hindi and Kannada labels can be long: shrink rather than cut off.
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        label,
+                        style: TextStyle(
+                          fontSize: large ? 17 : 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -88,7 +94,8 @@ class VidhiCard extends StatelessWidget {
         ],
       ),
       padding: padding,
-      child: child,
+      // Rows and checkboxes inside the card need this to show their tap ripple.
+      child: Material(type: MaterialType.transparency, child: child),
     );
     if (onTap == null) return card;
     return InkWell(
