@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../i18n/vidhi_text.dart';
+import 'vidhi_transfer.dart';
 
 class ApiException implements Exception {
   final int? statusCode;
@@ -16,6 +17,11 @@ class ApiException implements Exception {
 
   @override
   String toString() => message;
+}
+
+/// The user stopped the request before an answer came.
+class VidhiCancelled extends ApiException {
+  const VidhiCancelled() : super('Cancelled');
 }
 
 class VidhiApiClient {
@@ -188,6 +194,14 @@ class VidhiApiClient {
   Future<dynamic> put(String path, [Map<String, dynamic>? body]) =>
       _request('PUT', path, body: body);
 
+  /// Sends [body] while [transfer] reports progress; throws [VidhiCancelled] when it is stopped.
+  Future<dynamic> send(
+    String method,
+    String path,
+    Map<String, dynamic> body,
+    VidhiTransfer transfer,
+  ) => _request(method, path, body: body, transfer: transfer);
+
   Future<dynamic> delete(String path) => _request('DELETE', path);
 
   /// Downloads a protected file (such as a Pandit's photo) with the signed-in token.
@@ -236,10 +250,53 @@ class VidhiApiClient {
   // A sleeping free-tier server can take most of a minute to wake up.
   static const _timeout = Duration(seconds: 60);
 
+  /// Sends in pieces. Gives up only after [_timeout] without any progress, so a
+  /// large photo on a slow network is not cut off halfway.
+  Future<http.Response> _sendTracked(
+    String method,
+    Uri uri,
+    Map<String, String> headers,
+    String body,
+    VidhiTransfer transfer,
+  ) async {
+    final stop = Completer<void>();
+    final failed = Completer<http.Response>();
+    void end(Exception reason) {
+      if (!stop.isCompleted) stop.complete();
+      if (!failed.isCompleted) failed.completeError(reason);
+    }
+
+    unawaited(transfer.whenCancelled.then((_) => end(const VidhiCancelled())));
+    Timer waitForProgress() => Timer(_timeout, () => end(TimeoutException('No progress', _timeout)));
+    var stalled = waitForProgress();
+    transfer.progress.value = 0;
+    final request = VidhiTransferRequest(
+      method,
+      uri,
+      body: utf8.encode(body),
+      abortTrigger: stop.future,
+      onProgress: (sent) {
+        if (failed.isCompleted) return;
+        stalled.cancel();
+        stalled = waitForProgress();
+        transfer.progress.value = sent;
+      },
+    )..headers.addAll(headers);
+    try {
+      return await Future.any([
+        _client.send(request).then(http.Response.fromStream),
+        failed.future,
+      ]);
+    } finally {
+      stalled.cancel();
+    }
+  }
+
   Future<dynamic> _request(
     String method,
     String path, {
     Map<String, dynamic>? body,
+    VidhiTransfer? transfer,
     bool allowRefresh = true,
   }) async {
     final token = await getToken();
@@ -253,6 +310,9 @@ class VidhiApiClient {
       late http.Response res;
       final encoded = body != null ? jsonEncode(body) : null;
       switch (method) {
+        case _ when transfer != null:
+          if (transfer.cancelled) throw const VidhiCancelled();
+          res = await _sendTracked(method, uri, headers, encoded ?? '', transfer);
         case 'GET':
           res = await _client.get(uri, headers: headers).timeout(_timeout);
         case 'POST':
@@ -277,7 +337,7 @@ class VidhiApiClient {
           token != null &&
           !path.startsWith('/auth/otp') &&
           await _refreshSession()) {
-        return _request(method, path, body: body, allowRefresh: false);
+        return _request(method, path, body: body, transfer: transfer, allowRefresh: false);
       }
 
       String msg = tr('Request failed ({0})', [res.statusCode]);
