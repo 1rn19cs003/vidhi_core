@@ -3,7 +3,8 @@ import 'package:vidhi_core/src/i18n/text_common.dart';
 import 'package:vidhi_core/testing.dart';
 import 'package:vidhi_core/vidhi_core.dart';
 
-Set<String> _slots(String text) => RegExp(r'\{\d\}').allMatches(text).map((m) => m[0]!).toSet();
+Set<String> _slots(String text) =>
+    RegExp(r'\{\d\}').allMatches(text).map((m) => m[0]!).toSet();
 
 void main() {
   tearDown(() => vidhiLanguage.value = 'hi');
@@ -21,7 +22,11 @@ void main() {
       expect(_slots(kn), _slots(hi), reason: english);
       expect(kannada.hasMatch(hi), isFalse, reason: hi);
       expect(hindi.hasMatch(kn), isFalse, reason: kn);
-      expect(hindi.hasMatch(english) || kannada.hasMatch(english), isFalse, reason: english);
+      expect(
+        hindi.hasMatch(english) || kannada.hasMatch(english),
+        isFalse,
+        reason: english,
+      );
     }
     expect(vidhiTexts.keys, containsAll(serverPatterns));
   });
@@ -39,14 +44,23 @@ void main() {
   test('server messages with numbers are translated', () {
     vidhiLanguage.value = 'hi';
     expect(trServer('Booking not found'), 'बुकिंग नहीं मिली');
-    expect(trServer('Pujas can be booked up to 90 days ahead'), 'पूजा 90 दिन आगे तक की ही बुक हो सकती है');
+    expect(
+      trServer('Pujas can be booked up to 90 days ahead'),
+      'पूजा 90 दिन आगे तक की ही बुक हो सकती है',
+    );
     expect(trServer('Something new'), 'Something new');
   });
 
-  test('headings in booking notes are translated, the customer\'s words are not', () {
-    vidhiLanguage.value = 'hi';
-    expect(vidhiNotes('Gotra: Kashyap | Note: Ring the bell'), 'गोत्र: Kashyap | टिप्पणी: Ring the bell');
-  });
+  test(
+    'headings in booking notes are translated, the customer\'s words are not',
+    () {
+      vidhiLanguage.value = 'hi';
+      expect(
+        vidhiNotes('Gotra: Kashyap | Note: Ring the bell'),
+        'गोत्र: Kashyap | टिप्पणी: Ring the bell',
+      );
+    },
+  );
 
   test('puja names use the chosen language, then English', () {
     final puja = {
