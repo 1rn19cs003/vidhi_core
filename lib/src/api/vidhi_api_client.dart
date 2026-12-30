@@ -13,7 +13,11 @@ class ApiException implements Exception {
   final String message;
   final bool isNetworkError;
 
-  const ApiException(this.message, {this.statusCode, this.isNetworkError = false});
+  const ApiException(
+    this.message, {
+    this.statusCode,
+    this.isNetworkError = false,
+  });
 
   @override
   String toString() => message;
@@ -43,9 +47,9 @@ class VidhiApiClient {
     String? baseUrl,
     http.Client? client,
     FlutterSecureStorage? secureStorage,
-  })  : baseUrl = baseUrl ?? _defaultBaseUrl(),
-        _client = client ?? http.Client(),
-        _secureStorage = secureStorage ?? const FlutterSecureStorage();
+  }) : baseUrl = baseUrl ?? _defaultBaseUrl(),
+       _client = client ?? http.Client(),
+       _secureStorage = secureStorage ?? const FlutterSecureStorage();
 
   static String _defaultBaseUrl() {
     const defined = String.fromEnvironment('API_BASE_URL');
@@ -158,7 +162,10 @@ class VidhiApiClient {
   /// Scrubs phone numbers, emails, and 12-digit IDs/PAN strings before logging.
   static String redactPiiForLog(String input) {
     return input
-        .replaceAll(RegExp(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'), '[EMAIL_REDACTED]')
+        .replaceAll(
+          RegExp(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'),
+          '[EMAIL_REDACTED]',
+        )
         .replaceAll(RegExp(r'\+?\d{10,13}'), '[PHONE_REDACTED]')
         .replaceAll(RegExp(r'\b[A-Z]{5}\d{4}[A-Z]\b'), '[PAN_REDACTED]');
   }
@@ -207,15 +214,20 @@ class VidhiApiClient {
   /// Downloads a protected file (such as a Pandit's photo) with the signed-in token.
   Future<Uint8List> getBytes(String path, {bool allowRefresh = true}) async {
     final token = await getToken();
-    final res = await _client.get(
-      Uri.parse('$baseUrl$path'),
-      headers: {if (token != null) 'Authorization': 'Bearer $token'},
-    ).timeout(_timeout);
+    final res = await _client
+        .get(
+          Uri.parse('$baseUrl$path'),
+          headers: {if (token != null) 'Authorization': 'Bearer $token'},
+        )
+        .timeout(_timeout);
     if (res.statusCode == 401 && allowRefresh && await _refreshSession()) {
       return getBytes(path, allowRefresh: false);
     }
     if (res.statusCode >= 300) {
-      throw ApiException(tr('Could not load the file ({0})', [res.statusCode]), statusCode: res.statusCode);
+      throw ApiException(
+        tr('Could not load the file ({0})', [res.statusCode]),
+        statusCode: res.statusCode,
+      );
     }
     return res.bodyBytes;
   }
@@ -225,7 +237,12 @@ class VidhiApiClient {
   Future<bool> _refreshSession() {
     return _refreshing ??= () async {
       try {
-        final refreshToken = await _secureStorage.read(key: _refreshKey);
+        String? refreshToken;
+        try {
+          refreshToken = await _secureStorage.read(key: _refreshKey);
+        } catch (_) {
+          // The phone can no longer read its saved sign-in: ask to sign in again.
+        }
         if (refreshToken == null) return false;
         final res = await _client
             .post(
@@ -235,11 +252,17 @@ class VidhiApiClient {
             )
             .timeout(_timeout);
         if (res.statusCode >= 500) {
-          throw ApiException(tr('Vidhi server is busy. Please try again.'), isNetworkError: true);
+          throw ApiException(
+            tr('Vidhi server is busy. Please try again.'),
+            isNetworkError: true,
+          );
         }
         if (res.statusCode >= 300) return false;
         final data = jsonDecode(res.body) as Map<String, dynamic>;
-        await setToken(data['accessToken'] as String, refreshToken: data['refreshToken'] as String?);
+        await setToken(
+          data['accessToken'] as String,
+          refreshToken: data['refreshToken'] as String?,
+        );
         return true;
       } finally {
         _refreshing = null;
@@ -267,7 +290,8 @@ class VidhiApiClient {
     }
 
     unawaited(transfer.whenCancelled.then((_) => end(const VidhiCancelled())));
-    Timer waitForProgress() => Timer(_timeout, () => end(TimeoutException('No progress', _timeout)));
+    Timer waitForProgress() =>
+        Timer(_timeout, () => end(TimeoutException('No progress', _timeout)));
     var stalled = waitForProgress();
     transfer.progress.value = 0;
     final request = VidhiTransferRequest(
@@ -312,15 +336,27 @@ class VidhiApiClient {
       switch (method) {
         case _ when transfer != null:
           if (transfer.cancelled) throw const VidhiCancelled();
-          res = await _sendTracked(method, uri, headers, encoded ?? '', transfer);
+          res = await _sendTracked(
+            method,
+            uri,
+            headers,
+            encoded ?? '',
+            transfer,
+          );
         case 'GET':
           res = await _client.get(uri, headers: headers).timeout(_timeout);
         case 'POST':
-          res = await _client.post(uri, headers: headers, body: encoded).timeout(_timeout);
+          res = await _client
+              .post(uri, headers: headers, body: encoded)
+              .timeout(_timeout);
         case 'PATCH':
-          res = await _client.patch(uri, headers: headers, body: encoded).timeout(_timeout);
+          res = await _client
+              .patch(uri, headers: headers, body: encoded)
+              .timeout(_timeout);
         case 'PUT':
-          res = await _client.put(uri, headers: headers, body: encoded).timeout(_timeout);
+          res = await _client
+              .put(uri, headers: headers, body: encoded)
+              .timeout(_timeout);
         case 'DELETE':
           res = await _client.delete(uri, headers: headers).timeout(_timeout);
         default:
@@ -337,7 +373,13 @@ class VidhiApiClient {
           token != null &&
           !path.startsWith('/auth/otp') &&
           await _refreshSession()) {
-        return _request(method, path, body: body, transfer: transfer, allowRefresh: false);
+        return await _request(
+          method,
+          path,
+          body: body,
+          transfer: transfer,
+          allowRefresh: false,
+        );
       }
 
       String msg = tr('Request failed ({0})', [res.statusCode]);

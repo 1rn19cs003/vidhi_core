@@ -1,3 +1,10 @@
+## 1.3.0
+
+* **Requirements**: Needs Flutter 3.44 and Dart 3.12 or newer.
+* **Dependencies**: Moved to `flutter_secure_storage` 11 and `geolocator` 14. An app that uses `geolocator` itself needs version 14 too. On Android, a sign-in saved by an older version may no longer be readable; the user then signs in once more.
+* **Sign-in**: If the phone cannot read its saved sign-in, the user is asked to sign in again instead of seeing an error.
+* **Code quality**: Fixed the analysis warning in `VidhiApiClient` and formatted all files with `dart format`.
+
 ## 1.2.0
 
 * **Tests**: Added `package:vidhi_core/testing.dart` with `missingVidhiTexts()`, so each app can check that all its texts have a Hindi and a Kannada version.
