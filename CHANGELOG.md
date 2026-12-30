@@ -1,3 +1,8 @@
+## 1.6.0
+
+* **Texts**: `trServer` puts server messages written for developers or staff in plain words, in English, Hindi and Kannada (`serverWording`).
+* **Texts**: Hindi and Kannada for the time left to pay, a payment that came too late, and why a booking was cancelled.
+
 ## 1.5.1
 
 * **Texts**: Hindi and Kannada for asking a customer's name and photo after the first sign-in.
