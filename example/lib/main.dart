@@ -32,7 +32,10 @@ class _VidhiCoreExampleAppState extends State<VidhiCoreExampleApp> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Language Selector', style: TextStyle(fontWeight: FontWeight.w700)),
+                  const Text(
+                    'Language Selector',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
                   const SizedBox(height: 8),
                   VidhiDropdown<String>(
                     value: _lang,
