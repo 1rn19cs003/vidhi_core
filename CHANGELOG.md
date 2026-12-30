@@ -1,3 +1,7 @@
+## 1.5.1
+
+* **Texts**: Hindi and Kannada for asking a customer's name and photo after the first sign-in.
+
 ## 1.5.0
 
 * **Texts**: Hindi and Kannada for adding, changing and removing a customer's photo, and for photos the server cannot read.
