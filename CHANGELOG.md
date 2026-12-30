@@ -1,3 +1,8 @@
+## 1.4.0
+
+* **Photos**: `VidhiAvatarButton` and the profile sheet show the person's photo when `api` and `photoUrl` are given, and the initials otherwise. Added `VidhiPhotoCircle` for a round photo anywhere else.
+* **Verified**: Added `VidhiVerifiedTick`, a small green tick, `VidhiVerifiedName`, a name with the tick after it, `verified` on `VidhiPanditAvatar` and `VidhiAvatarButton`, and `isVerified` on `AvailablePanditModel`.
+
 ## 1.3.0
 
 * **Requirements**: Needs Flutter 3.44 and Dart 3.12 or newer.

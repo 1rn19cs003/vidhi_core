@@ -116,6 +116,9 @@ class AvailablePanditModel {
   final double avgRating;
   final int ratingCount;
   final String? photoUrl;
+
+  /// Live, with photo, ID and references checked.
+  final bool isVerified;
   final double estimatedDistanceKm;
   final int estimatedTravelMinutes;
   final double travelFeeInr;
@@ -128,6 +131,7 @@ class AvailablePanditModel {
     required this.avgRating,
     this.ratingCount = 0,
     this.photoUrl,
+    this.isVerified = false,
     required this.estimatedDistanceKm,
     required this.estimatedTravelMinutes,
     required this.travelFeeInr,
@@ -144,6 +148,7 @@ class AvailablePanditModel {
       avgRating: (json['avgRating'] as num?)?.toDouble() ?? 0,
       ratingCount: (json['ratingCount'] as num?)?.toInt() ?? 0,
       photoUrl: json['photoUrl'] as String?,
+      isVerified: json['isVerified'] == true,
       estimatedDistanceKm:
           (json['estimatedDistanceKm'] as num?)?.toDouble() ?? 0,
       estimatedTravelMinutes:

@@ -18,7 +18,7 @@ Maintained by **Abhishek Jaiswal** ([@1rn19cs003](https://github.com/1rn19cs003)
 
 ```yaml
 dependencies:
-  vidhi_core: ^1.3.0
+  vidhi_core: ^1.4.0
 ```
 
 ## Example
@@ -56,6 +56,6 @@ New texts go in `lib/src/i18n/` with a Hindi and a Kannada version. A test fails
 Raise the version in `pubspec.yaml`, add it to `CHANGELOG.md` and push to `main`. Then push a tag with the same number, and GitHub Actions tests and publishes it:
 
 ```
-git tag v1.3.1
-git push origin v1.3.1
+git tag v1.4.1
+git push origin v1.4.1
 ```
