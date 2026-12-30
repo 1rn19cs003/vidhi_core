@@ -1,3 +1,7 @@
+## 1.5.0
+
+* **Texts**: Hindi and Kannada for adding, changing and removing a customer's photo, and for photos the server cannot read.
+
 ## 1.4.0
 
 * **Photos**: `VidhiAvatarButton` and the profile sheet show the person's photo when `api` and `photoUrl` are given, and the initials otherwise. Added `VidhiPhotoCircle` for a round photo anywhere else.
