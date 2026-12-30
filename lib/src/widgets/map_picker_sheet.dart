@@ -126,11 +126,36 @@ class VidhiMapPickerSheet extends StatefulWidget {
 
 class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
   static const _defaultQuickAreas = [
-    VidhiQuickArea(name: 'Indiranagar', latitude: 12.9784, longitude: 77.6408, postalCode: '560038'),
-    VidhiQuickArea(name: 'Koramangala', latitude: 12.9352, longitude: 77.6245, postalCode: '560034'),
-    VidhiQuickArea(name: 'Jayanagar', latitude: 12.9308, longitude: 77.5838, postalCode: '560041'),
-    VidhiQuickArea(name: 'Whitefield', latitude: 12.9698, longitude: 77.7500, postalCode: '560066'),
-    VidhiQuickArea(name: 'Malleshwaram', latitude: 13.0031, longitude: 77.5643, postalCode: '560003'),
+    VidhiQuickArea(
+      name: 'Indiranagar',
+      latitude: 12.9784,
+      longitude: 77.6408,
+      postalCode: '560038',
+    ),
+    VidhiQuickArea(
+      name: 'Koramangala',
+      latitude: 12.9352,
+      longitude: 77.6245,
+      postalCode: '560034',
+    ),
+    VidhiQuickArea(
+      name: 'Jayanagar',
+      latitude: 12.9308,
+      longitude: 77.5838,
+      postalCode: '560041',
+    ),
+    VidhiQuickArea(
+      name: 'Whitefield',
+      latitude: 12.9698,
+      longitude: 77.7500,
+      postalCode: '560066',
+    ),
+    VidhiQuickArea(
+      name: 'Malleshwaram',
+      latitude: 13.0031,
+      longitude: 77.5643,
+      postalCode: '560003',
+    ),
   ];
 
   final _mapCtrl = MapController();
@@ -183,7 +208,10 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
       });
     }
     try {
-      final marks = await _geocoder.placemarkFromCoordinates(pos.latitude, pos.longitude);
+      final marks = await _geocoder.placemarkFromCoordinates(
+        pos.latitude,
+        pos.longitude,
+      );
       if (seq != _geoSeq || !mounted) return;
       if (marks.isNotEmpty) {
         final p = marks.first;
@@ -236,7 +264,8 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
       if (perm == LocationPermission.denied) {
         perm = await Geolocator.requestPermission();
       }
-      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
+      if (perm == LocationPermission.denied ||
+          perm == LocationPermission.deniedForever) {
         if (mounted) {
           _say(tr('Location permission denied.'));
         }
@@ -263,7 +292,11 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
       }
     } catch (_) {
       if (mounted) {
-        _say(tr('Could not get current location. Try searching or dragging the map.'));
+        _say(
+          tr(
+            'Could not get current location. Try searching or dragging the map.',
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _locating = false);
@@ -320,7 +353,10 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                     Expanded(
                       child: Text(
                         tr(widget.title),
-                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
                     IconButton(
@@ -329,7 +365,8 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                     ),
                   ],
                 ),
-                if (_notice != null) VidhiNotice(kind: VidhiNoticeKind.error, text: _notice!),
+                if (_notice != null)
+                  VidhiNotice(kind: VidhiNoticeKind.error, text: _notice!),
                 if (widget.enableSearch)
                   TextField(
                     controller: _searchCtrl,
@@ -344,11 +381,16 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                               child: SizedBox(
                                 width: 18,
                                 height: 18,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               ),
                             )
                           : IconButton(
-                              icon: const Icon(Icons.arrow_forward_rounded, color: VidhiColors.primary),
+                              icon: const Icon(
+                                Icons.arrow_forward_rounded,
+                                color: VidhiColors.primary,
+                              ),
                               onPressed: _searchPlace,
                             ),
                     ),
@@ -366,7 +408,10 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                         return ActionChip(
                           label: Text(
                             tr(area.name),
-                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                           onPressed: () => _jumpToQuickArea(area),
                         );
@@ -390,9 +435,12 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                       if (hasGesture) {
                         _center = pos.center;
                         _debounce?.cancel();
-                        _debounce = Timer(const Duration(milliseconds: 250), () {
-                          _reverseGeocode(_center);
-                        });
+                        _debounce = Timer(
+                          const Duration(milliseconds: 250),
+                          () {
+                            _reverseGeocode(_center);
+                          },
+                        );
                       }
                     },
                   ),
@@ -428,7 +476,10 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                               height: 18,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Icon(Icons.my_location_rounded, color: VidhiColors.primary),
+                          : const Icon(
+                              Icons.my_location_rounded,
+                              color: VidhiColors.primary,
+                            ),
                     ),
                   ),
               ],
@@ -445,7 +496,11 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.place_outlined, size: 18, color: VidhiColors.primary),
+                    const Icon(
+                      Icons.place_outlined,
+                      size: 18,
+                      color: VidhiColors.primary,
+                    ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -459,7 +514,10 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                               ]),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],
@@ -468,7 +526,10 @@ class _VidhiMapPickerSheetState extends State<VidhiMapPickerSheet> {
                   const SizedBox(height: 4),
                   Text(
                     tr('PIN: {0}', [_postalCode]),
-                    style: const TextStyle(fontSize: 12, color: VidhiColors.textSecondary),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: VidhiColors.textSecondary,
+                    ),
                   ),
                 ],
                 const SizedBox(height: 12),

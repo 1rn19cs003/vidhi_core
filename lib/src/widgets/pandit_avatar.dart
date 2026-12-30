@@ -78,8 +78,12 @@ class _VidhiPanditAvatarState extends State<VidhiPanditAvatar> {
 
   @override
   Widget build(BuildContext context) {
-    final initial = widget.name.trim().isEmpty ? '?' : widget.name.trim()[0].toUpperCase();
-    final label = widget.ratingCount > 0 ? widget.rating.toStringAsFixed(1) : tr('New');
+    final initial = widget.name.trim().isEmpty
+        ? '?'
+        : widget.name.trim()[0].toUpperCase();
+    final label = widget.ratingCount > 0
+        ? widget.rating.toStringAsFixed(1)
+        : tr('New');
     return Semantics(
       label: widget.ratingCount > 0
           ? tr('{0}, rated {1} out of 5', [widget.name, label])
@@ -95,7 +99,13 @@ class _VidhiPanditAvatarState extends State<VidhiPanditAvatar> {
               backgroundColor: VidhiColors.warningBg,
               backgroundImage: _photo == null ? null : MemoryImage(_photo!),
               child: _photo == null
-                  ? Text(initial, style: TextStyle(fontSize: widget.size * 0.4, color: VidhiColors.warningText))
+                  ? Text(
+                      initial,
+                      style: TextStyle(
+                        fontSize: widget.size * 0.4,
+                        color: VidhiColors.warningText,
+                      ),
+                    )
                   : null,
             ),
             Positioned(
@@ -110,8 +120,19 @@ class _VidhiPanditAvatarState extends State<VidhiPanditAvatar> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.star_rounded, size: 11, color: Color(0xFFF59E0B)),
-                    Text(label, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
+                    const Icon(
+                      Icons.star_rounded,
+                      size: 11,
+                      color: Color(0xFFF59E0B),
+                    ),
+                    Text(
+                      label,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF111827),
+                      ),
+                    ),
                   ],
                 ),
               ),

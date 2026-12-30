@@ -75,9 +75,7 @@ class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
     }
     setState(() => _saving = true);
     try {
-      await widget.api.patch('/auth/me', {
-        'name': trimmed,
-      });
+      await widget.api.patch('/auth/me', {'name': trimmed});
       widget.onUpdated();
       if (mounted) Navigator.pop(context, trimmed);
     } catch (e) {
@@ -125,12 +123,20 @@ class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    widget.currentName.isEmpty ? tr('My Profile') : widget.currentName,
-                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                    widget.currentName.isEmpty
+                        ? tr('My Profile')
+                        : widget.currentName,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                   Text(
                     widget.currentPhone,
-                    style: const TextStyle(fontSize: 13, color: VidhiColors.textSecondary),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: VidhiColors.textSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -140,10 +146,17 @@ class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
           TextField(
             controller: _nameCtrl,
             textCapitalization: TextCapitalization.words,
-            decoration: InputDecoration(labelText: tr('Full Name'), errorText: _nameError),
+            decoration: InputDecoration(
+              labelText: tr('Full Name'),
+              errorText: _nameError,
+            ),
           ),
           const SizedBox(height: 20),
-          VidhiButton(label: tr('Save Profile'), loading: _saving, onPressed: _save),
+          VidhiButton(
+            label: tr('Save Profile'),
+            loading: _saving,
+            onPressed: _save,
+          ),
           const SizedBox(height: 10),
           TextButton.icon(
             onPressed: () {
@@ -151,7 +164,13 @@ class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
               widget.onLogout();
             },
             icon: const Icon(Icons.logout, color: VidhiColors.error),
-            label: Text(tr('Sign Out'), style: TextStyle(color: VidhiColors.error, fontWeight: FontWeight.w600)),
+            label: Text(
+              tr('Sign Out'),
+              style: TextStyle(
+                color: VidhiColors.error,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
         ],
       ),

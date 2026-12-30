@@ -4,7 +4,11 @@ import '../theme/vidhi_theme.dart';
 
 /// What a message is about; each kind has its own light colour and icon.
 enum VidhiNoticeKind {
-  success(VidhiColors.successBg, VidhiColors.successDark, Icons.check_circle_outline),
+  success(
+    VidhiColors.successBg,
+    VidhiColors.successDark,
+    Icons.check_circle_outline,
+  ),
   pending(VidhiColors.warningBg, VidhiColors.warningDark, Icons.schedule),
   error(VidhiColors.errorBg, VidhiColors.errorDark, Icons.error_outline),
   info(VidhiColors.infoBg, VidhiColors.infoDark, Icons.info_outline);
@@ -61,16 +65,28 @@ class VidhiNotice extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(text, style: TextStyle(color: color, fontWeight: FontWeight.w600)),
+                  Text(
+                    text,
+                    style: TextStyle(color: color, fontWeight: FontWeight.w600),
+                  ),
                   if (detail != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
-                      child: Text(detail!, style: TextStyle(color: color, fontSize: 13)),
+                      child: Text(
+                        detail!,
+                        style: TextStyle(color: color, fontSize: 13),
+                      ),
                     ),
-                  if (child != null) Padding(padding: const EdgeInsets.only(top: 8), child: child),
+                  if (child != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: child,
+                    ),
                   if (actions.isNotEmpty)
                     TextButtonTheme(
-                      data: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: color)),
+                      data: TextButtonThemeData(
+                        style: TextButton.styleFrom(foregroundColor: color),
+                      ),
                       child: Wrap(spacing: 8, children: actions),
                     ),
                 ],
@@ -94,7 +110,10 @@ class VidhiStatusChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(color: kind.background, borderRadius: BorderRadius.circular(999)),
+      decoration: BoxDecoration(
+        color: kind.background,
+        borderRadius: BorderRadius.circular(999),
+      ),
       child: Text.rich(
         TextSpan(
           children: [
@@ -108,7 +127,11 @@ class VidhiStatusChip extends StatelessWidget {
             TextSpan(text: label),
           ],
         ),
-        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: kind.foreground),
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: kind.foreground,
+        ),
       ),
     );
   }
@@ -116,10 +139,16 @@ class VidhiStatusChip extends StatelessWidget {
 
 /// A short message at the bottom of the screen. Errors are red, anything else is
 /// green unless [kind] says otherwise.
-void showVidhiMessage(BuildContext context, Object message, {VidhiNoticeKind? kind}) {
+void showVidhiMessage(
+  BuildContext context,
+  Object message, {
+  VidhiNoticeKind? kind,
+}) {
   final look =
       kind ??
-      (message is Exception || message is Error ? VidhiNoticeKind.error : VidhiNoticeKind.success);
+      (message is Exception || message is Error
+          ? VidhiNoticeKind.error
+          : VidhiNoticeKind.success);
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
@@ -137,7 +166,10 @@ void showVidhiMessage(BuildContext context, Object message, {VidhiNoticeKind? ki
             Expanded(
               child: Text(
                 '$message',
-                style: TextStyle(color: look.foreground, fontWeight: FontWeight.w600),
+                style: TextStyle(
+                  color: look.foreground,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],

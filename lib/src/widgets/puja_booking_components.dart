@@ -40,7 +40,10 @@ class VidhiPujaHeroHeader extends StatelessWidget {
                   right: 12,
                   bottom: 12,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: VidhiColors.primary,
                       borderRadius: BorderRadius.circular(20),
@@ -65,7 +68,10 @@ class VidhiPujaHeroHeader extends StatelessWidget {
               children: [
                 Text(
                   puja.name,
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -81,7 +87,9 @@ class VidhiPujaHeroHeader extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 6,
                   children: [
-                    VidhiBadge(label: tr('{0} mins', [puja.defaultDurationMinutes])),
+                    VidhiBadge(
+                      label: tr('{0} mins', [puja.defaultDurationMinutes]),
+                    ),
                     VidhiBadge(label: tr('ID-checked Panditji')),
                     VidhiBadge(
                       label: puja.samagriMode == 'PANDIT_BRINGS'
@@ -143,21 +151,40 @@ class VidhiMuhuratSlotSelector extends StatelessWidget {
               separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (_, i) {
                 final d = days[i];
-                final isSelected = d.year == selectedDateTime.year &&
+                final isSelected =
+                    d.year == selectedDateTime.year &&
                     d.month == selectedDateTime.month &&
                     d.day == selectedDateTime.day;
-                final weekdays = [tr('Mon'), tr('Tue'), tr('Wed'), tr('Thu'), tr('Fri'), tr('Sat'), tr('Sun')];
+                final weekdays = [
+                  tr('Mon'),
+                  tr('Tue'),
+                  tr('Wed'),
+                  tr('Thu'),
+                  tr('Fri'),
+                  tr('Sat'),
+                  tr('Sun'),
+                ];
                 return GestureDetector(
                   onTap: () => onChanged(
-                    DateTime(d.year, d.month, d.day, selectedDateTime.hour, selectedDateTime.minute),
+                    DateTime(
+                      d.year,
+                      d.month,
+                      d.day,
+                      selectedDateTime.hour,
+                      selectedDateTime.minute,
+                    ),
                   ),
                   child: Container(
                     width: 58,
                     decoration: BoxDecoration(
-                      color: isSelected ? VidhiColors.primary : VidhiColors.whiteOff,
+                      color: isSelected
+                          ? VidhiColors.primary
+                          : VidhiColors.whiteOff,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
-                        color: isSelected ? VidhiColors.primary : VidhiColors.border,
+                        color: isSelected
+                            ? VidhiColors.primary
+                            : VidhiColors.border,
                       ),
                     ),
                     child: Column(
@@ -168,7 +195,9 @@ class VidhiMuhuratSlotSelector extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
-                            color: isSelected ? Colors.white : VidhiColors.textSecondary,
+                            color: isSelected
+                                ? Colors.white
+                                : VidhiColors.textSecondary,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -177,7 +206,9 @@ class VidhiMuhuratSlotSelector extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
-                            color: isSelected ? Colors.white : VidhiColors.textPrimary,
+                            color: isSelected
+                                ? Colors.white
+                                : VidhiColors.textPrimary,
                           ),
                         ),
                       ],
@@ -243,7 +274,8 @@ class VidhiSamagriChecklistCard extends StatefulWidget {
   });
 
   @override
-  State<VidhiSamagriChecklistCard> createState() => _VidhiSamagriChecklistCardState();
+  State<VidhiSamagriChecklistCard> createState() =>
+      _VidhiSamagriChecklistCardState();
 }
 
 class _VidhiSamagriChecklistCardState extends State<VidhiSamagriChecklistCard> {
@@ -261,7 +293,8 @@ class _VidhiSamagriChecklistCardState extends State<VidhiSamagriChecklistCard> {
         tr('Suji Halwa / Sheera Prasad'),
       ];
     }
-    if (widget.pujaSlug.contains('hawan') || widget.pujaSlug.contains('havan')) {
+    if (widget.pujaSlug.contains('hawan') ||
+        widget.pujaSlug.contains('havan')) {
       return [
         tr('Hawan Kund & Mango Wood Samidha'),
         tr('Pure Cow Ghee & Hawan Samagri Mix'),
@@ -286,7 +319,11 @@ class _VidhiSamagriChecklistCardState extends State<VidhiSamagriChecklistCard> {
         children: [
           Row(
             children: [
-              const Icon(Icons.inventory_2_outlined, size: 18, color: VidhiColors.primary),
+              const Icon(
+                Icons.inventory_2_outlined,
+                size: 18,
+                color: VidhiColors.primary,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -296,15 +333,22 @@ class _VidhiSamagriChecklistCardState extends State<VidhiSamagriChecklistCard> {
               ),
               TextButton(
                 onPressed: () => setState(() => _expanded = !_expanded),
-                child: Text(_expanded ? tr('Hide') : tr('View ({0})', [items.length])),
+                child: Text(
+                  _expanded ? tr('Hide') : tr('View ({0})', [items.length]),
+                ),
               ),
             ],
           ),
           Text(
             widget.defaultMode == 'PANDIT_BRINGS'
-                ? tr('Panditji brings core puja samagri; keep fruits & prasad ready.')
+                ? tr(
+                    'Panditji brings core puja samagri; keep fruits & prasad ready.',
+                  )
                 : tr('Please arrange these items before Panditji arrives.'),
-            style: const TextStyle(fontSize: 12, color: VidhiColors.textSecondary),
+            style: const TextStyle(
+              fontSize: 12,
+              color: VidhiColors.textSecondary,
+            ),
           ),
           if (_expanded) ...[
             const SizedBox(height: 10),
@@ -313,9 +357,18 @@ class _VidhiSamagriChecklistCardState extends State<VidhiSamagriChecklistCard> {
                 padding: const EdgeInsets.only(bottom: 6),
                 child: Row(
                   children: [
-                    const Icon(Icons.check_circle_outline_rounded, size: 16, color: VidhiColors.primary),
+                    const Icon(
+                      Icons.check_circle_outline_rounded,
+                      size: 16,
+                      color: VidhiColors.primary,
+                    ),
                     const SizedBox(width: 8),
-                    Expanded(child: Text(tr(item), style: const TextStyle(fontSize: 13))),
+                    Expanded(
+                      child: Text(
+                        tr(item),
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -377,21 +430,27 @@ class VidhiSankalpCard extends StatelessWidget {
           if (showGotra) ...[
             TextField(
               controller: gotraCtrl,
-              decoration: InputDecoration(labelText: tr('Gotra (e.g. Kashyap, Bharadwaj)')),
+              decoration: InputDecoration(
+                labelText: tr('Gotra (e.g. Kashyap, Bharadwaj)'),
+              ),
             ),
             const SizedBox(height: 10),
           ],
           if (showFamilyNames) ...[
             TextField(
               controller: familyCtrl,
-              decoration: InputDecoration(labelText: tr('Devotee / Family Names for Sankalp')),
+              decoration: InputDecoration(
+                labelText: tr('Devotee / Family Names for Sankalp'),
+              ),
             ),
             const SizedBox(height: 10),
           ],
           if (showNotes)
             TextField(
               controller: noteCtrl,
-              decoration: InputDecoration(labelText: tr('Special Request or Landmark Note')),
+              decoration: InputDecoration(
+                labelText: tr('Special Request or Landmark Note'),
+              ),
             ),
         ],
       ),
