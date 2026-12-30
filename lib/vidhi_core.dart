@@ -22,3 +22,4 @@ export 'src/widgets/notice.dart';
 export 'src/widgets/pandit_avatar.dart';
 export 'src/widgets/profile_sheet.dart';
 export 'src/widgets/puja_booking_components.dart';
+export 'src/widgets/verified_tick.dart';

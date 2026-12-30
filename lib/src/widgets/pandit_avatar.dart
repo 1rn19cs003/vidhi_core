@@ -5,9 +5,10 @@ import '../i18n/vidhi_text.dart';
 
 import '../api/vidhi_api_client.dart';
 import '../theme/vidhi_theme.dart';
+import 'verified_tick.dart';
 
 /// A Pandit's approved selfie in a circle, with the star rating on its lower edge.
-class VidhiPanditAvatar extends StatefulWidget {
+class VidhiPanditAvatar extends StatelessWidget {
   /// API client used to fetch the photo.
   final VidhiApiClient api;
 
@@ -23,6 +24,9 @@ class VidhiPanditAvatar extends StatefulWidget {
   /// Number of approved reviews; zero shows "New" instead of a score.
   final int ratingCount;
 
+  /// Shows the green tick: live, with photo, ID and references checked.
+  final bool verified;
+
   /// Diameter of the circle.
   final double size;
 
@@ -34,80 +38,42 @@ class VidhiPanditAvatar extends StatefulWidget {
     this.photoUrl,
     this.rating = 0,
     this.ratingCount = 0,
+    this.verified = false,
     this.size = 56,
   });
 
   @override
-  State<VidhiPanditAvatar> createState() => _VidhiPanditAvatarState();
-}
-
-class _VidhiPanditAvatarState extends State<VidhiPanditAvatar> {
-  static final Map<String, Uint8List> _cache = {};
-  Uint8List? _photo;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  @override
-  void didUpdateWidget(VidhiPanditAvatar old) {
-    super.didUpdateWidget(old);
-    if (old.photoUrl != widget.photoUrl) _load();
-  }
-
-  Future<void> _load() async {
-    final url = widget.photoUrl;
-    if (url == null || !url.startsWith('/')) {
-      setState(() => _photo = null);
-      return;
-    }
-    var bytes = _cache[url];
-    if (bytes == null) {
-      try {
-        bytes = await widget.api.getBytes(url);
-        if (_cache.length > 50) _cache.clear();
-        _cache[url] = bytes;
-      } catch (_) {
-        return; // the initial stays visible
-      }
-    }
-    if (mounted && widget.photoUrl == url) setState(() => _photo = bytes);
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final initial = widget.name.trim().isEmpty
-        ? '?'
-        : widget.name.trim()[0].toUpperCase();
-    final label = widget.ratingCount > 0
-        ? widget.rating.toStringAsFixed(1)
-        : tr('New');
+    final label = ratingCount > 0 ? rating.toStringAsFixed(1) : tr('New');
     return Semantics(
-      label: widget.ratingCount > 0
-          ? tr('{0}, rated {1} out of 5', [widget.name, label])
-          : tr('{0}, no ratings yet', [widget.name]),
+      label: ratingCount > 0
+          ? tr('{0}, rated {1} out of 5', [name, label])
+          : tr('{0}, no ratings yet', [name]),
       child: SizedBox(
-        width: widget.size + 8,
-        height: widget.size + 8,
+        width: size + 8,
+        height: size + 8,
         child: Stack(
           alignment: Alignment.topCenter,
           children: [
-            CircleAvatar(
-              radius: widget.size / 2,
+            VidhiPhotoCircle(
+              api: api,
+              photoUrl: photoUrl,
+              size: size,
               backgroundColor: VidhiColors.warningBg,
-              backgroundImage: _photo == null ? null : MemoryImage(_photo!),
-              child: _photo == null
-                  ? Text(
-                      initial,
-                      style: TextStyle(
-                        fontSize: widget.size * 0.4,
-                        color: VidhiColors.warningText,
-                      ),
-                    )
-                  : null,
+              child: Text(
+                name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase(),
+                style: TextStyle(
+                  fontSize: size * 0.4,
+                  color: VidhiColors.warningText,
+                ),
+              ),
             ),
+            if (verified)
+              Positioned(
+                top: 0,
+                right: 0,
+                child: VidhiVerifiedTick(size: size * 0.32),
+              ),
             Positioned(
               bottom: 0,
               child: Container(
@@ -142,4 +108,91 @@ class _VidhiPanditAvatarState extends State<VidhiPanditAvatar> {
       ),
     );
   }
+}
+
+/// A photo from the server in a circle. [child] stays visible until it has loaded,
+/// and when there is none.
+class VidhiPhotoCircle extends StatefulWidget {
+  /// API client used to fetch the photo.
+  final VidhiApiClient? api;
+
+  /// Path returned by the server, or null when there is no photo.
+  final String? photoUrl;
+
+  /// Shown instead of the photo, usually the first letter of the name.
+  final Widget child;
+
+  /// Diameter of the circle.
+  final double size;
+
+  /// Colour behind [child].
+  final Color backgroundColor;
+
+  /// Creates the circle.
+  const VidhiPhotoCircle({
+    super.key,
+    required this.child,
+    this.api,
+    this.photoUrl,
+    this.size = 38,
+    this.backgroundColor = VidhiColors.primary,
+  });
+
+  @override
+  State<VidhiPhotoCircle> createState() => _VidhiPhotoCircleState();
+}
+
+class _VidhiPhotoCircleState extends State<VidhiPhotoCircle> {
+  static final Map<String, Uint8List> _cache = {};
+  static final Map<String, Future<Uint8List>> _loading = {};
+  Uint8List? _photo;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(VidhiPhotoCircle old) {
+    super.didUpdateWidget(old);
+    if (old.photoUrl != widget.photoUrl) _load();
+  }
+
+  Future<void> _load() async {
+    final url = widget.photoUrl;
+    final api = widget.api;
+    if (api == null || url == null || !url.startsWith('/')) {
+      setState(() => _photo = null);
+      return;
+    }
+    var bytes = _cache[url];
+    if (bytes == null) {
+      try {
+        // Several circles with the same photo share one request
+        bytes = await (_loading[url] ??= api.getBytes(url).whenComplete(() {
+          // Not an arrow: a returned future would wait for itself
+          _loading.remove(url);
+        }));
+        if (_cache.length > 50) _cache.clear();
+        _cache[url] = bytes;
+      } catch (_) {
+        bytes = null; // [child] is shown instead
+      }
+    }
+    if (mounted && widget.photoUrl == url) setState(() => _photo = bytes);
+  }
+
+  @override
+  Widget build(BuildContext context) => CircleAvatar(
+    radius: widget.size / 2,
+    backgroundColor: widget.backgroundColor,
+    backgroundImage: _photo == null ? null : MemoryImage(_photo!),
+    onBackgroundImageError: _photo == null
+        ? null
+        : (_, _) {
+            if (mounted) setState(() => _photo = null);
+          },
+    child: _photo == null ? widget.child : null,
+  );
 }

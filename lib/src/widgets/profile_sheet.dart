@@ -13,6 +13,8 @@ Future<String?> showVidhiProfileSheet({
   required String currentLang,
   required VoidCallback onUpdated,
   required VoidCallback onLogout,
+  String? photoUrl,
+  bool verified = false,
 }) {
   return showModalBottomSheet<String>(
     context: context,
@@ -25,6 +27,8 @@ Future<String?> showVidhiProfileSheet({
       currentLang: currentLang,
       onUpdated: onUpdated,
       onLogout: onLogout,
+      photoUrl: photoUrl,
+      verified: verified,
     ),
   );
 }
@@ -36,6 +40,8 @@ class _VidhiProfileSheet extends StatefulWidget {
   final String currentLang;
   final VoidCallback onUpdated;
   final VoidCallback onLogout;
+  final String? photoUrl;
+  final bool verified;
 
   const _VidhiProfileSheet({
     required this.api,
@@ -44,6 +50,8 @@ class _VidhiProfileSheet extends StatefulWidget {
     required this.currentLang,
     required this.onUpdated,
     required this.onLogout,
+    this.photoUrl,
+    required this.verified,
   });
 
   @override
@@ -117,7 +125,13 @@ class _VidhiProfileSheetState extends State<_VidhiProfileSheet> {
           const SizedBox(height: 16),
           Row(
             children: [
-              VidhiAvatarButton(name: widget.currentName, onTap: () {}),
+              VidhiAvatarButton(
+                name: widget.currentName,
+                onTap: () {},
+                api: widget.api,
+                photoUrl: widget.photoUrl,
+                verified: widget.verified,
+              ),
               const SizedBox(width: 12),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

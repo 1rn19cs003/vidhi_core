@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+
+import '../api/vidhi_api_client.dart';
 import '../theme/vidhi_theme.dart';
+import 'pandit_avatar.dart';
+import 'verified_tick.dart';
 
 class VidhiButton extends StatelessWidget {
   final String label;
@@ -147,7 +151,23 @@ class VidhiAvatarButton extends StatelessWidget {
   final String name;
   final VoidCallback onTap;
 
-  const VidhiAvatarButton({super.key, required this.name, required this.onTap});
+  /// Fetches the photo; without it the initials are shown.
+  final VidhiApiClient? api;
+
+  /// Path of the person's photo, or null when there is none.
+  final String? photoUrl;
+
+  /// Shows the green tick on the edge of the circle.
+  final bool verified;
+
+  const VidhiAvatarButton({
+    super.key,
+    required this.name,
+    required this.onTap,
+    this.api,
+    this.photoUrl,
+    this.verified = false,
+  });
 
   String? _initials() {
     final trimmed = name.trim();
@@ -168,39 +188,52 @@ class VidhiAvatarButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final initials = _initials();
+    final circle = Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: VidhiColors.primary, width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: VidhiPhotoCircle(
+        api: api,
+        photoUrl: photoUrl,
+        child: initials == null
+            ? const Icon(
+                Icons.person_rounded,
+                size: 20,
+                color: VidhiColors.white,
+              )
+            : Text(
+                initials,
+                style: const TextStyle(
+                  color: VidhiColors.white,
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+      ),
+    );
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: VidhiColors.primary, width: 1.5),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 6,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: CircleAvatar(
-          radius: 19,
-          backgroundColor: VidhiColors.primary,
-          child: initials == null
-              ? const Icon(
-                  Icons.person_rounded,
-                  size: 20,
-                  color: VidhiColors.white,
-                )
-              : Text(
-                  initials,
-                  style: const TextStyle(
-                    color: VidhiColors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                  ),
+      child: verified
+          ? Stack(
+              clipBehavior: Clip.none,
+              children: [
+                circle,
+                const Positioned(
+                  right: -3,
+                  bottom: -3,
+                  child: VidhiVerifiedTick(),
                 ),
-        ),
-      ),
+              ],
+            )
+          : circle,
     );
   }
 }
