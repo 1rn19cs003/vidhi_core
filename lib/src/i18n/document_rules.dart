@@ -16,10 +16,12 @@ class VidhiCapitals extends TextInputFormatter {
 /// The last 10 digits of an Indian mobile number, or null when it is not one.
 String? vidhiMobile(String text) {
   var digits = text.replaceAll(RegExp(r'\D'), '');
-  if (digits.length == 12 && digits.startsWith('91'))
+  if (digits.length == 12 && digits.startsWith('91')) {
     digits = digits.substring(2);
-  if (digits.length == 11 && digits.startsWith('0'))
+  }
+  if (digits.length == 11 && digits.startsWith('0')) {
     digits = digits.substring(1);
+  }
   return RegExp(r'^[6-9]\d{9}$').hasMatch(digits) ? digits : null;
 }
 
@@ -46,18 +48,20 @@ String vidhiReviewNote(String note) {
 String? vidhiDocumentError(String docType, String value) {
   switch (docType) {
     case 'PAN':
-      if (value.length != 10)
+      if (value.length != 10) {
         return tr('A PAN has 10 letters and numbers. You entered {0}.', [
           value.length,
         ]);
+      }
       if (!RegExp(r'^[A-Z]{5}\d{4}[A-Z]$').hasMatch(value)) {
         return tr(
           'A PAN has 5 letters, then 4 numbers, then 1 letter, like ABCPE1234F',
         );
       }
       // The fourth letter says who holds the card; P is a person, C a company and so on.
-      if (value[3] != 'P')
+      if (value[3] != 'P') {
         return tr('Use your own PAN. Its fourth letter is P.');
+      }
       return null;
     case 'DRIVING_LICENCE':
       return RegExp(r'^[A-Z]{2}\d{13}$').hasMatch(value)

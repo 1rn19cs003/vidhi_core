@@ -58,11 +58,12 @@ String trServer(String message) {
       '^${RegExp.escape(english).replaceAll(RegExp(r'\\\{\d\\\}'), '(.+)')}\$',
     );
     final match = pattern.firstMatch(message);
-    if (match != null)
+    if (match != null) {
       return tr(
         english,
         match.groups([for (var i = 1; i <= match.groupCount; i++) i]),
       );
+    }
   }
   // Checks written for developers, such as "experienceYears must not be greater than 80"
   if (RegExp(

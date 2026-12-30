@@ -217,8 +217,9 @@ Future<void> reportVidhiProblem(
       'scenario': scenario,
       'description': details.text.trim(),
     });
-    if (context.mounted)
+    if (context.mounted) {
       showVidhiMessage(context, tr('Report sent. Our team will follow up.'));
+    }
   } catch (e) {
     if (context.mounted) showVidhiMessage(context, e);
   }

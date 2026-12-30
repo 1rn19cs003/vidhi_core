@@ -130,8 +130,9 @@ class _TermsSheetState extends State<_TermsSheet> {
   }
 
   void _checkEnd() {
-    if (mounted && _scroll.hasClients && _scroll.position.extentAfter < 24)
+    if (mounted && _scroll.hasClients && _scroll.position.extentAfter < 24) {
       widget.consent.markRead();
+    }
   }
 
   @override
