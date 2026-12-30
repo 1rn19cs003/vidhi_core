@@ -50,3 +50,12 @@ await api.setLanguage('kn'); // en, hi or kn
 ```
 
 New texts go in `lib/src/i18n/` with a Hindi and a Kannada version. A test fails if one is missing.
+
+## Release
+
+Raise the version in `pubspec.yaml`, add it to `CHANGELOG.md` and push to `main`. Then push a tag with the same number, and GitHub Actions tests and publishes it:
+
+```
+git tag v1.3.1
+git push origin v1.3.1
+```
