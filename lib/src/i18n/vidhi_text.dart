@@ -52,12 +52,12 @@ String tr(String english, [List<Object?> args = const []]) {
 
 /// Translates a message sent by the server, also when it contains a number or a code.
 String trServer(String message) {
+  for (final MapEntry(key: written, value: plain) in serverWording.entries) {
+    if (_serverPattern(written).hasMatch(message)) return tr(plain);
+  }
   if (vidhiTexts.containsKey(message)) return tr(message);
   for (final english in serverPatterns) {
-    final pattern = RegExp(
-      '^${RegExp.escape(english).replaceAll(RegExp(r'\\\{\d\\\}'), '(.+)')}\$',
-    );
-    final match = pattern.firstMatch(message);
+    final match = _serverPattern(english).firstMatch(message);
     if (match != null) {
       return tr(
         english,
@@ -73,6 +73,12 @@ String trServer(String message) {
   }
   return message;
 }
+
+/// Matches [english] with anything in place of `{0}`, `{1}` …
+RegExp _serverPattern(String english) => RegExp(
+  '^${RegExp.escape(english).replaceAll(RegExp(r'\\\{\d\\\}'), '(.+)')}\$',
+  dotAll: true,
+);
 
 /// Booking notes with their headings (saved in English) in the chosen language.
 String vidhiNotes(String notes) => notes.replaceAllMapped(

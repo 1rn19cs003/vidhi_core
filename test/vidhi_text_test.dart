@@ -29,6 +29,7 @@ void main() {
       );
     }
     expect(vidhiTexts.keys, containsAll(serverPatterns));
+    expect(vidhiTexts.keys, containsAll(serverWording.values.toSet()));
   });
 
   test('tr fills in values and follows the chosen language', () {
@@ -49,6 +50,33 @@ void main() {
       'पूजा 90 दिन आगे तक की ही बुक हो सकती है',
     );
     expect(trServer('Something new'), 'Something new');
+  });
+
+  test('messages for developers are put in plain words, also in English', () {
+    vidhiLanguage.value = 'en';
+    expect(
+      trServer('Booking must be PANDIT_ACCEPTED to pay advance'),
+      'This booking has changed, so it cannot be paid now. Please check its new status.',
+    );
+    expect(
+      trServer('Razorpay order creation returned 400: {\n"error": "x"\n}'),
+      startsWith('Online payment is not working right now.'),
+    );
+    expect(
+      trServer('Booking in status IN_PROGRESS cannot be cancelled'),
+      'This booking can no longer be cancelled.',
+    );
+    // No status code such as PANDIT_ACCEPTED may reach the screen
+    for (final text in serverWording.values) {
+      expect(RegExp(r'[A-Z]+_[A-Z]+').hasMatch(text), isFalse, reason: text);
+    }
+    vidhiLanguage.value = 'hi';
+    expect(
+      trServer(
+        'Daily pilot booking cap (50) reached for this city. Please choose another day.',
+      ),
+      'आज की सभी बुकिंग भर चुकी हैं। कृपया कल फिर कोशिश करें।',
+    );
   });
 
   test(

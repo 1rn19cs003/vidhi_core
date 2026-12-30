@@ -522,15 +522,15 @@ const commonTexts = <String, (String, String)>{
     'यह बुकिंग अभी आपके पास नहीं है',
     'ಈ ಬುಕಿಂಗ್ ಈಗ ನಿಮಗೆ ನೀಡಿಲ್ಲ',
   ),
-  'Booking must be CONFIRMED to start': (
+  'The puja can start only after the booking is confirmed.': (
     'बुकिंग पक्की होने के बाद ही पूजा शुरू होगी',
     'ಬುಕಿಂಗ್ ಖಚಿತವಾದ ನಂತರವೇ ಪೂಜೆ ಪ್ರಾರಂಭಿಸಬಹುದು',
   ),
-  'Booking must be IN_PROGRESS to complete': (
+  'The puja can be completed only after it has started.': (
     'पूजा शुरू होने के बाद ही पूरी की जा सकती है',
     'ಪೂಜೆ ಪ್ರಾರಂಭವಾದ ನಂತರವೇ ಪೂರ್ಣಗೊಳಿಸಬಹುದು',
   ),
-  'Booking must be IN_PROGRESS or COMPLETED before confirming cash balance': (
+  'Cash can be recorded only after the puja has started.': (
     'नकद दर्ज करने से पहले पूजा शुरू होनी चाहिए',
     'ನಗದು ದಾಖಲಿಸುವ ಮೊದಲು ಪೂಜೆ ಪ್ರಾರಂಭವಾಗಿರಬೇಕು',
   ),
@@ -594,15 +594,15 @@ const commonTexts = <String, (String, String)>{
     'इस बुकिंग में कोई रकम बाकी नहीं है',
     'ಈ ಬುಕಿಂಗ್‌ನಲ್ಲಿ ಬಾಕಿ ಇಲ್ಲ',
   ),
-  'The payment window for this booking has expired': (
-    'इस बुकिंग के भुगतान का समय खत्म हो गया है',
-    'ಈ ಬುಕಿಂಗ್‌ನ ಪಾವತಿ ಸಮಯ ಮುಗಿದಿದೆ',
+  'The time to pay is over. No money was taken. We are asking another Pandit.': (
+    'भुगतान का समय खत्म हो गया। कोई पैसा नहीं कटा। हम दूसरे पंडितजी से पूछ रहे हैं।',
+    'ಪಾವತಿಯ ಸಮಯ ಮುಗಿದಿದೆ. ಹಣ ಕಡಿತವಾಗಿಲ್ಲ. ನಾವು ಬೇರೆ ಪಂಡಿತರನ್ನು ಕೇಳುತ್ತಿದ್ದೇವೆ.',
   ),
-  'Booking must be PANDIT_ACCEPTED to pay advance': (
-    'पंडितजी के स्वीकार करने के बाद ही अग्रिम भुगतान होगा',
-    'ಪಂಡಿತರು ಒಪ್ಪಿದ ನಂತರವೇ ಮುಂಗಡ ಪಾವತಿಸಬಹುದು',
+  'This booking has changed, so it cannot be paid now. Please check its new status.': (
+    'यह बुकिंग बदल गई है, इसलिए अभी भुगतान नहीं हो सकता। कृपया इसकी नई स्थिति देखें।',
+    'ಈ ಬುಕಿಂಗ್ ಬದಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಈಗ ಪಾವತಿಸಲಾಗದು. ದಯವಿಟ್ಟು ಅದರ ಹೊಸ ಸ್ಥಿತಿ ನೋಡಿ.',
   ),
-  'Puja must be IN_PROGRESS or COMPLETED before paying balance': (
+  'You can pay the balance after the puja has started.': (
     'पूजा शुरू होने के बाद ही बाकी रकम दी जा सकती है',
     'ಪೂಜೆ ಪ್ರಾರಂಭವಾದ ನಂತರವೇ ಬಾಕಿ ಪಾವತಿಸಬಹುದು',
   ),
@@ -610,9 +610,9 @@ const commonTexts = <String, (String, String)>{
     'बाकी रकम पहले ही दी जा चुकी है',
     'ಬಾಕಿ ಈಗಾಗಲೇ ಪಾವತಿಯಾಗಿದೆ',
   ),
-  'Payment gateway credentials are not configured': (
-    'ऑनलाइन भुगतान अभी उपलब्ध नहीं है',
-    'ಆನ್‌ಲೈನ್ ಪಾವತಿ ಈಗ ಲಭ್ಯವಿಲ್ಲ',
+  'Online payment is not working right now. No money was taken. Please try again later.': (
+    'ऑनलाइन भुगतान अभी काम नहीं कर रहा है। कोई पैसा नहीं कटा। कृपया बाद में कोशिश करें।',
+    'ಆನ್‌ಲೈನ್ ಪಾವತಿ ಈಗ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ. ಹಣ ಕಡಿತವಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಪ್ರಯತ್ನಿಸಿ.',
   ),
   'Booking has already been reviewed': (
     'इस बुकिंग की रेटिंग दी जा चुकी है',
@@ -650,11 +650,10 @@ const commonTexts = <String, (String, String)>{
     'पूजा का समय अब से कम से कम {0} मिनट बाद का चुनें',
     'ಈಗಿನಿಂದ ಕನಿಷ್ಠ {0} ನಿಮಿಷಗಳ ನಂತರದ ಸಮಯ ಆಯ್ಕೆಮಾಡಿ',
   ),
-  'Daily pilot booking cap ({0}) reached for this city. Please choose another day.':
-      (
-        'इस दिन की सभी {0} बुकिंग भर चुकी हैं। दूसरा दिन चुनें।',
-        'ಈ ದಿನದ ಎಲ್ಲಾ {0} ಬುಕಿಂಗ್‌ಗಳು ಭರ್ತಿಯಾಗಿವೆ. ಬೇರೆ ದಿನ ಆಯ್ಕೆಮಾಡಿ.',
-      ),
+  'We are fully booked today. Please try again tomorrow.': (
+    'आज की सभी बुकिंग भर चुकी हैं। कृपया कल फिर कोशिश करें।',
+    'ಇಂದಿನ ಎಲ್ಲಾ ಬುಕಿಂಗ್‌ಗಳು ಭರ್ತಿಯಾಗಿವೆ. ದಯವಿಟ್ಟು ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+  ),
   'PIN code {0} is outside the serviceable area for {1}': (
     'पिन कोड {0} पर अभी {1} में सेवा नहीं है',
     'ಪಿನ್ ಕೋಡ್ {0} ಗೆ {1} ನಲ್ಲಿ ಇನ್ನೂ ಸೇವೆ ಇಲ್ಲ',
@@ -663,11 +662,11 @@ const commonTexts = <String, (String, String)>{
     'इसी समय इस पूजा की आपकी बुकिंग ({0}) पहले से है',
     'ಇದೇ ಸಮಯಕ್ಕೆ ಈ ಪೂಜೆಯ ನಿಮ್ಮ ಬುಕಿಂಗ್ ({0}) ಈಗಾಗಲೇ ಇದೆ',
   ),
-  'Booking in status {0} cannot be cancelled': (
+  'This booking can no longer be cancelled.': (
     'यह बुकिंग अब रद्द नहीं हो सकती',
     'ಈ ಬುಕಿಂಗ್ ಈಗ ರದ್ದುಮಾಡಲಾಗದು',
   ),
-  'Bookings in status {0} cannot be rescheduled': (
+  'The date of this booking can no longer be changed.': (
     'इस बुकिंग का समय अब नहीं बदल सकता',
     'ಈ ಬುಕಿಂಗ್‌ನ ಸಮಯ ಈಗ ಬದಲಿಸಲಾಗದು',
   ),
@@ -682,10 +681,36 @@ const serverPatterns = [
   'This puja can be started from {0} hours before its time',
   'Pujas can be booked up to {0} days ahead',
   'Choose a time at least {0} minutes from now',
-  'Daily pilot booking cap ({0}) reached for this city. Please choose another day.',
   'PIN code {0} is outside the serviceable area for {1}',
   'You already have an active booking ({0}) for this Puja at the same time',
-  'Booking in status {0} cannot be cancelled',
-  'Bookings in status {0} cannot be rescheduled',
   'Cannot block date {0}: active booking {1} exists',
 ];
+
+const _paymentDown =
+    'Online payment is not working right now. No money was taken. Please try again later.';
+
+/// Server messages written for developers or staff, and what people read instead.
+const serverWording = {
+  'Booking must be PANDIT_ACCEPTED to pay advance':
+      'This booking has changed, so it cannot be paid now. Please check its new status.',
+  'The payment window for this booking has expired':
+      'The time to pay is over. No money was taken. We are asking another Pandit.',
+  'Puja must be IN_PROGRESS or COMPLETED before paying balance':
+      'You can pay the balance after the puja has started.',
+  'Booking must be CONFIRMED to start':
+      'The puja can start only after the booking is confirmed.',
+  'Booking must be IN_PROGRESS to complete':
+      'The puja can be completed only after it has started.',
+  'Booking must be IN_PROGRESS or COMPLETED before confirming cash balance':
+      'Cash can be recorded only after the puja has started.',
+  'Booking in status {0} cannot be cancelled':
+      'This booking can no longer be cancelled.',
+  'Bookings in status {0} cannot be rescheduled':
+      'The date of this booking can no longer be changed.',
+  'Daily pilot booking cap ({0}) reached for this city. Please choose another day.':
+      'We are fully booked today. Please try again tomorrow.',
+  'Razorpay order creation failed: {0}': _paymentDown,
+  'Razorpay order creation returned {0}': _paymentDown,
+  'Razorpay did not return a valid order ID': _paymentDown,
+  'Payment gateway credentials are not configured': _paymentDown,
+};
