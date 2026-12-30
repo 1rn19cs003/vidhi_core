@@ -25,22 +25,40 @@ List<VidhiTermsPart> vidhiTerms({required bool pandit}) {
     (
       tr('Bookings and payment'),
       [
-        tr('A Pandit must accept a request before the customer pays the advance.'),
+        tr(
+          'A Pandit must accept a request before the customer pays the advance.',
+        ),
         tr('The balance is due before the puja is closed.'),
-        tr('Start and completion codes are shared only when the puja really starts and ends.'),
+        tr(
+          'Start and completion codes are shared only when the puja really starts and ends.',
+        ),
       ],
     ),
     (
       tr('Cancellation and refunds'),
       [
-        tr('Full refund if no Pandit has accepted yet, or if we or the Pandit cancel and there is no replacement.'),
-        tr('Otherwise: more than 72 hours before the puja 100%, 24 to 72 hours 50%, under 24 hours no refund.'),
+        tr(
+          'Full refund if no Pandit has accepted yet, or if we or the Pandit cancel and there is no replacement.',
+        ),
+        tr(
+          'Otherwise: more than 72 hours before the puja 100%, 24 to 72 hours 50%, under 24 hours no refund.',
+        ),
       ],
     ),
-    (tr('Conduct'), [tr('Be respectful and keep payments inside Vidhi. We may suspend accounts that misuse the service.')]),
+    (
+      tr('Conduct'),
+      [
+        tr(
+          'Be respectful and keep payments inside Vidhi. We may suspend accounts that misuse the service.',
+        ),
+      ],
+    ),
     for (var i = 1; i <= 4; i++)
       (
-        VidhiStrings.t(lang, 'term_${i}_title').replaceFirst(RegExp(r'^\d+\.\s*'), ''),
+        VidhiStrings.t(
+          lang,
+          'term_${i}_title',
+        ).replaceFirst(RegExp(r'^\d+\.\s*'), ''),
         [VidhiStrings.t(lang, 'term_${i}_body')],
       ),
   ];
@@ -112,7 +130,8 @@ class _TermsSheetState extends State<_TermsSheet> {
   }
 
   void _checkEnd() {
-    if (mounted && _scroll.hasClients && _scroll.position.extentAfter < 24) widget.consent.markRead();
+    if (mounted && _scroll.hasClients && _scroll.position.extentAfter < 24)
+      widget.consent.markRead();
   }
 
   @override
@@ -134,7 +153,10 @@ class _TermsSheetState extends State<_TermsSheet> {
               Expanded(
                 child: Text(
                   tr('Terms and conditions'),
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
               IconButton(
@@ -154,17 +176,25 @@ class _TermsSheetState extends State<_TermsSheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final (i, (title, points)) in vidhiTerms(pandit: widget.pandit).indexed) ...[
+                    for (final (i, (title, points)) in vidhiTerms(
+                      pandit: widget.pandit,
+                    ).indexed) ...[
                       Padding(
                         padding: const EdgeInsets.only(top: 14, bottom: 4),
-                        child: Text('${i + 1}. $title', style: const TextStyle(fontWeight: FontWeight.w700)),
+                        child: Text(
+                          '${i + 1}. $title',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
                       ),
                       for (final point in points)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 4),
                           child: Text(
                             points.length > 1 ? '•  $point' : point,
-                            style: const TextStyle(color: VidhiColors.textSecondary, height: 1.4),
+                            style: const TextStyle(
+                              color: VidhiColors.textSecondary,
+                              height: 1.4,
+                            ),
                           ),
                         ),
                     ],
@@ -180,10 +210,8 @@ class _TermsSheetState extends State<_TermsSheet> {
               icon: const Icon(Icons.arrow_downward_rounded, size: 18),
               label: Text(tr('Scroll to the end to agree')),
               onPressed: () => _scroll.animateTo(
-                (_scroll.offset + _scroll.position.viewportDimension * 0.8).clamp(
-                  0,
-                  _scroll.position.maxScrollExtent,
-                ),
+                (_scroll.offset + _scroll.position.viewportDimension * 0.8)
+                    .clamp(0, _scroll.position.maxScrollExtent),
                 duration: const Duration(milliseconds: 300),
                 curve: Curves.easeOut,
               ),

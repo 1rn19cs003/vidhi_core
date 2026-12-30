@@ -91,7 +91,9 @@ class _VidhiSplashScreenState extends State<VidhiSplashScreen>
                           color: Colors.white,
                           boxShadow: [
                             BoxShadow(
-                              color: VidhiColors.primary.withValues(alpha: 0.28),
+                              color: VidhiColors.primary.withValues(
+                                alpha: 0.28,
+                              ),
                               blurRadius: 24,
                               spreadRadius: 4,
                             ),

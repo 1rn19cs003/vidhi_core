@@ -6,14 +6,22 @@ import '../theme/vidhi_theme.dart';
 import 'notice.dart';
 
 /// Opens a public policy page (privacy, terms or account-deletion) in the browser.
-Future<void> openVidhiLegalPage(BuildContext context, VidhiApiClient api, String page) async {
+Future<void> openVidhiLegalPage(
+  BuildContext context,
+  VidhiApiClient api,
+  String page,
+) async {
   final uri = Uri.parse(api.legalUrl(page));
   var opened = false;
   try {
     opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
   } catch (_) {}
   if (!opened && context.mounted) {
-    showVidhiMessage(context, tr('Open {0} in your browser', [uri]), kind: VidhiNoticeKind.info);
+    showVidhiMessage(
+      context,
+      tr('Open {0} in your browser', [uri]),
+      kind: VidhiNoticeKind.info,
+    );
   }
 }
 
@@ -51,9 +59,14 @@ Future<String?> askVidhiText(
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Back'))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(tr('Back')),
+          ),
           FilledButton(
-            onPressed: (accepts?.call(controller.text.trim()) ?? controller.text.trim().length >= minLength)
+            onPressed:
+                (accepts?.call(controller.text.trim()) ??
+                    controller.text.trim().length >= minLength)
                 ? () => Navigator.pop(ctx, controller.text.trim())
                 : null,
             child: Text(confirmLabel),
@@ -77,7 +90,10 @@ Future<bool> confirmVidhiDelete(
         title: Text(title),
         content: Text(detail),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Back'))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(tr('Back')),
+          ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: VidhiColors.error),
             onPressed: () => Navigator.pop(ctx, true),
@@ -105,11 +121,18 @@ Future<bool> deleteVidhiAccount(
   );
   if (typed == null) return false;
   try {
-    await api.post('/auth/me/delete-request', {'confirmPhrase': 'DELETE', 'reason': reason});
+    await api.post('/auth/me/delete-request', {
+      'confirmPhrase': 'DELETE',
+      'reason': reason,
+    });
     return true;
   } catch (e) {
     if (context.mounted) {
-      showVidhiMessage(context, tr('Could not delete account: {0}', [e]), kind: VidhiNoticeKind.error);
+      showVidhiMessage(
+        context,
+        tr('Could not delete account: {0}', [e]),
+        kind: VidhiNoticeKind.error,
+      );
     }
     return false;
   }
@@ -164,15 +187,23 @@ Future<void> reportVidhiProblem(
               const SizedBox(height: 8),
               Text(
                 tr('Our team will contact you. In an emergency call 112.'),
-                style: TextStyle(fontSize: 12, color: VidhiColors.textSecondary),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: VidhiColors.textSecondary,
+                ),
               ),
             ],
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Back'))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(tr('Back')),
+          ),
           FilledButton(
-            onPressed: details.text.trim().length >= 5 ? () => Navigator.pop(ctx, true) : null,
+            onPressed: details.text.trim().length >= 5
+                ? () => Navigator.pop(ctx, true)
+                : null,
             child: Text(tr('Send')),
           ),
         ],
@@ -186,7 +217,8 @@ Future<void> reportVidhiProblem(
       'scenario': scenario,
       'description': details.text.trim(),
     });
-    if (context.mounted) showVidhiMessage(context, tr('Report sent. Our team will follow up.'));
+    if (context.mounted)
+      showVidhiMessage(context, tr('Report sent. Our team will follow up.'));
   } catch (e) {
     if (context.mounted) showVidhiMessage(context, e);
   }

@@ -55,8 +55,14 @@ class VidhiTheme {
         bodyLarge: TextStyle(color: VidhiColors.textPrimary),
         bodyMedium: TextStyle(color: VidhiColors.textPrimary),
         bodySmall: TextStyle(color: VidhiColors.textSecondary),
-        titleMedium: TextStyle(fontWeight: FontWeight.w700, color: VidhiColors.textPrimary),
-        labelLarge: TextStyle(fontWeight: FontWeight.w700, color: VidhiColors.textPrimary),
+        titleMedium: TextStyle(
+          fontWeight: FontWeight.w700,
+          color: VidhiColors.textPrimary,
+        ),
+        labelLarge: TextStyle(
+          fontWeight: FontWeight.w700,
+          color: VidhiColors.textPrimary,
+        ),
       ),
       iconTheme: const IconThemeData(size: 20, color: VidhiColors.textPrimary),
       appBarTheme: const AppBarTheme(
@@ -92,7 +98,10 @@ class VidhiTheme {
         filled: true,
         fillColor: VidhiColors.surfaceAlt,
         labelStyle: TextStyle(color: VidhiColors.textSecondary),
-        floatingLabelStyle: TextStyle(color: VidhiColors.primary, fontWeight: FontWeight.w600),
+        floatingLabelStyle: TextStyle(
+          color: VidhiColors.primary,
+          fontWeight: FontWeight.w600,
+        ),
         hintStyle: TextStyle(color: VidhiColors.gray500),
         prefixIconColor: VidhiColors.textSecondary,
         border: OutlineInputBorder(
@@ -113,9 +122,19 @@ class VidhiTheme {
     return base.copyWith(
       scaffoldBackgroundColor: VidhiColors.whiteOff,
       textTheme: base.textTheme.copyWith(
-        bodyLarge: const TextStyle(fontSize: 16, color: VidhiColors.textPrimary),
-        bodyMedium: const TextStyle(fontSize: 16, color: VidhiColors.textPrimary),
-        titleMedium: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: VidhiColors.textPrimary),
+        bodyLarge: const TextStyle(
+          fontSize: 16,
+          color: VidhiColors.textPrimary,
+        ),
+        bodyMedium: const TextStyle(
+          fontSize: 16,
+          color: VidhiColors.textPrimary,
+        ),
+        titleMedium: const TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          color: VidhiColors.textPrimary,
+        ),
       ),
     );
   }

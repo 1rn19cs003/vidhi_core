@@ -17,7 +17,14 @@ class VidhiAddressForm {
   final street = TextEditingController();
   final landmark = TextEditingController();
 
-  List<TextEditingController> get _boxes => [flat, floor, block, building, street, landmark];
+  List<TextEditingController> get _boxes => [
+    flat,
+    floor,
+    block,
+    building,
+    street,
+    landmark,
+  ];
 
   VidhiAddressForm([String line = '']) {
     this.line = line;
@@ -25,9 +32,15 @@ class VidhiAddressForm {
 
   String get line {
     String part(TextEditingController box, String label) {
-      final typed = box.text.replaceAll(',', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+      final typed = box.text
+          .replaceAll(',', ' ')
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
       // Someone may type "Block B" in the Block box.
-      final value = typed.replaceFirst(RegExp('^${RegExp.escape(label)}\\s+', caseSensitive: false), '');
+      final value = typed.replaceFirst(
+        RegExp('^${RegExp.escape(label)}\\s+', caseSensitive: false),
+        '',
+      );
       return value.isEmpty ? '' : '$label $value';
     }
 
@@ -69,7 +82,12 @@ class VidhiAddressFields extends StatelessWidget {
 
   const VidhiAddressFields({super.key, required this.form});
 
-  Widget _box(TextEditingController box, String label, int maxLength, {int maxLines = 1}) => TextField(
+  Widget _box(
+    TextEditingController box,
+    String label,
+    int maxLength, {
+    int maxLines = 1,
+  }) => TextField(
     controller: box,
     maxLength: maxLength,
     minLines: 1,

@@ -28,14 +28,19 @@ class VidhiButton extends StatelessWidget {
       child: FilledButton(
         style: FilledButton.styleFrom(
           backgroundColor: color ?? VidhiColors.primary,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
         ),
         onPressed: loading ? null : onPressed,
         child: loading
             ? const SizedBox(
                 height: 20,
                 width: 20,
-                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.white,
+                ),
               )
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -128,7 +133,11 @@ class VidhiBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: textColor),
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: textColor,
+        ),
       ),
     );
   }
@@ -138,18 +147,19 @@ class VidhiAvatarButton extends StatelessWidget {
   final String name;
   final VoidCallback onTap;
 
-  const VidhiAvatarButton({
-    super.key,
-    required this.name,
-    required this.onTap,
-  });
+  const VidhiAvatarButton({super.key, required this.name, required this.onTap});
 
   String? _initials() {
     final trimmed = name.trim();
-    if (trimmed.isEmpty || trimmed.startsWith('+') || RegExp(r'^\d+$').hasMatch(trimmed)) {
+    if (trimmed.isEmpty ||
+        trimmed.startsWith('+') ||
+        RegExp(r'^\d+$').hasMatch(trimmed)) {
       return null;
     }
-    final parts = trimmed.split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    final parts = trimmed
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .toList();
     if (parts.isEmpty) return null;
     if (parts.length == 1) return parts.first[0].toUpperCase();
     return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
@@ -176,7 +186,11 @@ class VidhiAvatarButton extends StatelessWidget {
           radius: 19,
           backgroundColor: VidhiColors.primary,
           child: initials == null
-              ? const Icon(Icons.person_rounded, size: 20, color: VidhiColors.white)
+              ? const Icon(
+                  Icons.person_rounded,
+                  size: 20,
+                  color: VidhiColors.white,
+                )
               : Text(
                   initials,
                   style: const TextStyle(
@@ -334,14 +348,21 @@ class VidhiStateView extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: VidhiColors.textPrimary),
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: VidhiColors.textPrimary,
+              ),
             ),
             if (subtitle != null) ...[
               const SizedBox(height: 6),
               Text(
                 subtitle!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 13, color: VidhiColors.textSecondary),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: VidhiColors.textSecondary,
+                ),
               ),
             ],
             if (actionLabel != null && onAction != null) ...[
@@ -392,7 +413,9 @@ class VidhiDropdown<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final fg = onDark ? Colors.white : VidhiColors.textPrimary;
     final bg = onDark ? Colors.white.withValues(alpha: 0.2) : VidhiColors.white;
-    final border = onDark ? Colors.white.withValues(alpha: 0.35) : VidhiColors.border;
+    final border = onDark
+        ? Colors.white.withValues(alpha: 0.35)
+        : VidhiColors.border;
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -406,7 +429,9 @@ class VidhiDropdown<T> extends StatelessWidget {
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<T>(
-          value: options.any((o) => o.value == value) ? value : options.first.value,
+          value: options.any((o) => o.value == value)
+              ? value
+              : options.first.value,
           isExpanded: !compact,
           isDense: compact,
           dropdownColor: VidhiColors.white,
@@ -455,8 +480,12 @@ class VidhiDropdown<T> extends StatelessWidget {
                         o.label,
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight: o.value == value ? FontWeight.w700 : FontWeight.w500,
-                          color: o.value == value ? VidhiColors.primary : VidhiColors.textPrimary,
+                          fontWeight: o.value == value
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                          color: o.value == value
+                              ? VidhiColors.primary
+                              : VidhiColors.textPrimary,
                         ),
                       ),
                     ],
@@ -501,9 +530,18 @@ class VidhiSettingTile extends StatelessWidget {
         ),
         child: Icon(icon, size: 20, color: VidhiColors.primary),
       ),
-      title: Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+      title: Text(
+        title,
+        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+      ),
       subtitle: subtitle != null
-          ? Text(subtitle!, style: const TextStyle(fontSize: 12, color: VidhiColors.textSecondary))
+          ? Text(
+              subtitle!,
+              style: const TextStyle(
+                fontSize: 12,
+                color: VidhiColors.textSecondary,
+              ),
+            )
           : null,
       activeTrackColor: VidhiColors.primary,
       value: value,
