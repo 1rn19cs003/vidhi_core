@@ -44,19 +44,30 @@ String? _lookup(String english) {
 String tr(String english, [List<Object?> args = const []]) {
   final text = _lookup(english) ?? english;
   if (args.isEmpty) return text;
-  return text.replaceAllMapped(RegExp(r'\{(\d)\}'), (m) => '${args[int.parse(m[1]!)]}');
+  return text.replaceAllMapped(
+    RegExp(r'\{(\d)\}'),
+    (m) => '${args[int.parse(m[1]!)]}',
+  );
 }
 
 /// Translates a message sent by the server, also when it contains a number or a code.
 String trServer(String message) {
   if (vidhiTexts.containsKey(message)) return tr(message);
   for (final english in serverPatterns) {
-    final pattern = RegExp('^${RegExp.escape(english).replaceAll(RegExp(r'\\\{\d\\\}'), '(.+)')}\$');
+    final pattern = RegExp(
+      '^${RegExp.escape(english).replaceAll(RegExp(r'\\\{\d\\\}'), '(.+)')}\$',
+    );
     final match = pattern.firstMatch(message);
-    if (match != null) return tr(english, match.groups([for (var i = 1; i <= match.groupCount; i++) i]));
+    if (match != null)
+      return tr(
+        english,
+        match.groups([for (var i = 1; i <= match.groupCount; i++) i]),
+      );
   }
   // Checks written for developers, such as "experienceYears must not be greater than 80"
-  if (RegExp(r'^(property |[a-z]+[A-Z]?\w*(\.\d+\.\w+)? (must|should) )').hasMatch(message)) {
+  if (RegExp(
+    r'^(property |[a-z]+[A-Z]?\w*(\.\d+\.\w+)? (must|should) )',
+  ).hasMatch(message)) {
     return tr('Please check the details and try again.');
   }
   return message;
@@ -64,20 +75,25 @@ String trServer(String message) {
 
 /// Booking notes with their headings (saved in English) in the chosen language.
 String vidhiNotes(String notes) => notes.replaceAllMapped(
-      RegExp(r'(^| \| )(Gotra|Sankalp|Note): '),
-      (m) => '${m[1]}${tr(m[2]!)}: ',
-    );
+  RegExp(r'(^| \| )(Gotra|Sankalp|Note): '),
+  (m) => '${m[1]}${tr(m[2]!)}: ',
+);
 
 /// The puja's name in the chosen language, from the translations the server sends.
 String vidhiPujaName(Map<String, dynamic>? puja) {
   final names = <String, String>{
     for (final t in (puja?['translations'] as List<dynamic>?) ?? const [])
-      if (t is Map<String, dynamic> && (t['name'] as String?)?.isNotEmpty == true)
+      if (t is Map<String, dynamic> &&
+          (t['name'] as String?)?.isNotEmpty == true)
         t['languageCode'] as String: t['name'] as String,
   };
   final name = names[vidhiLanguage.value] ?? names['en'];
   if (name != null) return name;
   final slug = (puja?['slug'] as String?) ?? '';
   if (slug.isEmpty) return tr('Sacred Puja');
-  return slug.split('-').where((s) => s.isNotEmpty).map((s) => s[0].toUpperCase() + s.substring(1)).join(' ');
+  return slug
+      .split('-')
+      .where((s) => s.isNotEmpty)
+      .map((s) => s[0].toUpperCase() + s.substring(1))
+      .join(' ');
 }

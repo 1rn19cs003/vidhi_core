@@ -91,9 +91,9 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
   }
 
   String get _normalizedPhone => OtpLoginScreen.normalizePhone(
-        _phoneCtrl.text,
-        countryCode: widget.defaultCountryCode,
-      );
+    _phoneCtrl.text,
+    countryCode: widget.defaultCountryCode,
+  );
 
   bool get _canProceed => !widget.showConsentCheckbox || _consent;
 
@@ -113,9 +113,9 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
     });
     try {
       await widget.api.setLanguage(_lang);
-      final res = await widget.api.post('/auth/otp/request', {
-        'phone': phone,
-      }) as Map<String, dynamic>;
+      final res =
+          await widget.api.post('/auth/otp/request', {'phone': phone})
+              as Map<String, dynamic>;
       final devOtp = res['devOtp'] as String?;
       setState(() {
         _otpSent = true;
@@ -143,12 +143,14 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
       _error = null;
     });
     try {
-      final res = await widget.api.post('/auth/otp/verify', {
-        'phone': _normalizedPhone,
-        'otp': _otpCtrl.text.trim(),
-        'preferredLanguage': _lang,
-        'consentAccepted': _consent,
-      }) as Map<String, dynamic>;
+      final res =
+          await widget.api.post('/auth/otp/verify', {
+                'phone': _normalizedPhone,
+                'otp': _otpCtrl.text.trim(),
+                'preferredLanguage': _lang,
+                'consentAccepted': _consent,
+              })
+              as Map<String, dynamic>;
       await widget.api.setToken(
         res['accessToken'] as String,
         refreshToken: res['refreshToken'] as String?,
@@ -177,7 +179,9 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
+                borderRadius: BorderRadius.vertical(
+                  bottom: Radius.circular(32),
+                ),
               ),
               child: SafeArea(
                 bottom: false,
@@ -191,11 +195,21 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                           onDark: true,
                           compact: true,
                           leadingIcon: Icons.translate_rounded,
-                          options: widget.languageOptions ??
+                          options:
+                              widget.languageOptions ??
                               const [
-                                VidhiDropdownOption(value: 'en', label: 'English'),
-                                VidhiDropdownOption(value: 'hi', label: 'हिन्दी'),
-                                VidhiDropdownOption(value: 'kn', label: 'ಕನ್ನಡ'),
+                                VidhiDropdownOption(
+                                  value: 'en',
+                                  label: 'English',
+                                ),
+                                VidhiDropdownOption(
+                                  value: 'hi',
+                                  label: 'हिन्दी',
+                                ),
+                                VidhiDropdownOption(
+                                  value: 'kn',
+                                  label: 'ಕನ್ನಡ',
+                                ),
                               ],
                           onChanged: (val) async {
                             // An old message would stay in the previous language
@@ -214,7 +228,11 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                         color: Colors.white.withValues(alpha: 0.18),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.person_rounded, size: 42, color: Colors.white),
+                      child: const Icon(
+                        Icons.person_rounded,
+                        size: 42,
+                        color: Colors.white,
+                      ),
                     ),
                     const SizedBox(height: 14),
                     Text(
@@ -255,7 +273,10 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                           ),
                           child: Text(
                             _error!,
-                            style: const TextStyle(color: VidhiColors.error, fontSize: 13),
+                            style: const TextStyle(
+                              color: VidhiColors.error,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -289,14 +310,18 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                         if (_devOtp != null)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 8),
-                            child: VidhiBadge(label: tr('Dev OTP: {0}', [_devOtp])),
+                            child: VidhiBadge(
+                              label: tr('Dev OTP: {0}', [_devOtp]),
+                            ),
                           ),
                         TextField(
                           controller: _otpCtrl,
                           keyboardType: TextInputType.number,
                           maxLength: 6,
                           autofillHints: const [AutofillHints.oneTimeCode],
-                          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
                           decoration: InputDecoration(
                             labelText: VidhiStrings.t(_lang, 'otp_label'),
                             prefixIcon: const Icon(Icons.lock_outline_rounded),
@@ -319,13 +344,18 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                           controlAffinity: ListTileControlAffinity.leading,
                           onChanged: (v) => setState(() {
                             _consent = v ?? false;
-                            if (_consent && _error == VidhiStrings.t(_lang, 'consent_required')) {
+                            if (_consent &&
+                                _error ==
+                                    VidhiStrings.t(_lang, 'consent_required')) {
                               _error = null;
                             }
                           }),
                           title: Text(
                             VidhiStrings.t(_lang, 'consent'),
-                            style: const TextStyle(fontSize: 12, color: VidhiColors.textPrimary),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: VidhiColors.textPrimary,
+                            ),
                           ),
                         ),
                       ],
@@ -338,17 +368,29 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                               (tr('Terms and conditions'), 'terms'),
                             ])
                               TextButton(
-                                onPressed: () => openVidhiLegalPage(context, widget.api, page),
-                                child: Text(label, style: const TextStyle(fontSize: 12)),
+                                onPressed: () => openVidhiLegalPage(
+                                  context,
+                                  widget.api,
+                                  page,
+                                ),
+                                child: Text(
+                                  label,
+                                  style: const TextStyle(fontSize: 12),
+                                ),
                               ),
                           ],
                         ),
                       const SizedBox(height: 14),
                       VidhiButton(
-                        label: VidhiStrings.t(_lang, _otpSent ? 'verify_otp' : 'send_otp'),
+                        label: VidhiStrings.t(
+                          _lang,
+                          _otpSent ? 'verify_otp' : 'send_otp',
+                        ),
                         large: widget.largeTargets,
                         loading: _busy,
-                        onPressed: _canProceed ? (_otpSent ? _verifyOtp : _sendOtp) : null,
+                        onPressed: _canProceed
+                            ? (_otpSent ? _verifyOtp : _sendOtp)
+                            : null,
                       ),
                     ],
                   ),

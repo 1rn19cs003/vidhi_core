@@ -9,7 +9,8 @@ class VidhiStrings {
       'verify_otp': 'Verify & Continue',
       'otp_label': '6-digit OTP',
       'consent': 'I agree to the Privacy Policy & Terms (DPDP Act)',
-      'consent_required': 'Please accept the Privacy Policy & Terms to continue',
+      'consent_required':
+          'Please accept the Privacy Policy & Terms to continue',
       'terms_title': 'Terms & Privacy Notice',
       'terms_heading': 'Vidhi Terms & Data Notice',
       'terms_intro':
@@ -50,7 +51,8 @@ class VidhiStrings {
       'verify_otp': 'सत्यापित करें और आगे बढ़ें',
       'otp_label': '6 अंकों का ओटीपी',
       'consent': 'मैं गोपनीयता नीति और शर्तों से सहमत हूँ',
-      'consent_required': 'आगे बढ़ने के लिए कृपया गोपनीयता नीति और शर्तों को स्वीकार करें',
+      'consent_required':
+          'आगे बढ़ने के लिए कृपया गोपनीयता नीति और शर्तों को स्वीकार करें',
       'terms_title': 'शर्तें और गोपनीयता सूचना',
       'terms_heading': 'विधि नियम और डेटा उपयोग सूचना',
       'terms_intro':
@@ -91,7 +93,8 @@ class VidhiStrings {
       'verify_otp': 'ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮುಂದುವರಿಸಿ',
       'otp_label': '6 ಅಂಕಿಯ OTP',
       'consent': 'ಗೌಪ್ಯತಾ ನೀತಿ ಮತ್ತು ನಿಯಮಗಳಿಗೆ ನಾನು ಸಮ್ಮತಿಸುತ್ತೇನೆ',
-      'consent_required': 'ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ಗೌಪ್ಯತಾ ನೀತಿ ಮತ್ತು ನಿಯಮಗಳನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಿ',
+      'consent_required':
+          'ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ಗೌಪ್ಯತಾ ನೀತಿ ಮತ್ತು ನಿಯಮಗಳನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಿ',
       'terms_title': 'ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ಸೂಚನೆ',
       'terms_heading': 'ವಿಧಿ ನಿಯಮಗಳು ಮತ್ತು ಡೇಟಾ ಬಳಕೆ ಸೂಚನೆ',
       'terms_intro':
@@ -126,6 +129,9 @@ class VidhiStrings {
   };
 
   static String t(String lang, String key) {
-    return _strings[lang]?[key] ?? _strings['hi']?[key] ?? _strings['en']?[key] ?? key;
+    return _strings[lang]?[key] ??
+        _strings['hi']?[key] ??
+        _strings['en']?[key] ??
+        key;
   }
 }

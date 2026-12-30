@@ -136,7 +136,10 @@ class _TermsConsentScreenState extends State<TermsConsentScreen> {
                 onChanged: (v) => setState(() => _agreed = v ?? false),
                 title: Text(
                   VidhiStrings.t(_lang, 'terms_agree'),
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
               const SizedBox(height: 8),
@@ -176,11 +179,18 @@ class _TermItem extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+          Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+          ),
           const SizedBox(height: 4),
           Text(
             body,
-            style: const TextStyle(fontSize: 13, color: VidhiColors.textSecondary, height: 1.4),
+            style: const TextStyle(
+              fontSize: 13,
+              color: VidhiColors.textSecondary,
+              height: 1.4,
+            ),
           ),
         ],
       ),

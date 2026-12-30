@@ -97,7 +97,8 @@ class PujaModel {
       name: (json['name'] as String?) ?? json['slug'] as String,
       description: (json['description'] as String?) ?? '',
       whatIsNeeded: json['whatIsNeeded'] as String?,
-      defaultDurationMinutes: (json['defaultDurationMinutes'] as num?)?.toInt() ?? 90,
+      defaultDurationMinutes:
+          (json['defaultDurationMinutes'] as num?)?.toInt() ?? 90,
       samagriMode: (json['samagriMode'] as String?) ?? 'CUSTOMER_ARRANGES',
       basePriceInr: (json['basePriceInr'] as num?)?.toDouble() ?? 0,
       samagriChecklist: checklistRaw
@@ -136,13 +137,17 @@ class AvailablePanditModel {
     return AvailablePanditModel(
       panditId: json['panditId'] as String,
       name: (json['name'] as String?) ?? tr('Panditji'),
-      languages: List<String>.from((json['languages'] as List?) ?? const ['hi']),
+      languages: List<String>.from(
+        (json['languages'] as List?) ?? const ['hi'],
+      ),
       experienceYears: (json['experienceYears'] as num?)?.toInt() ?? 0,
       avgRating: (json['avgRating'] as num?)?.toDouble() ?? 0,
       ratingCount: (json['ratingCount'] as num?)?.toInt() ?? 0,
       photoUrl: json['photoUrl'] as String?,
-      estimatedDistanceKm: (json['estimatedDistanceKm'] as num?)?.toDouble() ?? 0,
-      estimatedTravelMinutes: (json['estimatedTravelMinutes'] as num?)?.toInt() ?? 20,
+      estimatedDistanceKm:
+          (json['estimatedDistanceKm'] as num?)?.toDouble() ?? 0,
+      estimatedTravelMinutes:
+          (json['estimatedTravelMinutes'] as num?)?.toInt() ?? 20,
       travelFeeInr: (json['travelFeeInr'] as num?)?.toDouble() ?? 0,
     );
   }
@@ -221,8 +226,10 @@ class BookingModel {
       status: json['status'] as String,
       pujaStartTime: json['pujaStartTime'] as String,
       totalPriceInr: double.tryParse(json['totalPriceInr'].toString()) ?? 0,
-      advanceAmountInr: double.tryParse(json['advanceAmountInr'].toString()) ?? 0,
-      balanceAmountInr: double.tryParse(json['balanceAmountInr'].toString()) ?? 0,
+      advanceAmountInr:
+          double.tryParse(json['advanceAmountInr'].toString()) ?? 0,
+      balanceAmountInr:
+          double.tryParse(json['balanceAmountInr'].toString()) ?? 0,
       orderId: order?['id'] as String?,
       startOtp: otps?['startOtp'] as String?,
       completionOtp: otps?['completionOtp'] as String?,
