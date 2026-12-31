@@ -6,6 +6,7 @@ import '../i18n/vidhi_strings.dart';
 import '../theme/vidhi_theme.dart';
 import '../widgets/atoms.dart';
 import '../widgets/booking_dialogs.dart';
+import '../widgets/support_contact.dart';
 
 /// Phone OTP authentication screen with optional language selector and consent checkbox.
 class OtpLoginScreen extends StatefulWidget {
@@ -123,10 +124,18 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
         if (devOtp != null) _otpCtrl.text = devOtp;
       });
     } catch (e) {
-      setState(() => _error = e.toString());
+      _showProblem(e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// A suspended account has its own notice, with the reason and our contact.
+  void _showProblem(Object e) {
+    if (!mounted || (e is ApiException && e.code == 'ACCOUNT_SUSPENDED')) {
+      return;
+    }
+    setState(() => _error = e.toString());
   }
 
   Future<void> _verifyOtp() async {
@@ -155,9 +164,12 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
         res['accessToken'] as String,
         refreshToken: res['refreshToken'] as String?,
       );
+      widget.api.suspension.value = null;
+      // Ticked on this page, so the terms page does not ask again
+      if (_consent) await widget.api.setAcceptedTerms(true);
       widget.onAuthenticated();
     } catch (e) {
-      setState(() => _error = e.toString());
+      _showProblem(e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -264,6 +276,12 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      ValueListenableBuilder(
+                        valueListenable: widget.api.suspension,
+                        builder: (_, suspended, _) => suspended == null
+                            ? const SizedBox.shrink()
+                            : VidhiSuspendedNotice(reason: suspended.reason),
+                      ),
                       if (_error != null) ...[
                         Container(
                           padding: const EdgeInsets.all(10),
@@ -286,6 +304,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                         keyboardType: TextInputType.phone,
                         // A code only works for the number it was sent to
                         onChanged: (_) {
+                          widget.api.suspension.value = null;
                           if (!_otpSent && _error == null) return;
                           setState(() {
                             _otpSent = false;

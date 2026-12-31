@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../i18n/vidhi_text.dart';
+import 'app_policy.dart';
 import 'vidhi_transfer.dart';
 
 class ApiException implements Exception {
@@ -13,10 +14,14 @@ class ApiException implements Exception {
   final String message;
   final bool isNetworkError;
 
+  /// The server's name for this problem, such as `ACCOUNT_SUSPENDED`.
+  final String? code;
+
   const ApiException(
     this.message, {
     this.statusCode,
     this.isNetworkError = false,
+    this.code,
   });
 
   @override
@@ -42,6 +47,13 @@ class VidhiApiClient {
   final FlutterSecureStorage _secureStorage;
   String? _cachedToken;
   Future<bool>? _refreshing;
+
+  /// Called when the server no longer accepts the sign-in. The saved sign-in is already removed,
+  /// so the app only has to show its sign-in page.
+  VoidCallback? onSignedOut;
+
+  /// Set when the server says the account is suspended; the sign-in page shows it.
+  final ValueNotifier<VidhiSuspension?> suspension = ValueNotifier(null);
 
   VidhiApiClient({
     String? baseUrl,
@@ -170,21 +182,41 @@ class VidhiApiClient {
         .replaceAll(RegExp(r'\b[A-Z]{5}\d{4}[A-Z]\b'), '[PAN_REDACTED]');
   }
 
+  /// Reads the oldest version of [app] (`customer` or `pandit`) that still works, and fills
+  /// [vidhiSupport]. Returns null when the server cannot be reached.
+  Future<String?> loadAppPolicy(String app) async {
+    try {
+      final policy =
+          await get('/config/app-version?app=$app') as Map<String, dynamic>;
+      vidhiSupport.value = VidhiSupport.fromJson(
+        policy['support'] as Map<String, dynamic>?,
+      );
+      final version = policy['minVersion'] as String?;
+      return version == null || version.isEmpty ? null : version;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @Deprecated('Nothing reads this switch: booking messages are always shown')
   Future<bool> getNotificationsEnabled() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_notifKey) ?? true;
   }
 
+  @Deprecated('Nothing reads this switch: booking messages are always shown')
   Future<void> setNotificationsEnabled(bool enabled) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_notifKey, enabled);
   }
 
+  @Deprecated('Nothing reads this switch: booking messages are always shown')
   Future<bool> getRemindersEnabled() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_reminderKey) ?? true;
   }
 
+  @Deprecated('Nothing reads this switch: booking messages are always shown')
   Future<void> setRemindersEnabled(bool enabled) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_reminderKey, enabled);
@@ -383,14 +415,27 @@ class VidhiApiClient {
       }
 
       String msg = tr('Request failed ({0})', [res.statusCode]);
+      Map<String, dynamic> answer = const {};
       try {
-        final decoded = jsonDecode(res.body);
-        if (decoded is Map<String, dynamic> && decoded['message'] != null) {
-          final m = decoded['message'];
-          msg = trServer(m is List ? m.join(', ') : m.toString());
-        }
+        answer = jsonDecode(res.body) as Map<String, dynamic>;
+        final m = answer['message'];
+        if (m != null) msg = trServer(m is List ? m.join(', ') : m.toString());
       } catch (_) {}
-      throw ApiException(msg, statusCode: res.statusCode);
+      final code = answer['code'] as String?;
+      if (code == 'ACCOUNT_SUSPENDED') {
+        final support = answer['support'];
+        if (support is Map<String, dynamic>) {
+          vidhiSupport.value = VidhiSupport.fromJson(support);
+        }
+        suspension.value = VidhiSuspension(answer['reason'] as String?);
+      }
+      if (token != null &&
+          (code == 'ACCOUNT_SUSPENDED' ||
+              (res.statusCode == 401 && !path.startsWith('/auth/otp')))) {
+        await clearToken();
+        onSignedOut?.call();
+      }
+      throw ApiException(msg, statusCode: res.statusCode, code: code);
     } on SocketException {
       throw ApiException(
         tr('Could not reach Vidhi. Check your internet and try again.'),

@@ -74,4 +74,65 @@ void main() {
       expect(calls, ['/v1/bookings Bearer old']);
     },
   );
+
+  group('a refused sign-in', () {
+    VidhiApiClient answering(int status, String body) => VidhiApiClient(
+      baseUrl: 'http://test/v1',
+      client: MockClient(
+        (req) async => req.url.path == '/v1/auth/refresh'
+            ? http.Response('{}', 401)
+            : http.Response(body, status),
+      ),
+    );
+
+    test('ends the session and tells the app', () async {
+      final api = answering(401, '{"message":"expired"}');
+      await api.setToken('old', refreshToken: 'r1');
+      var told = 0;
+      api.onSignedOut = () => told++;
+      await expectLater(api.get('/bookings'), throwsA(isA<ApiException>()));
+      expect(told, 1);
+      expect(await api.getToken(), isNull);
+      expect(api.suspension.value, isNull);
+    });
+
+    test('of a suspended account keeps the reason and our contact', () async {
+      final api = answering(
+        403,
+        '{"code":"ACCOUNT_SUSPENDED","message":"Your account is suspended. Please contact our support team.",'
+        '"reason":"Three false reports","support":{"phone":"+918000000000","whatsapp":null,"email":null}}',
+      );
+      await api.setToken('old', refreshToken: 'r1');
+      var told = 0;
+      api.onSignedOut = () => told++;
+      await expectLater(
+        api.get('/bookings'),
+        throwsA(
+          isA<ApiException>().having(
+            (e) => e.code,
+            'code',
+            'ACCOUNT_SUSPENDED',
+          ),
+        ),
+      );
+      expect(told, 1);
+      expect(api.suspension.value?.reason, 'Three false reports');
+      expect(vidhiSupport.value.phone, '+918000000000');
+      expect(await api.getToken(), isNull);
+    });
+
+    test('for one page only does not sign the person out', () async {
+      final api = answering(403, '{"message":"Access denied to this booking"}');
+      await api.setToken('old', refreshToken: 'r1');
+      api.onSignedOut = () => fail('still signed in');
+      await expectLater(api.get('/bookings/1'), throwsA(isA<ApiException>()));
+      expect(await api.getToken(), 'old');
+    });
+  });
+
+  test('versions are compared number by number', () {
+    expect(isVidhiVersionOutdated('1.9.0', '1.10.0'), isTrue);
+    expect(isVidhiVersionOutdated('1.10.0', '1.9.9'), isFalse);
+    expect(isVidhiVersionOutdated('1.1', '1.1.0'), isFalse);
+  });
 }
