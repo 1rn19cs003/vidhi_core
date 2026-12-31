@@ -1,3 +1,9 @@
+## 1.8.0
+
+* **Sign-in**: Google Firebase can send the sign-in code when the server asks for it. Pass `firebaseApp` to `OtpLoginScreen`; the server gives the Firebase settings, so no `google-services.json` is needed in the app. Without `firebaseApp` nothing changes.
+* **Sign-in**: On Android phones that read the SMS themselves, nobody has to type the code.
+* **Sign-in**: Added `VidhiPhoneVerifier`, to use another service or a fake one in tests.
+
 ## 1.7.1
 
 * **Fix**: The notification and reminder switches are no longer marked as deprecated, because the mark made `flutter analyze` fail in apps that still use them. They will go away in 2.0.0.

@@ -7,7 +7,7 @@ Maintained by **Abhishek Jaiswal** ([@1rn19cs003](https://github.com/1rn19cs003)
 ## Features
 
 - **Theme & Atoms:** `VidhiTheme`, `VidhiColors`, `VidhiButton`, `VidhiCard`, `VidhiBadge`, `VidhiDropdown`, `VidhiSettingTile`, `VidhiSkeletonList`, `VidhiStateView`, `VidhiAvatarButton`.
-- **Auth & Onboarding:** `VidhiSplashScreen`, `OtpLoginScreen` (configurable language selector & consent toggle), `TermsConsentScreen`.
+- **Auth & Onboarding:** `VidhiSplashScreen`, `OtpLoginScreen` (configurable language selector & consent toggle; codes from our server or from Google Firebase), `TermsConsentScreen`.
 - **Location:** `VidhiMapPickerSheet` (`showVidhiMapPickerSheet`) with optional search, quick area chips, and current location button.
 - **Ritual Booking Components:** `VidhiPujaHeroHeader`, `VidhiMuhuratSlotSelector`, `VidhiSamagriChecklistCard`, `VidhiSankalpCard`.
 - **Pandit photo:** `VidhiPanditAvatar` with a star rating badge.
@@ -18,7 +18,7 @@ Maintained by **Abhishek Jaiswal** ([@1rn19cs003](https://github.com/1rn19cs003)
 
 ```yaml
 dependencies:
-  vidhi_core: ^1.4.0
+  vidhi_core: ^1.8.0
 ```
 
 ## Example
