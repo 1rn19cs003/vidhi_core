@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../i18n/vidhi_text.dart';
+import '../api/phone_verifier.dart';
 import '../api/vidhi_api_client.dart';
+import '../i18n/vidhi_text.dart';
 import '../i18n/vidhi_strings.dart';
 import '../theme/vidhi_theme.dart';
 import '../widgets/atoms.dart';
@@ -33,6 +35,13 @@ class OtpLoginScreen extends StatefulWidget {
 
   /// Optional custom language options; defaults to English, Hindi, and Kannada.
   final List<VidhiDropdownOption<String>>? languageOptions;
+
+  /// This app's name in the server's Firebase settings: `customer` or `pandit`.
+  /// Without it only codes sent by our own server work.
+  final String? firebaseApp;
+
+  /// Sends and checks the codes that our server leaves to Firebase.
+  final VidhiPhoneVerifier? phoneVerifier;
 
   /// Callback invoked after OTP verification succeeds.
   final VoidCallback onAuthenticated;
@@ -66,6 +75,8 @@ class OtpLoginScreen extends StatefulWidget {
     this.showConsentCheckbox = true,
     this.defaultCountryCode = '+91',
     this.languageOptions,
+    this.firebaseApp,
+    this.phoneVerifier,
     required this.onAuthenticated,
   });
 
@@ -82,6 +93,12 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
   bool _busy = false;
   String? _devOtp;
   String? _error;
+  late final VidhiPhoneVerifier _verifier =
+      widget.phoneVerifier ?? FirebasePhoneVerifier();
+
+  /// Whether Firebase sent the code that is being typed.
+  bool _byFirebase = false;
+  bool _signingIn = false;
 
   @override
   void initState() {
@@ -115,8 +132,24 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
     try {
       await widget.api.setLanguage(_lang);
       final res =
-          await widget.api.post('/auth/otp/request', {'phone': phone})
+          await widget.api.post('/auth/otp/request', {
+                'phone': phone,
+                if (widget.firebaseApp != null)
+                  'firebaseApp': kIsWeb ? 'web' : widget.firebaseApp,
+              })
               as Map<String, dynamic>;
+      _byFirebase = res['method'] == 'firebase';
+      if (_byFirebase) {
+        await _verifier.sendCode(
+          phone,
+          settings: res['firebase'] as Map<String, dynamic>,
+          language: _lang,
+          onVerified: (proof) {
+            if (mounted && phone == _normalizedPhone) _signInWithProof(proof);
+          },
+        );
+        if (!mounted) return;
+      }
       final devOtp = res['devOtp'] as String?;
       setState(() {
         _otpSent = true;
@@ -126,7 +159,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
     } catch (e) {
       _showProblem(e);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted && !_signingIn) setState(() => _busy = false);
     }
   }
 
@@ -147,15 +180,35 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
       setState(() => _error = tr('Enter the 6-digit OTP.'));
       return;
     }
+    await _signIn(() async {
+      final code = _otpCtrl.text.trim();
+      return _byFirebase
+          ? (
+              '/auth/firebase/verify',
+              {'idToken': await _verifier.confirm(code)},
+            )
+          : ('/auth/otp/verify', {'phone': _normalizedPhone, 'otp': code});
+    });
+  }
+
+  Future<void> _signInWithProof(String proof) =>
+      _signIn(() async => ('/auth/firebase/verify', {'idToken': proof}));
+
+  /// [request] gives the address on our server and what proves the number.
+  Future<void> _signIn(
+    Future<(String, Map<String, dynamic>)> Function() request,
+  ) async {
+    if (_signingIn) return;
+    _signingIn = true;
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
+      final (path, proof) = await request();
       final res =
-          await widget.api.post('/auth/otp/verify', {
-                'phone': _normalizedPhone,
-                'otp': _otpCtrl.text.trim(),
+          await widget.api.post(path, {
+                ...proof,
                 'preferredLanguage': _lang,
                 'consentAccepted': _consent,
               })
@@ -171,6 +224,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
     } catch (e) {
       _showProblem(e);
     } finally {
+      _signingIn = false;
       if (mounted) setState(() => _busy = false);
     }
   }
