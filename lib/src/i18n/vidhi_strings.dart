@@ -8,27 +8,25 @@ class VidhiStrings {
       'send_otp': 'Send OTP',
       'verify_otp': 'Verify & Continue',
       'otp_label': '6-digit OTP',
-      'consent': 'I agree to the Privacy Policy & Terms (DPDP Act)',
+      'consent': 'I agree to the Privacy Policy & Terms',
       'consent_required':
           'Please accept the Privacy Policy & Terms to continue',
       'terms_title': 'Terms & Privacy Notice',
       'terms_heading': 'Vidhi Terms & Data Notice',
-      'terms_intro':
-          'Before using Vidhi, please review how your data is used (DPDP Act 2023):',
-      'term_1_title': '1. Account & OTP Authentication',
+      'terms_intro': 'Please read how Vidhi uses your details:',
+      'term_1_title': '1. Your account',
       'term_1_body':
-          'Your mobile number is used to verify your identity via OTP and manage your bookings.',
+          'We send a code to your mobile number to make sure it is you, and use the number for your bookings.',
       'term_2_title': '2. Location, Address & Phone Numbers',
       'term_2_body':
           'Addresses and GPS are used only to assign a Pandit and find the way. Phone numbers are shared only between the customer and the assigned Pandit, and only after the booking is confirmed.',
-      'term_3_title': '3. Payments & Pandit KYC Verification',
+      'term_3_title': '3. Payments and Pandit ID checks',
       'term_3_body':
-          'Payment records are kept for tax/ledger compliance. Pandit KYC documents are encrypted at rest and access is role-limited and audit-logged.',
-      'term_4_title': '4. Notifications, Deletion & Rights',
+          'We keep payment records because the tax law asks for them. A Pandit\'s ID papers are stored locked. Only our checking team can open them, and every look is recorded.',
+      'term_4_title': '4. Messages and deleting your account',
       'term_4_body':
-          'We send booking updates via push/SMS/WhatsApp. You may withdraw consent or request account deletion from Settings.',
-      'terms_agree':
-          'I have read and explicitly agree to the Vidhi Terms & Conditions and Privacy Notice.',
+          'News about your bookings appears under Messages in the app, and we may also send an SMS. You can delete your account at any time in the app.',
+      'terms_agree': 'I have read these terms and I agree.',
       'terms_cta': 'Agree & Continue',
       'terms_decline': 'Decline & Sign Out',
       'retry': 'Retry',
@@ -55,22 +53,20 @@ class VidhiStrings {
           'आगे बढ़ने के लिए कृपया गोपनीयता नीति और शर्तों को स्वीकार करें',
       'terms_title': 'शर्तें और गोपनीयता सूचना',
       'terms_heading': 'विधि नियम और डेटा उपयोग सूचना',
-      'terms_intro':
-          'विधि का उपयोग करने से पहले कृपया देखें कि आपका डेटा कैसे उपयोग होता है (DPDP अधिनियम 2023):',
-      'term_1_title': '1. खाता और ओटीपी सत्यापन',
+      'terms_intro': 'कृपया पढ़ें कि विधि आपकी जानकारी का क्या करता है:',
+      'term_1_title': '1. आपका खाता',
       'term_1_body':
-          'आपका मोबाइल नंबर ओटीपी द्वारा पहचान सत्यापित करने और आपकी बुकिंग प्रबंधित करने के लिए उपयोग किया जाता है।',
+          'आपकी पहचान पक्की करने के लिए हम आपके मोबाइल पर कोड भेजते हैं, और यही नंबर आपकी बुकिंग में काम आता है।',
       'term_2_title': '2. पता, लोकेशन और फ़ोन नंबर',
       'term_2_body':
           'पते और जीपीएस का उपयोग केवल पंडितजी चुनने और रास्ता दिखाने के लिए होता है। फ़ोन नंबर केवल ग्राहक और चुने गए पंडितजी को दिखते हैं, वह भी बुकिंग पक्की होने के बाद।',
-      'term_3_title': '3. भुगतान और पंडित केवाईसी सुरक्षा',
+      'term_3_title': '3. भुगतान और पंडितजी की पहचान की जाँच',
       'term_3_body':
-          'भुगतान रिकॉर्ड कर और लेखा अनुपालन के लिए सुरक्षित रखे जाते हैं। पंडित केवाईसी दस्तावेज़ एन्क्रिप्टेड रहते हैं और उनकी पहुँच ऑडिट-लॉग की जाती है।',
-      'term_4_title': '4. सूचनाएँ, खाता हटाना और अधिकार',
+          'भुगतान का रिकॉर्ड हम रखते हैं, क्योंकि टैक्स कानून में यह ज़रूरी है। पंडितजी के पहचान पत्र ताले में रहते हैं। उन्हें केवल हमारी जाँच टीम खोल सकती है, और हर बार का रिकॉर्ड रहता है।',
+      'term_4_title': '4. संदेश और खाता हटाना',
       'term_4_body':
-          'हम बुकिंग अपडेट पुश/एसएमएस/व्हाट्सएप द्वारा भेजते हैं। आप सेटिंग्स से सहमति वापस ले सकते हैं या खाता हटाने का अनुरोध कर सकते हैं।',
-      'terms_agree':
-          'मैंने विधि की शर्तें और गोपनीयता सूचना पढ़ ली है और स्पष्ट रूप से सहमत हूँ।',
+          'बुकिंग की खबर ऐप में संदेश वाले पेज पर दिखती है, और हम एसएमएस भी भेज सकते हैं। आप ऐप में कभी भी अपना खाता हटा सकते हैं।',
+      'terms_agree': 'मैंने ये शर्तें पढ़ ली हैं और मैं सहमत हूँ।',
       'terms_cta': 'सहमत हूँ और आगे बढ़ें',
       'terms_decline': 'अस्वीकार करें और साइन आउट करें',
       'retry': 'पुनः प्रयास करें',
@@ -97,22 +93,20 @@ class VidhiStrings {
           'ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ಗೌಪ್ಯತಾ ನೀತಿ ಮತ್ತು ನಿಯಮಗಳನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಿ',
       'terms_title': 'ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ಸೂಚನೆ',
       'terms_heading': 'ವಿಧಿ ನಿಯಮಗಳು ಮತ್ತು ಡೇಟಾ ಬಳಕೆ ಸೂಚನೆ',
-      'terms_intro':
-          'ವಿಧಿ ಬಳಸುವ ಮೊದಲು ನಿಮ್ಮ ಡೇಟಾವನ್ನು ಹೇಗೆ ಬಳಸಲಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ಪರಿಶೀಲಿಸಿ (DPDP ಕಾಯ್ದೆ 2023):',
-      'term_1_title': '1. ಖಾತೆ ಮತ್ತು OTP ದೃಢೀಕರಣ',
+      'terms_intro': 'ವಿಧಿ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಹೇಗೆ ಬಳಸುತ್ತದೆ ಎಂದು ದಯವಿಟ್ಟು ಓದಿ:',
+      'term_1_title': '1. ನಿಮ್ಮ ಖಾತೆ',
       'term_1_body':
-          'OTP ಮೂಲಕ ನಿಮ್ಮ ಗುರುತನ್ನು ದೃಢೀಕರಿಸಲು ಮತ್ತು ಬುಕಿಂಗ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಲು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.',
+          'ಅದು ನೀವೇ ಎಂದು ಖಚಿತಪಡಿಸಲು ನಿಮ್ಮ ಮೊಬೈಲ್‌ಗೆ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ, ಮತ್ತು ಅದೇ ಸಂಖ್ಯೆಯನ್ನು ನಿಮ್ಮ ಬುಕಿಂಗ್‌ಗಳಿಗೆ ಬಳಸುತ್ತೇವೆ.',
       'term_2_title': '2. ವಿಳಾಸ, ಸ್ಥಳ ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆ',
       'term_2_body':
           'ವಿಳಾಸ ಮತ್ತು GPS ಅನ್ನು ಪಂಡಿತರ ನಿಯೋಜನೆ ಮತ್ತು ದಾರಿ ತೋರಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. ಫೋನ್ ಸಂಖ್ಯೆಗಳು ಗ್ರಾಹಕರು ಮತ್ತು ನಿಯೋಜಿತ ಪಂಡಿತರಿಗೆ ಮಾತ್ರ, ಬುಕಿಂಗ್ ಖಚಿತವಾದ ನಂತರವೇ ಕಾಣುತ್ತವೆ.',
-      'term_3_title': '3. ಪಾವತಿಗಳು ಮತ್ತು ಪಂಡಿತ್ KYC ಭದ್ರತೆ',
+      'term_3_title': '3. ಪಾವತಿಗಳು ಮತ್ತು ಪಂಡಿತರ ಗುರುತಿನ ಪರಿಶೀಲನೆ',
       'term_3_body':
-          'ಪಾವತಿ ದಾಖಲೆಗಳನ್ನು ತೆರಿಗೆ/ಲೆಕ್ಕಪತ್ರ ನಿಯಮಗಳಿಗಾಗಿ ಉಳಿಸಿಕೊಳ್ಳಲಾಗುತ್ತದೆ. ಪಂಡಿತ್ KYC ದಾಖಲೆಗಳು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿರುತ್ತವೆ ಮತ್ತು ಪ್ರವೇಶವನ್ನು ಆಡಿಟ್-ಲಾಗ್ ಮಾಡಲಾಗುತ್ತದೆ.',
-      'term_4_title': '4. ಸೂಚನೆಗಳು, ಖಾತೆ ಅಳಿಸುವಿಕೆ ಮತ್ತು ಹಕ್ಕುಗಳು',
+          'ತೆರಿಗೆ ಕಾನೂನಿಗೆ ಬೇಕಾದ್ದರಿಂದ ಪಾವತಿ ದಾಖಲೆಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತೇವೆ. ಪಂಡಿತರ ಗುರುತಿನ ದಾಖಲೆಗಳು ಸುರಕ್ಷಿತವಾಗಿ ಲಾಕ್ ಆಗಿರುತ್ತವೆ. ನಮ್ಮ ಪರಿಶೀಲನಾ ತಂಡ ಮಾತ್ರ ತೆರೆಯಬಹುದು, ಪ್ರತಿ ಬಾರಿಯೂ ದಾಖಲಾಗುತ್ತದೆ.',
+      'term_4_title': '4. ಸಂದೇಶಗಳು ಮತ್ತು ಖಾತೆ ಅಳಿಸುವಿಕೆ',
       'term_4_body':
-          'ಬುಕಿಂಗ್ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪುಶ್/SMS/WhatsApp ಮೂಲಕ ಕಳುಹಿಸುತ್ತೇವೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಂದ ಸಮ್ಮತಿ ಹಿಂಪಡೆಯಬಹುದು ಅಥವಾ ಖಾತೆ ಅಳಿಸುವಿಕೆಗೆ ವಿನಂತಿಸಬಹುದು.',
-      'terms_agree':
-          'ನಾನು ವಿಧಿ ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ಸೂಚನೆಯನ್ನು ಓದಿದ್ದೇನೆ ಮತ್ತು ಸ್ಪಷ್ಟವಾಗಿ ಸಮ್ಮತಿಸುತ್ತೇನೆ.',
+          'ಬುಕಿಂಗ್‌ಗಳ ಸುದ್ದಿ ಆ್ಯಪ್‌ನ ಸಂದೇಶಗಳ ಪುಟದಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ, ಮತ್ತು ನಾವು SMS ಕೂಡ ಕಳುಹಿಸಬಹುದು. ನೀವು ಆ್ಯಪ್‌ನಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ಖಾತೆ ಅಳಿಸಬಹುದು.',
+      'terms_agree': 'ನಾನು ಈ ನಿಯಮಗಳನ್ನು ಓದಿದ್ದೇನೆ ಮತ್ತು ಒಪ್ಪುತ್ತೇನೆ.',
       'terms_cta': 'ಒಪ್ಪಿ ಮತ್ತು ಮುಂದುವರಿಸಿ',
       'terms_decline': 'ನಿರಾಕರಿಸಿ ಮತ್ತು ಸೈನ್ ಔಟ್ ಮಾಡಿ',
       'retry': 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',

@@ -128,11 +128,7 @@ Future<bool> deleteVidhiAccount(
     return true;
   } catch (e) {
     if (context.mounted) {
-      showVidhiMessage(
-        context,
-        tr('Could not delete account: {0}', [e]),
-        kind: VidhiNoticeKind.error,
-      );
+      showVidhiMessage(context, e);
     }
     return false;
   }

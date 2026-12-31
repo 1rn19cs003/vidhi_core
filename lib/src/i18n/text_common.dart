@@ -494,10 +494,6 @@ const commonTexts = <String, (String, String)>{
     'इस शहर में बुकिंग अभी शुरू नहीं हुई है।',
     'ಈ ನಗರದಲ್ಲಿ ಬುಕಿಂಗ್ ಇನ್ನೂ ಪ್ರಾರಂಭವಾಗಿಲ್ಲ.',
   ),
-  'Rescheduling within 72 hours requires cancellation under policy and a new booking (or Ops exception)': (
-    'पूजा से 72 घंटे पहले तक ही समय बदल सकते हैं। अब रद्द करके नई बुकिंग करें।',
-    'ಪೂಜೆಗೆ 72 ಗಂಟೆಗಳ ಮೊದಲು ಮಾತ್ರ ಸಮಯ ಬದಲಿಸಬಹುದು. ಈಗ ರದ್ದುಮಾಡಿ ಹೊಸದಾಗಿ ಬುಕ್ ಮಾಡಿ.',
-  ),
   'The puja time has passed. If the Pandit did not arrive, report a problem instead of cancelling.': (
     'पूजा का समय निकल गया है। पंडितजी नहीं आए तो रद्द करने की जगह समस्या बताएँ।',
     'ಪೂಜೆಯ ಸಮಯ ಮುಗಿದಿದೆ. ಪಂಡಿತರು ಬರದಿದ್ದರೆ ರದ್ದುಮಾಡುವ ಬದಲು ಸಮಸ್ಯೆ ತಿಳಿಸಿ.',
@@ -691,6 +687,16 @@ const _paymentDown =
 
 /// Server messages written for developers or staff, and what people read instead.
 const serverWording = {
+  'Rescheduling within 72 hours requires cancellation under policy and a new booking (or Ops exception)':
+      'The date can be changed until 72 hours before the puja. After that, please cancel and book again.',
+  'Start the puja before you confirm the cash':
+      'Cash can be recorded only after the puja has started.',
+  'This booking can no longer be cancelled':
+      'This booking can no longer be cancelled.',
+  'The date of this booking can no longer be changed':
+      'The date of this booking can no longer be changed.',
+  'The balance can be paid once the puja has started':
+      'You can pay the balance after the puja has started.',
   'Booking must be PANDIT_ACCEPTED to pay advance':
       'This booking has changed, so it cannot be paid now. Please check its new status.',
   'The payment window for this booking has expired':
