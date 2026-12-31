@@ -1,3 +1,15 @@
+## 1.7.0
+
+* **Messages**: Added `VidhiMessagesButton`, a bell with a dot for unseen messages, and `VidhiMessagesScreen`, the list of everything Vidhi told the person.
+* **Support**: Added `vidhiSupport`, `VidhiSupportButtons` and `VidhiSupportCard`: call, WhatsApp or email, as set on the server. Nothing is shown until a contact is set.
+* **Sign-in**: `VidhiApiClient.onSignedOut` is called when the server no longer accepts the sign-in. A suspended account shows its reason and our contact on the sign-in page (`suspension`, `VidhiSuspendedNotice`).
+* **Sign-in**: Someone who accepts the terms on the sign-in page is not asked again on the terms page.
+* **Reports**: Added `VidhiReportDecisions`, which shows what our team is checking or has decided about a booking.
+* **Updates**: Added `VidhiUpdateScreen` with a button that opens the Play Store, `loadAppPolicy` and `isVidhiVersionOutdated`.
+* **Dates**: Added `vidhiDateTime`, one date format for both apps, such as `5 Jan 2027 · 4:00 PM`.
+* **Texts**: The terms are written in plain words and promise only messages that are really sent. More server messages have a Hindi and a Kannada version.
+* **Deprecated**: The notification and reminder switches of `VidhiApiClient`, because nothing used them.
+
 ## 1.6.0
 
 * **Texts**: `trServer` puts server messages written for developers or staff in plain words, in English, Hindi and Kannada (`serverWording`).
