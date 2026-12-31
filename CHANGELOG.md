@@ -1,3 +1,7 @@
+## 1.7.1
+
+* **Fix**: The notification and reminder switches are no longer marked as deprecated, because the mark made `flutter analyze` fail in apps that still use them. They will go away in 2.0.0.
+
 ## 1.7.0
 
 * **Messages**: Added `VidhiMessagesButton`, a bell with a dot for unseen messages, and `VidhiMessagesScreen`, the list of everything Vidhi told the person.

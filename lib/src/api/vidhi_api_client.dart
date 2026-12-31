@@ -198,25 +198,25 @@ class VidhiApiClient {
     }
   }
 
-  @Deprecated('Nothing reads this switch: booking messages are always shown')
+  /// Nothing reads this switch any more: booking messages are always shown.
   Future<bool> getNotificationsEnabled() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_notifKey) ?? true;
   }
 
-  @Deprecated('Nothing reads this switch: booking messages are always shown')
+  /// Nothing reads this switch any more: booking messages are always shown.
   Future<void> setNotificationsEnabled(bool enabled) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_notifKey, enabled);
   }
 
-  @Deprecated('Nothing reads this switch: booking messages are always shown')
+  /// Nothing reads this switch any more: booking messages are always shown.
   Future<bool> getRemindersEnabled() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_reminderKey) ?? true;
   }
 
-  @Deprecated('Nothing reads this switch: booking messages are always shown')
+  /// Nothing reads this switch any more: booking messages are always shown.
   Future<void> setRemindersEnabled(bool enabled) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_reminderKey, enabled);
