@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'text_common.dart';
 import 'text_customer.dart';
+import 'text_messages.dart';
 import 'text_muhurat.dart';
 import 'text_pandit.dart';
 
@@ -12,6 +13,7 @@ typedef VidhiText = (String hi, String kn);
 const Map<String, VidhiText> vidhiTexts = {
   ...commonTexts,
   ...customerTexts,
+  ...messageTexts,
   ...muhuratTexts,
   ...panditTexts,
 };
@@ -72,6 +74,20 @@ String trServer(String message) {
     return tr('Please check the details and try again.');
   }
   return message;
+}
+
+const _months = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+
+/// A time from the server as people read it everywhere in both apps, such as `5 Jan 2027 · 4:00 PM`.
+String vidhiDateTime(String iso) {
+  final at = DateTime.tryParse(iso)?.toLocal();
+  if (at == null) return iso;
+  final hour = at.hour % 12 == 0 ? 12 : at.hour % 12;
+  final minute = at.minute.toString().padLeft(2, '0');
+  return '${at.day} ${tr(_months[at.month - 1])} ${at.year} · $hour:$minute ${at.hour < 12 ? 'AM' : 'PM'}';
 }
 
 /// Matches [english] with anything in place of `{0}`, `{1}` …
