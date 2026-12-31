@@ -3,6 +3,7 @@
 library;
 
 export 'src/api/app_policy.dart';
+export 'src/api/phone_verifier.dart';
 export 'src/api/vidhi_api_client.dart';
 export 'src/api/vidhi_transfer.dart' show VidhiTransfer;
 export 'src/i18n/document_rules.dart';

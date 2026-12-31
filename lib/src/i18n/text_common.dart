@@ -445,6 +445,10 @@ const commonTexts = <String, (String, String)>{
   'Sanskrit': ('संस्कृत', 'ಸಂಸ್ಕೃತ'),
 
   // Messages from the server
+  'Too many tries for this number. Please try again after a few hours.': (
+    'इस नंबर से बहुत बार कोशिश हुई। कृपया कुछ घंटे बाद फिर कोशिश करें।',
+    'ಈ ಸಂಖ್ಯೆಯಿಂದ ಹಲವು ಬಾರಿ ಪ್ರಯತ್ನಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಕೆಲವು ಗಂಟೆಗಳ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.',
+  ),
   'Please wait before requesting another OTP': (
     'नया ओटीपी माँगने से पहले थोड़ा रुकें',
     'ಮತ್ತೊಂದು OTP ಕೇಳುವ ಮೊದಲು ಸ್ವಲ್ಪ ಕಾಯಿರಿ',
